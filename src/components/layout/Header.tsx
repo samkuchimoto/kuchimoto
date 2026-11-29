@@ -8,6 +8,7 @@ import { SoundToggle } from "@/components/audio/SoundToggle";
 import { Arrow } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { JA_NAV, JA_UI } from "@/data/ja";
+import { MEET } from "@/data/meet";
 import { NAV } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 import { LangSwitch } from "./LangSwitch";
@@ -60,6 +61,9 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
   const nav = ja ? JA_NAV : NAV;
   const contact = ja ? "/ja/contact" : "/contact";
   const inquire = ja ? JA_UI.inquire : "Inquire";
+  // Meet (30 Nov 2026): from any page, at any moment, a visitor can book a video call or ask to meet in person.
+  const meet = ja ? "/ja/meet" : "/meet";
+  const meetLabel = ja ? MEET.ja.nav : MEET.en.nav;
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const audio = useAudio();
@@ -119,7 +123,7 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
         <span className="mt-[-10px] block h-[5px] w-[5px] rounded-full bg-current" aria-hidden="true" />
       </Link>
 
-      <div className="fixed top-4 right-4 z-50 flex items-center gap-2 sm:top-6 sm:right-8 sm:gap-3 lg:right-[52px]">
+      <div className="fixed top-4 right-4 z-50 flex items-center gap-1.5 sm:top-6 sm:right-8 sm:gap-3 lg:right-[52px]">
         <SoundToggle />
         <LangSwitch
           onPointerEnter={audio.tap}
@@ -129,6 +133,16 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
         >
           {ja ? "EN" : "日本語"}
         </LangSwitch>
+        <Link
+          href={meet}
+          onPointerEnter={audio.tap}
+          aria-label={ja ? `${meetLabel}：ビデオ通話・対面` : `${meetLabel}: book a video call or meeting`}
+          aria-current={pathname === meet ? "page" : undefined}
+          className="mono-12 flex h-10 items-center gap-1.5 rounded-full bg-surface px-3 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white sm:gap-2 sm:px-4"
+        >
+          {meetLabel}
+          <span className="block h-[5px] w-[5px] rounded-full bg-vermilion" aria-hidden="true" />
+        </Link>
         <Magnetic className="hidden sm:block">
           <Link
             href={contact}
@@ -149,9 +163,10 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
             setOpen((v) => !v);
           }}
           onPointerEnter={audio.tap}
-          className="mono-12 flex h-10 items-center gap-3 rounded-full bg-surface pr-4 pl-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white"
+          // Phones: a round dots button (the word stays for screen readers), so Meet fits beside it on 360 px screens.
+          className="mono-12 flex h-10 w-10 items-center justify-center rounded-full bg-surface font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white sm:w-auto sm:justify-start sm:gap-3 sm:pr-4 sm:pl-5"
         >
-          <span className={ja ? "min-w-[42px] text-left" : "w-[42px] text-left"}>{open ? (ja ? JA_UI.close : "Close") : ja ? JA_UI.menu : "Menu"}</span>
+          <span className={`sr-only sm:not-sr-only ${ja ? "sm:min-w-[42px] sm:text-left" : "sm:w-[42px] sm:text-left"}`}>{open ? (ja ? JA_UI.close : "Close") : ja ? JA_UI.menu : "Menu"}</span>
           <span
             className={`flex gap-[3px] transition-transform duration-500 ease-[var(--ease-out-expo)] ${open ? "rotate-90" : ""}`}
             aria-hidden="true"

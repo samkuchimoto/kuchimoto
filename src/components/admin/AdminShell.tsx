@@ -6,7 +6,7 @@ export const input =
 export const button = "mono-12 inline-flex h-10 items-center justify-center rounded-full bg-ink px-5 font-medium text-washi hover:bg-black";
 export const ghost = "mono-12 inline-flex h-10 items-center justify-center rounded-full px-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white";
 
-/** The admin frame: five links and sign out. Hidden when printing a document. */
+/** The admin frame: six links and sign out. Hidden when printing a document. */
 export function AdminShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-8 print:p-0">
@@ -16,6 +16,7 @@ export function AdminShell({ title, children }: { title: string; children: React
           <Link href="/admin">Pipeline</Link>
           <Link href="/admin/partners">Partners</Link>
           <Link href="/admin/opportunities/new">New opportunity</Link>
+          <Link href="/admin/meetings">Meetings</Link>
           <Link href="/admin/payments">Payments</Link>
         </nav>
         <form action={logoutAction}>

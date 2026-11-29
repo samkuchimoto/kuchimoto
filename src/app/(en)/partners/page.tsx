@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeetLink } from "@/components/meet/MeetLink";
 import { PartnerApplicationForm, ReferralForm } from "@/components/partners/PartnerForms";
 import { Reveal } from "@/components/ui/Reveal";
 import { alternates } from "@/lib/i18n";
@@ -50,6 +51,7 @@ export default function PartnersPage() {
           Kuchimoto works alongside specialists as an independent research, design and engineering partner. Bring us in when
           a client problem calls for strategic research or software engineering, or refer work that fits what we do.
         </p>
+        <MeetLink className="mt-6" />
         <ul className="mt-10 flex flex-wrap gap-2">
           {AUDIENCE.map((a) => (
             <li key={a} className="rounded-full px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">

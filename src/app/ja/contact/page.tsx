@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EngagementSteps } from "@/components/contact/EngagementSteps";
 import { InquiryForm } from "@/components/contact/InquiryForm";
+import { MeetLink } from "@/components/meet/MeetLink";
 import { JA_CONSULTING, JA_CONTACT, JA_ENGINEERING, JA_TRACKS } from "@/data/ja";
 import { SITE, TRACKS } from "@/data/site";
 import { alternates } from "@/lib/i18n";
@@ -28,6 +29,7 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
             {JA_CONTACT.title}
           </h1>
           <p className="mt-8 max-w-[40ch] text-[clamp(1.1rem,1.5vw,1.3rem)] leading-[1.7]">{JA_CONTACT.lead}</p>
+          <MeetLink lang="ja" className="mt-6" />
           <dl className="mt-12 border-t border-hairline-strong">
             <div className="border-b border-hairline-strong py-4">
               <dt className="mono text-ink-2">{JA_CONSULTING.practice}</dt>

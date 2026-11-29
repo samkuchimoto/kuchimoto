@@ -18,9 +18,11 @@ import {
   type DocKind,
   type OpportunityStatus,
 } from "@/lib/server/crm";
+import { emailCancelled, emailConfirmed } from "@/lib/server/meeting-mail";
+import { cancelMeeting, confirmMeeting } from "@/lib/server/meetings";
 
 // Admin mutations (29 Nov 2026). Every action checks the session first; inputs are read from the form, trimmed and
-// bounded. Nothing here sends an email or charges anything; clients act on their own pages (src/app/pay).
+// bounded. Nothing here charges anything; the only emails are a meeting confirmed or cancelled (to that visitor).
 
 const v = (f: FormData, k: string, max = 5000) => String(f.get(k) ?? "").trim().slice(0, max);
 
@@ -131,4 +133,31 @@ export async function partnerStatusAction(id: string, status: "approved" | "decl
   await requireAdmin();
   await setPartnerStatus(id, status);
   revalidatePath("/admin/partners");
+}
+
+// Meetings (30 Nov 2026): confirming an in-person request (with its place) and cancelling both email the visitor.
+export async function confirmMeetingAction(id: string, form: FormData) {
+  await requireAdmin();
+  const m = await confirmMeeting(id, v(form, "place", 200));
+  if (m) {
+    try {
+      await emailConfirmed(m);
+    } catch (error) {
+      console.error("[admin] confirmation email failed", error instanceof Error ? error.message : "");
+    }
+  }
+  revalidatePath("/admin/meetings");
+}
+
+export async function cancelMeetingAction(id: string) {
+  await requireAdmin();
+  const m = await cancelMeeting(id);
+  if (m) {
+    try {
+      await emailCancelled(m);
+    } catch (error) {
+      console.error("[admin] cancellation email failed", error instanceof Error ? error.message : "");
+    }
+  }
+  revalidatePath("/admin/meetings");
 }

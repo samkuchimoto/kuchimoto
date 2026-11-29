@@ -122,7 +122,7 @@ export async function findPartner(code: string, email: string): Promise<Row | nu
 
 export type OpportunityInput = {
   /** partner: an approved partner is itself the client (it buys a service from Kuchimoto LLC). */
-  source: "inquiry" | "referral" | "manual" | "partner"; leadId?: string | null; partnerId?: string | null;
+  source: "inquiry" | "referral" | "manual" | "partner" | "meeting"; leadId?: string | null; partnerId?: string | null;
   company?: string; contactName?: string; contactEmail?: string; country?: string; lang?: string; track?: string; problem?: string;
 };
 

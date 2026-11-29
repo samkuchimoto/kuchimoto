@@ -8,6 +8,7 @@ import { BLOCKERS, MARKETS, SECTORS, SITE, TIMELINES, TRACK_OPTIONS } from "@/da
 import { readAttribution } from "@/lib/attribution";
 import { JA_FORM } from "@/data/ja";
 import type { Lang } from "@/lib/i18n";
+import { MeetLink } from "@/components/meet/MeetLink";
 
 /** The form's language, read by the small parts below (29 Nov 2026: a Japanese version under /ja). */
 const LangCtx = createContext<Lang>("en");
@@ -275,6 +276,7 @@ export function InquiryForm({
           )}
         </p>
         <p className="mono mt-10 text-washi/50">{ja ? JA_FORM.receivedNote : "Reply to that email with any document, screenshot or example."}</p>
+        <MeetLink lang={lang} dark className="mt-8" />
       </div>
     );
 

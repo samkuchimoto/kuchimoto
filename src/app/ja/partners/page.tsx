@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MeetLink } from "@/components/meet/MeetLink";
 import { PartnerApplicationForm, ReferralForm } from "@/components/partners/PartnerForms";
 import { Reveal } from "@/components/ui/Reveal";
 import { alternates } from "@/lib/i18n";
@@ -39,6 +40,7 @@ export default function JaPartnersPage() {
         <p className="mt-10 max-w-[60ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.75]">
           Kuchimoto は、独立したリサーチ、デザイン、エンジニアリングのパートナーとして、各分野の専門家と協業します。クライアントの課題に、戦略リサーチやソフトウェアエンジニアリングが必要になったときにお声がけください。また、Kuchimoto に合う案件をご紹介いただくこともできます。
         </p>
+        <MeetLink lang="ja" className="mt-6" />
         <ul className="mt-10 flex flex-wrap gap-2">
           {AUDIENCE.map((a) => (
             <li key={a} className="rounded-full px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">

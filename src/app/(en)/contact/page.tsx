@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { EngagementSteps } from "@/components/contact/EngagementSteps";
 import { InquiryForm } from "@/components/contact/InquiryForm";
+import { MeetLink } from "@/components/meet/MeetLink";
 import { Hanko } from "@/components/ui/Hanko";
 import { CONSULTING, ENGINEERING, SITE, TRACKS } from "@/data/site";
 
@@ -35,6 +36,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             Tell us the problem, with or without a technical specification. Samuel answers personally, in writing: what
             we would look at first, and how we would scope it.
           </p>
+          <MeetLink className="mt-6" />
 
           <dl className="mt-12 border-t border-hairline-strong">
             <div className="border-b border-hairline-strong py-4">
