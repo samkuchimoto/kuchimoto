@@ -1,7 +1,7 @@
 import "server-only";
 import { MEET } from "@/data/meet";
 import { SITE } from "@/data/site";
-import { MEETING, safeZone, when } from "@/lib/meetings";
+import { MEETING, MEETING_CITY, safeZone, when } from "@/lib/meetings";
 import { escapeHtml, sendEmail, sendSubmission } from "./mail";
 import { googleCalendarLink, invitation, meetingUrl } from "./meetings";
 import type { Row } from "./sql";
@@ -32,7 +32,7 @@ export async function emailBooking(m: Row, visitorZone: string) {
     replyTo: m.email,
     rows: [
       ["Format", m.format === "video" ? "Video call (booked)" : `In person (REQUEST: confirm in the admin) · ${m.place}`],
-      ["When (Bangkok)", `${ours} · ${m.minutes} min`],
+      [`When (${MEETING_CITY})`, `${ours} · ${m.minutes} min`],
       ["When (visitor)", `${theirs} · ${visitorZone}`],
       ["Name", m.name],
       ["Email", m.email],

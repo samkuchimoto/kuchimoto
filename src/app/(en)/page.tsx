@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
+import { Wedge } from "@/components/home/Wedge";
 import { SITE } from "@/data/site";
 
 const ORGANIZATION = {
@@ -31,6 +32,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
       <Hero />
+      <Wedge />
       <Consulting />
       <Philosophy />
       <Reel />

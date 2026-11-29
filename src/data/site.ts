@@ -12,7 +12,7 @@ export const SITE = {
   title: "Kuchimoto · Strategy, design and custom software",
   headline: "Independent strategic research, custom software and digital architecture.",
   description:
-    "Kuchimoto LLC is an independent firm for strategic research, design and custom software. It investigates hard problems in ecology, agriculture, science and complex operations, and engineers systems when they are justified. 100% source code ownership.",
+    "Operations bottlenecked by manual work, duct-taped tools, and hiring limits: solved by one custom-engineered system you own outright. Research first, 100% custom code, one fixed price from $5,000, 100% of the source code. Kuchimoto LLC.",
   metadataLine: "KUCHIMOTO LLC · WYOMING / GLOBAL · RESEARCH, STRATEGY, DESIGN & CUSTOM SYSTEMS",
 } as const;
 

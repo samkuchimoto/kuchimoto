@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cancelMeetingAction, confirmMeetingAction } from "@/app/admin/actions";
 import { AdminShell, button, ghost, input } from "@/components/admin/AdminShell";
-import { MEETING, safeZone, when } from "@/lib/meetings";
+import { MEETING, MEETING_CITY, safeZone, when } from "@/lib/meetings";
 import { requireAdmin } from "@/lib/server/admin-auth";
 import { listMeetings, meetingsPaused, meetingUrl } from "@/lib/server/meetings";
 
@@ -30,7 +30,7 @@ export default async function MeetingsPage() {
                 {m.status} · {m.format === "video" ? "video call" : "in person"} · {m.lang}
               </p>
               <p className="mt-2 text-lg font-medium">
-                {when(new Date(m.starts_at).toISOString(), MEETING.timeZone, "en")} Bangkok
+                {when(new Date(m.starts_at).toISOString(), MEETING.timeZone, "en")} {MEETING_CITY}
                 <span className="ml-3 text-[15px] font-normal text-ink-2">
                   ({when(new Date(m.starts_at).toISOString(), safeZone(m.time_zone), "en")} {m.time_zone})
                 </span>

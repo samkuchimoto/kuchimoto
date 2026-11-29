@@ -6,7 +6,7 @@
 // A video call is booked at once; an in-person meeting is a request, confirmed by email from the admin.
 
 import { z } from "zod";
-import { FORMATS, MEETING, safeZone, when } from "@/lib/meetings";
+import { FORMATS, MEETING, MEETING_CITY, safeZone, when } from "@/lib/meetings";
 import { createOpportunity } from "@/lib/server/crm";
 import { storageConfigured } from "@/lib/server/db";
 import { rateLimited, sameOrigin } from "@/lib/server/guard";
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
       contactEmail: b.email,
       lang: b.lang,
       track: b.format === "video" ? "meeting: video" : "meeting: in person",
-      problem: [b.topic, `${b.format === "video" ? "Video call" : `In person (${b.place})`} on ${when(iso, MEETING.timeZone, "en")} Bangkok`].filter(Boolean).join("\n\n"),
+      problem: [b.topic, `${b.format === "video" ? "Video call" : `In person (${b.place})`} on ${when(iso, MEETING.timeZone, "en")} ${MEETING_CITY}`].filter(Boolean).join("\n\n"),
     });
     await linkOpportunity(meeting.id, id);
   } catch (error) {

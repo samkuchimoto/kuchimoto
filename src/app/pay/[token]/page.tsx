@@ -6,7 +6,7 @@ import { PrintButton } from "@/components/pay/PrintButton";
 import { PAY } from "@/data/pay";
 import { SITE } from "@/data/site";
 import { documentPending, followUp, getDocument, getDocumentByToken, paymentInstructions, quoteExpired, totals, type LineItem } from "@/lib/server/crm";
-import { cardPaymentsEnabled, clientPageUrl, money, settleCheckout } from "@/lib/server/payments";
+import { cardPaymentsEnabled, cardViaOwner, clientPageUrl, money, OWNER_NAME, settleCheckout } from "@/lib/server/payments";
 import type { Row } from "@/lib/server/sql";
 import { stripe } from "@/lib/server/stripe";
 
@@ -155,6 +155,7 @@ export default async function ClientDocumentPage({ params, searchParams }: PageP
                 <form action={pay}>
                   <button className={primary}>{t.payButton(amount)}</button>
                   <p className="mt-3 max-w-[62ch] text-[14px] leading-relaxed text-ink-2">{t.payNote}</p>
+                  {cardViaOwner() && <p className="mt-2 max-w-[62ch] text-[14px] leading-relaxed text-ink">{t.viaOwner(OWNER_NAME)}</p>}
                 </form>
               )}
               {!card && doc.payment_link && (

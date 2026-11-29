@@ -32,6 +32,8 @@ export const PAY = {
     payNote:
       "Card payment is processed by Stripe. Kuchimoto LLC never sees your card number. The receipt is issued as soon as the payment is confirmed, and emailed to you.",
     bank: "Bank transfer",
+    viaOwner: (owner: string) =>
+      `Until Kuchimoto LLC's own card account opens, card payments for its invoices are received by its owner, ${owner} (France). Your card statement shows KUCHIMOTO.`,
     payLink: "Pay online",
     separately: "The payment instructions are sent to you by email.",
     cardError: "The card payment could not be opened just now. Please try again in a moment, or write to us.",
@@ -73,6 +75,8 @@ export const PAY = {
     payButton: (amount: string) => `${amount} をカードで支払う`,
     payNote: "カード決済は Stripe が処理します。カード番号が当社に渡ることはありません。お支払いの確認後、ただちに領収書を発行し、メールでお送りします。",
     bank: "銀行振込",
+    viaOwner: (owner: string) =>
+      `Kuchimoto LLC 名義のカード決済口座が開設されるまでの間、同社の請求書のカード決済は、同社の所有者である ${owner}（フランス）が受領します。カードのご利用明細には KUCHIMOTO と表示されます。`,
     payLink: "オンラインでのお支払い",
     separately: "お支払い方法は、メールでご案内いたします。",
     cardError: "現在、カード決済の画面を開けませんでした。少し時間をおいて再度お試しいただくか、当社までご連絡ください。",

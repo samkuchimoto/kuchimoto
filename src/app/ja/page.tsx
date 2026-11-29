@@ -6,6 +6,7 @@ import { Hero } from "@/components/home/Hero";
 import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
+import { Wedge } from "@/components/home/Wedge";
 import { JA_SITE } from "@/data/ja";
 import { SITE } from "@/data/site";
 import { alternates } from "@/lib/i18n";
@@ -35,6 +36,7 @@ export default function JaHome() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
       <Hero lang="ja" />
+      <Wedge lang="ja" />
       <Consulting lang="ja" />
       <Philosophy lang="ja" />
       <Reel />

@@ -26,7 +26,9 @@ export default async function PaymentsPage() {
         <p className={`mt-6 max-w-[70ch] rounded-[12px] p-4 text-[15px] leading-relaxed ${a.company ? "bg-surface" : "bg-vermilion/10"}`}>
           {a.company
             ? "This is a US company account. If its legal name is Kuchimoto LLC and charges and payouts are enabled, card payment can be switched on."
-            : `This is not Kuchimoto LLC's account (${a.country}, ${a.businessType || "type not given"}): card payment stays off, and the client pages refuse it even if the switch is set. To take card payments, open a Stripe account for Kuchimoto LLC (United States, company, EIN, the Mercury account for payouts), then replace STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET on Vercel with that account's keys and set KUCHIMOTO_CARD_PAYMENTS=on. Until then, paste a Mercury invoice's payment link into each invoice.`}
+            : a.allowed
+              ? `Your own account takes the card payments for now (KUCHIMOTO_CARD_VIA_OWNER=yes, your choice until the EIN arrives). Each client page and payment confirmation says the money is received by you for Kuchimoto LLC. When Kuchimoto LLC's own Stripe account exists, replace STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET with its keys and remove KUCHIMOTO_CARD_VIA_OWNER.`
+              : `This is not Kuchimoto LLC's account (${a.country}, ${a.businessType || "type not given"}): card payment stays off, and the client pages refuse it even if the switch is set. To take card payments, open a Stripe account for Kuchimoto LLC (United States, company, EIN, the Mercury account for payouts), then replace STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET on Vercel with that account's keys and set KUCHIMOTO_CARD_PAYMENTS=on. Until then, paste a Mercury invoice's payment link into each invoice.`}
         </p>
       )}
       {a.ok ? (

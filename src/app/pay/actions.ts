@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SITE } from "@/data/site";
 import { acceptQuote, documentPending, getDocumentByToken, quoteExpired, totals, type LineItem } from "@/lib/server/crm";
-import { cardPaymentsEnabled, isCompanyAccount, MINIMUM, notifyAcceptance, toMinor } from "@/lib/server/payments";
+import { cardAccountAllowed, cardPaymentsEnabled, MINIMUM, notifyAcceptance, toMinor } from "@/lib/server/payments";
 import { stripe } from "@/lib/server/stripe";
 
 // The two things a client does on a document's page (30 Nov 2026): accept a quotation, and open the card payment of an
@@ -60,8 +60,8 @@ export async function startCardPaymentAction(token: string) {
 
   let url: string | null = null;
   try {
-    // Never charge a client of Kuchimoto LLC through another business's or a person's account.
-    if (!isCompanyAccount(await client.accounts.retrieveCurrent())) throw new Error("the Stripe account is not a US company account");
+    // Only Kuchimoto LLC's own account, or the owner's while he has chosen so and the page says so (KUCHIMOTO_CARD_VIA_OWNER).
+    if (!cardAccountAllowed(await client.accounts.retrieveCurrent())) throw new Error("this Stripe account may not take Kuchimoto LLC payments");
     const session = await client.checkout.sessions.create({
       mode: "payment",
       // Cards only (wallets such as Apple Pay ride on the card): an instant result, no bank debit waiting days.

@@ -397,7 +397,8 @@ export const jaDocumentsReviewed = () => process.env.JA_DOCUMENTS_REVIEWED === "
 export const documentPending = (doc: Row) => doc.lang === "ja" && !jaDocumentsReviewed();
 
 export function paymentInstructions(): { configured: boolean; text: string } {
-  const text = (process.env.KUCHIMOTO_PAYMENT_INSTRUCTIONS ?? "").trim();
+  // A literal "\n" in the variable is a line break (a Vercel variable is one line).
+  const text = (process.env.KUCHIMOTO_PAYMENT_INSTRUCTIONS ?? "").replace(/\\n/g, "\n").trim();
   return { configured: Boolean(text), text };
 }
 

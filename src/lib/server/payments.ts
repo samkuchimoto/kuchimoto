@@ -21,6 +21,16 @@ export const cardPaymentsEnabled = () => Boolean(stripe()) && process.env.KUCHIM
  */
 export const isCompanyAccount = (a: { country?: string | null; business_type?: string | null }) => a.country === "US" && a.business_type === "company";
 
+/**
+ * Until Kuchimoto LLC's own Stripe account exists (EIN expected 8 January 2027), Samuel chose (30 Nov 2026) to let
+ * clients pay by card into his own account: KUCHIMOTO_CARD_VIA_OWNER=yes. The client page and the confirmation then
+ * say plainly who receives the money. Remove the variable once the company account is connected.
+ */
+export const cardViaOwner = () => process.env.KUCHIMOTO_CARD_VIA_OWNER === "yes";
+export const OWNER_NAME = "Samuel Rosemond Louissaint";
+export const cardAccountAllowed = (a: { country?: string | null; business_type?: string | null }) =>
+  isCompanyAccount(a) || (cardViaOwner() && a.business_type === "individual");
+
 export const clientPageUrl = (token: string) => `${SITE.url}/pay/${token}`;
 
 /** Stripe amounts are in the smallest unit: yen have none, dollars and euros have cents. */
@@ -51,6 +61,8 @@ export type AccountStatus =
       payouts: boolean;
       /** A US company account: the only kind allowed to take Kuchimoto LLC's card payments. */
       company: boolean;
+      /** Allowed to take the payments: the company account, or the owner's while KUCHIMOTO_CARD_VIA_OWNER=yes. */
+      allowed: boolean;
       due: string[];
       webhook: string;
     };
@@ -82,6 +94,7 @@ export async function accountStatus(): Promise<AccountStatus> {
       currency: (a.default_currency ?? "").toUpperCase(),
       charges: Boolean(a.charges_enabled),
       company: isCompanyAccount(a),
+      allowed: cardAccountAllowed(a),
       payouts: Boolean(a.payouts_enabled),
       due: a.requirements?.currently_due ?? [],
       webhook,
@@ -188,6 +201,7 @@ export async function settleCheckout(session: Stripe.Checkout.Session): Promise<
         ["Payer", [details?.name, details?.email].filter(Boolean).join(" · ")],
         ["Client on the invoice", [client.company, client.name, client.email].filter(Boolean).join(" · ")],
         ["Stripe payment", reference],
+        ["Received by", cardViaOwner() ? `the owner's Stripe account (${OWNER_NAME}, France), for Kuchimoto LLC` : "Kuchimoto LLC's Stripe account"],
         ["Admin", `${SITE.url}/admin/documents/${inv.id}`],
       ],
     });
@@ -197,8 +211,8 @@ export async function settleCheckout(session: Stripe.Checkout.Session): Promise<
       const link = clientPageUrl(result.receipt.pay_token);
       const name = client.name || details?.name || "";
       const text = ja
-        ? [`${name ? `${name} 様` : "ご担当者様"}`, "", `請求書 ${inv.number} のお支払い（${paid}）を確認いたしました。誠にありがとうございます。`, `領収書 ${result.receipt.number}：${link}`, "", "Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"].join("\n")
-        : [`Hello${name ? ` ${name}` : ""},`, "", `Thank you: we have received your payment of ${paid} for invoice ${inv.number}.`, `Your receipt ${result.receipt.number}: ${link}`, "", "Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"].join("\n");
+        ? [`${name ? `${name} 様` : "ご担当者様"}`, "", `請求書 ${inv.number} のお支払い（${paid}）を確認いたしました。誠にありがとうございます。`, `領収書 ${result.receipt.number}：${link}`, ...(cardViaOwner() ? ["", `カード決済は、Kuchimoto LLC のために、同社の所有者 ${OWNER_NAME}（フランス）が受領しました。`] : []), "", "Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"].join("\n")
+        : [`Hello${name ? ` ${name}` : ""},`, "", `Thank you: we have received your payment of ${paid} for invoice ${inv.number}.`, `Your receipt ${result.receipt.number}: ${link}`, ...(cardViaOwner() ? ["", `The card payment was received for Kuchimoto LLC by its owner, ${OWNER_NAME} (France).`] : []), "", "Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"].join("\n");
       const html = escapeHtml(text).replace(link, `<a href="${link}">${link}</a>`).replace(/\n/g, "<br>");
       await sendEmail({
         from: "Kuchimoto LLC <samuel@kuchimoto.com>",

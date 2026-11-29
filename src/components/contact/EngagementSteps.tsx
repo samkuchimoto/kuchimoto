@@ -10,9 +10,9 @@ const STEPS = {
     steps: (card: boolean) => [
       ["You describe the problem", "Through this form, or by email."],
       ["We reply in writing", "What we would look at first, and how we would scope it."],
-      ["A written proposal", "A defined scope at a fixed price, in US dollars, euros or yen."],
+      ["A written proposal", "A defined scope at one fixed price, from $5,000, in US dollars, euros or yen. No hourly meter."],
       card
-        ? ["You accept and pay online", "Each proposal has its own secure page: accept it there, then pay by card through Stripe. Kuchimoto LLC never sees your card number; the receipt follows by email."]
+        ? ["You accept and pay online", "Each proposal has its own secure page: accept it there, then pay by card through Stripe or by bank transfer in US dollars. Your card number never reaches us; the receipt follows by email."]
         : ["You accept online", "Each proposal has its own secure page: accept it there. The invoice sets out how to pay."],
     ],
     note: "",
@@ -22,9 +22,9 @@ const STEPS = {
     steps: (card: boolean) => [
       ["課題をお知らせください", "このフォーム、またはメールで承ります。"],
       ["書面でご回答します", "最初に確認すべき点と、範囲の定め方をお伝えします。"],
-      ["書面でのご提案", "範囲と固定価格を定めたお見積もりをお送りします（日本円・米ドル・ユーロ）。"],
+      ["書面でのご提案", "範囲とひとつの固定価格（5,000米ドルから）を定めたお見積もりをお送りします（日本円・米ドル・ユーロ）。時間単位の請求はありません。"],
       card
-        ? ["オンラインでご承諾・お支払い", "お見積もりごとに専用のページをご用意します。そのページでご承諾いただき、Stripe によるカード決済でお支払いいただけます。カード番号が当社に渡ることはありません。領収書はメールでお送りします。"]
+        ? ["オンラインでご承諾・お支払い", "お見積もりごとに専用のページをご用意します。そのページでご承諾いただき、Stripe によるカード決済、または米ドルでの銀行振込でお支払いいただけます。カード番号が当社に渡ることはありません。領収書はメールでお送りします。"]
         : ["オンラインでご承諾", "お見積もりごとに専用のページをご用意し、そのページでご承諾いただけます。お支払い方法は請求書に記載いたします。"],
     ],
     note: "見積書・請求書・領収書は、現在英語で発行しています。Kuchimoto LLC は適格請求書発行事業者ではありません。",

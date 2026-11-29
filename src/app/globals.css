@@ -395,6 +395,8 @@ html[lang="ja"] .display {
 }
 html[lang="ja"] :where(h1, h2, h3, .display) {
   word-break: auto-phrase;
+  /* A phrase wider than a phone screen (戦略コンサルティング。 at headline size) may still break inside it. */
+  overflow-wrap: anywhere;
 }
 html[lang="ja"] :where(.mono, .mono-12) {
   letter-spacing: 0.04em;

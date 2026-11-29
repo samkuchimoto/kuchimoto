@@ -7,28 +7,31 @@ export const MEETING = {
   /** Length of a meeting, minutes. */
   minutes: 30,
   /** Kuchimoto's working time zone: the hours below are in it. */
-  timeZone: "Asia/Bangkok",
+  timeZone: "Asia/Tokyo",
   /** How far ahead a visitor can book, in days. */
   days: 14,
   /** The earliest a meeting can start after booking, in minutes (time to see the booking and prepare). */
   noticeMinutes: 180,
   /**
-   * Bookable hours per weekday (1 Monday … 5 Friday; Saturday and Sunday closed), in timeZone.
-   * 09:00-12:00 suits Japan and Asia-Pacific mornings; 14:00-22:00 suits Europe's working day and the US East morning.
+   * Bookable hours per weekday (1 Monday … 5 Friday; Saturday and Sunday closed), in timeZone: 07:00-20:00 Tokyo
+   * (Samuel's choice, 30 Nov 2026). The last meeting starts at 19:30.
    */
   hours: {
-    1: [["09:00", "12:00"], ["14:00", "22:00"]],
-    2: [["09:00", "12:00"], ["14:00", "22:00"]],
-    3: [["09:00", "12:00"], ["14:00", "22:00"]],
-    4: [["09:00", "12:00"], ["14:00", "22:00"]],
-    5: [["09:00", "12:00"], ["14:00", "22:00"]],
+    1: [["07:00", "20:00"]],
+    2: [["07:00", "20:00"]],
+    3: [["07:00", "20:00"]],
+    4: [["07:00", "20:00"]],
+    5: [["07:00", "20:00"]],
   } as Record<number, [string, string][]>,
 } as const;
+
+/** The city of Kuchimoto's time zone, for the inbox and the admin ("Tokyo"). */
+export const MEETING_CITY = MEETING.timeZone.split("/").pop()!.replace(/_/g, " ");
 
 export const FORMATS = ["video", "in_person"] as const;
 export type MeetingFormat = (typeof FORMATS)[number];
 
-/** Minutes east of UTC for a time zone at an instant (Bangkok +420). */
+/** Minutes east of UTC for a time zone at an instant (Tokyo +540). */
 function offsetMinutes(at: Date, timeZone: string): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
