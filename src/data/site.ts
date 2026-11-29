@@ -131,15 +131,15 @@ export const CONSULTING = {
   method: [
     {
       title: "Benchmark",
-      body: "How the leading organisations in your field solve the same problem, what is worth adopting, and why.",
+      body: "How the best organisations in your field solve the same problem, and what is worth adopting.",
     },
     {
       title: "Diagnosis",
-      body: "Your hardest problems, in your market and globally: what already works, what does not, and why.",
+      body: "Your hardest problems: what already works, what does not, and why.",
     },
     {
       title: "Constraints",
-      body: "What stands between the mission and the result: technology, regulation, politics, culture, finance and funding.",
+      body: "What stands in the way: technology, rules, politics, culture, money and funding.",
     },
     {
       title: "Roadmap",

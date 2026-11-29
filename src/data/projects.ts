@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     category: ["B2B Recruiting", "Critical Infrastructure", "US Operations"],
     summary:
       "Specialized direct-hire technical recruiting and licensed commercial subcontractor sourcing platform serving US commercial HVAC, electrical, data center, and marine infrastructure.",
-    short: "Technical recruiting and licensed subcontractor sourcing for US critical infrastructure.",
+    short: "Finds technical staff and licensed subcontractors for US critical infrastructure.",
     filters: ["B2B"],
     image: {
       src: "/images/projects/ittsui-works.jpg",
@@ -140,7 +140,7 @@ export const PROJECTS: Project[] = [
     category: ["B2B Staffing", "Fintech & Healthcare Ops", "Written-Scope Retainers"],
     summary:
       "Dedicated remote specialist platform supplying vetted bookkeeping, tax, and dental insurance verification pods working inside US accounting and dental practice software during US business hours.",
-    short: "Vetted bookkeeping, tax and dental insurance verification pods, on US hours, under written scope.",
+    short: "Vetted remote teams for bookkeeping, tax and dental insurance checks, working US hours.",
     filters: ["B2B"],
     image: {
       src: "/images/projects/seal-and-staff.jpg",

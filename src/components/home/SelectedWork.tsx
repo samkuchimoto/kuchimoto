@@ -18,7 +18,7 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
         </h2>
         <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end lg:text-right">
           <p className="mono max-w-[38ch] text-ink-2">
-            {ja ? JA_WORK.note : "Seven live production platforms engineered and operated by Kuchimoto LLC."}
+            {ja ? JA_WORK.note : "Seven live systems, built and run by Kuchimoto LLC."}
           </p>
           <Link href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-2 text-2xl font-medium tracking-[-0.03em]">
             {ja ? JA_WORK.all : "WORK"} <span className="text-ink-2">07</span>

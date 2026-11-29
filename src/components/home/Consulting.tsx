@@ -19,7 +19,7 @@ export function Consulting({ lang = "en" }: { lang?: Lang }) {
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
         <Reveal className="lg:col-span-7">
           <p className="mono text-ink-2">{C.practice}</p>
-          <h2 id="consulting-home-title" className="display display-lg mt-6">
+          <h2 id="consulting-home-title" className={`display mt-6 ${ja ? "text-[clamp(1.9rem,7.5vw,5.75rem)] sm:text-[clamp(2.6rem,6vw,5.75rem)]" : "display-lg"}`}>
             {ja ? JA_CONSULTING.title : "Strategic consulting."}
           </h2>
           <p className="mt-8 max-w-[44ch] text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.4] tracking-[-0.015em]">{C.lead}</p>

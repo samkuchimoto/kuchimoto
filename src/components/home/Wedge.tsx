@@ -44,9 +44,9 @@ export function Wedge({ lang = "en" }: { lang?: Lang }) {
       </Reveal>
 
       <Reveal className="mt-10 flex flex-wrap items-center justify-between gap-6">
-        <TapLink href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-3 text-[clamp(1.05rem,1.4vw,1.2rem)]">
+        <TapLink href={ja ? "/ja/work" : "/work"} className="group inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.05rem,1.4vw,1.2rem)]">
           <span>{t.proof}</span>
-          <span className="mono-12 inline-flex items-center gap-2 text-ink-2">
+          <span className="mono-12 inline-flex items-center gap-2 whitespace-nowrap text-ink-2">
             {t.proofLink}
             <Arrow className="h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5" />
           </span>
