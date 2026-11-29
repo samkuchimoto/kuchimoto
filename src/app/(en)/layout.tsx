@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Preloader } from "@/components/layout/Preloader";
 import { Providers } from "@/components/layout/Providers";
 import { SITE } from "@/data/site";
-import "./globals.css";
+import "../globals.css";
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
 const jetbrains = JetBrains_Mono({
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: { default: SITE.title, template: "%s · Kuchimoto" },
   description: SITE.description,
   applicationName: "Kuchimoto",
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/", languages: { en: "/", ja: "/ja", "x-default": "/" } },
   openGraph: {
     type: "website",
     siteName: "Kuchimoto",

@@ -6,7 +6,7 @@ import { MONOGRAPHS } from "@/data/site";
 export const metadata: Metadata = {
   title: "Monographs",
   description: "Independent investigations by Kuchimoto: research on hard problems, from public sources.",
-  alternates: { canonical: "/monographs" },
+  alternates: { canonical: "/monographs", languages: { en: "/monographs", ja: "/ja/monographs", "x-default": "/monographs" } },
   openGraph: { url: "/monographs", title: "Monographs · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 

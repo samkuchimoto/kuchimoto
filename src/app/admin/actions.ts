@@ -1,0 +1,131 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { draftAssist } from "@/lib/server/ai";
+import { requireAdmin, signIn, signOut } from "@/lib/server/admin-auth";
+import {
+  createDocument,
+  createOpportunity,
+  getOpportunity,
+  markInvoicePaid,
+  OPPORTUNITY_STATUSES,
+  setDocumentStatus,
+  setPartnerStatus,
+  updateOpportunity,
+  type DocKind,
+  type OpportunityStatus,
+} from "@/lib/server/crm";
+
+// Admin mutations (29 Nov 2026). Every action checks the session first; inputs are read from the form, trimmed and
+// bounded. Nothing here sends an email or charges anything.
+
+const v = (f: FormData, k: string, max = 5000) => String(f.get(k) ?? "").trim().slice(0, max);
+
+export async function loginAction(form: FormData) {
+  const ok = await signIn(v(form, "password", 200));
+  redirect(ok ? "/admin" : "/admin/login?error=1");
+}
+
+export async function logoutAction() {
+  await signOut();
+  redirect("/admin/login");
+}
+
+export async function createOpportunityAction(form: FormData) {
+  await requireAdmin();
+  const id = await createOpportunity({
+    source: "manual",
+    company: v(form, "company", 200),
+    contactName: v(form, "contactName", 120),
+    contactEmail: v(form, "contactEmail", 254),
+    country: v(form, "country", 80),
+    lang: v(form, "lang") === "ja" ? "ja" : "en",
+    track: v(form, "track", 40),
+    problem: v(form, "problem"),
+  });
+  redirect(`/admin/opportunities/${id}`);
+}
+
+export async function updateOpportunityAction(id: string, form: FormData) {
+  await requireAdmin();
+  const status = v(form, "status") as OpportunityStatus;
+  await updateOpportunity(id, {
+    status: OPPORTUNITY_STATUSES.includes(status) ? status : undefined,
+    problem: v(form, "problem"),
+    proposal: v(form, "proposal", 20000),
+    notes: v(form, "notes", 10000),
+    terms: {
+      basis: v(form, "termsBasis", 200),
+      amount: v(form, "termsAmount", 40),
+      currency: v(form, "termsCurrency", 3),
+      schedule: v(form, "termsSchedule", 2000),
+      agreedOn: v(form, "termsAgreedOn", 20),
+      signedBy: v(form, "termsSignedBy", 200),
+    },
+    referralFee: {
+      percent: v(form, "feePercent", 10),
+      amount: v(form, "feeAmount", 40),
+      currency: v(form, "feeCurrency", 3),
+      status: (["none", "due", "paid"].includes(v(form, "feeStatus")) ? v(form, "feeStatus") : "none") as "none" | "due" | "paid",
+      paidOn: v(form, "feePaidOn", 20),
+    },
+  });
+  revalidatePath(`/admin/opportunities/${id}`);
+  redirect(`/admin/opportunities/${id}?saved=1`);
+}
+
+export async function createDocumentAction(opportunityId: string, form: FormData) {
+  await requireAdmin();
+  const kind = (["quote", "invoice"].includes(v(form, "kind")) ? v(form, "kind") : "quote") as DocKind;
+  const items = [0, 1, 2, 3, 4, 5]
+    .map((i) => ({ description: v(form, `item${i}`, 300), quantity: Number(v(form, `qty${i}`, 12)) || 0, unitPrice: Number(v(form, `price${i}`, 16)) || 0 }))
+    .filter((i) => i.description && i.quantity > 0);
+  if (!items.length) redirect(`/admin/opportunities/${opportunityId}?doc=empty`);
+  const id = await createDocument({
+    opportunityId,
+    kind,
+    lang: v(form, "lang") === "en" ? "en" : "ja",
+    currency: v(form, "currency") === "USD" ? "USD" : "JPY",
+    dueDate: v(form, "dueDate", 10) || null,
+    client: { company: v(form, "clientCompany", 200), name: v(form, "clientName", 120), email: v(form, "clientEmail", 254), address: v(form, "clientAddress", 400) },
+    items,
+    taxRate: Math.min(Math.max(Number(v(form, "taxRate", 6)) / 100 || 0, 0), 0.25),
+    taxNote: v(form, "taxNote", 500),
+    notes: v(form, "notes", 2000),
+  });
+  redirect(`/admin/documents/${id}`);
+}
+
+export async function documentStatusAction(id: string, status: "issued" | "void" | "draft") {
+  await requireAdmin();
+  await setDocumentStatus(id, status);
+  revalidatePath(`/admin/documents/${id}`);
+}
+
+export async function markPaidAction(id: string, form: FormData) {
+  await requireAdmin();
+  const receipt = await markInvoicePaid(id, {
+    amount: Number(v(form, "amount", 16)) || 0,
+    date: v(form, "date", 10) || new Date().toISOString().slice(0, 10),
+    method: v(form, "method", 80),
+    reference: v(form, "reference", 120),
+  });
+  redirect(`/admin/documents/${receipt}`);
+}
+
+export async function partnerStatusAction(id: string, status: "approved" | "declined") {
+  await requireAdmin();
+  await setPartnerStatus(id, status);
+  revalidatePath("/admin/partners");
+}
+
+export async function aiAssistAction(id: string) {
+  await requireAdmin();
+  const o = await getOpportunity(id);
+  if (!o) redirect("/admin");
+  const result = await draftAssist(o);
+  await updateOpportunity(id, { ai: result });
+  revalidatePath(`/admin/opportunities/${id}`);
+  redirect(`/admin/opportunities/${id}#ai`);
+}

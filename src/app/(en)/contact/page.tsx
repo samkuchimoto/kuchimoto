@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Inquire",
   description:
     "Tell Kuchimoto the problem, with or without a technical specification: strategic consulting and research, or a software engineering and digital design commission. Each engagement is scoped by written proposal.",
-  alternates: { canonical: "/contact" },
+  alternates: { canonical: "/contact", languages: { en: "/contact", ja: "/ja/contact", "x-default": "/contact" } },
   openGraph: { url: "/contact", title: "Inquire · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 

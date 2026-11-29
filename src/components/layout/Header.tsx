@@ -7,7 +7,9 @@ import { useAudio } from "@/components/audio/AudioEngine";
 import { SoundToggle } from "@/components/audio/SoundToggle";
 import { Arrow } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { JA_NAV, JA_UI } from "@/data/ja";
 import { NAV } from "@/data/site";
+import { counterpart, type Lang } from "@/lib/i18n";
 
 /** True while any [data-dark] section passes under the wordmark (a 1 px line at its height). */
 function useDarkUnderHeader(pathname: string): boolean {
@@ -51,8 +53,14 @@ function useScrolled(): boolean {
   return scrolled;
 }
 
-export function Header() {
+export function Header({ lang = "en" }: { lang?: Lang }) {
   const pathname = usePathname();
+  const ja = lang === "ja";
+  const nav = ja ? JA_NAV : NAV;
+  // The same page in the other language (29 Nov 2026: English at the root, Japanese under /ja).
+  const other = counterpart(pathname);
+  const contact = ja ? "/ja/contact" : "/contact";
+  const inquire = ja ? JA_UI.inquire : "Inquire";
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const audio = useAudio();
@@ -88,13 +96,13 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/" || href === "/ja" ? pathname === href : pathname.startsWith(href));
 
   return (
     <>
       <Link
-        href="/"
-        aria-label="Kuchimoto, home"
+        href={ja ? "/ja" : "/"}
+        aria-label={ja ? JA_UI.homeLabel : "Kuchimoto, home"}
         className={`fixed top-4 left-1 z-50 flex h-10 items-center gap-1.5 rounded-full px-3 transition-[color,background-color,box-shadow] duration-500 sm:top-6 sm:left-5 lg:left-[40px] ${
           dark ? "text-washi" : "text-ink"
         } ${
@@ -114,13 +122,24 @@ export function Header() {
 
       <div className="fixed top-4 right-4 z-50 flex items-center gap-2 sm:top-6 sm:right-8 sm:gap-3 lg:right-[52px]">
         <SoundToggle />
+        <Link
+          href={other.href}
+          hrefLang={other.lang}
+          lang={other.lang}
+          onPointerEnter={audio.tap}
+          // The accessible name starts with the visible text (WCAG 2.5.3, label in name).
+          aria-label={ja ? "EN: English version" : "日本語: Japanese version"}
+          className="mono-12 hidden h-10 items-center rounded-full bg-surface px-4 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white sm:flex"
+        >
+          {ja ? "EN" : "日本語"}
+        </Link>
         <Magnetic className="hidden sm:block">
           <Link
-            href="/contact"
+            href={contact}
             onPointerEnter={audio.tap}
             className="group mono-12 flex h-10 items-center gap-3 rounded-full bg-ink pr-4 pl-5 font-medium text-washi shadow-[0_0_0_1px_rgb(255_255_255/0.1)] transition-colors hover:bg-black"
           >
-            Inquire
+            {inquire}
             <span className="block h-[5px] w-[5px] rounded-full bg-vermilion transition-transform duration-300 group-hover:scale-[1.8]" />
           </Link>
         </Magnetic>
@@ -136,7 +155,7 @@ export function Header() {
           onPointerEnter={audio.tap}
           className="mono-12 flex h-10 items-center gap-3 rounded-full bg-surface pr-4 pl-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white"
         >
-          <span className="w-[42px] text-left">{open ? "Close" : "Menu"}</span>
+          <span className={ja ? "min-w-[42px] text-left" : "w-[42px] text-left"}>{open ? (ja ? JA_UI.close : "Close") : ja ? JA_UI.menu : "Menu"}</span>
           <span
             className={`flex gap-[3px] transition-transform duration-500 ease-[var(--ease-out-expo)] ${open ? "rotate-90" : ""}`}
             aria-hidden="true"
@@ -151,7 +170,7 @@ export function Header() {
         ref={card}
         id="site-menu"
         role="dialog"
-        aria-label="Site menu"
+        aria-label={ja ? JA_UI.siteMenu : "Site menu"}
         inert={!open}
         className={`fixed top-[68px] right-4 left-4 z-50 origin-top-right transition-[opacity,transform,visibility] duration-500 ease-[var(--ease-out-expo)] sm:top-[80px] sm:right-8 sm:left-auto sm:w-[320px] lg:right-[52px] ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-3 scale-[0.97] opacity-0"
@@ -159,7 +178,7 @@ export function Header() {
       >
         <nav aria-label="Main" className="rounded-[14px] bg-surface p-2 shadow-[0_24px_60px_-24px_rgb(17_17_19/0.35),0_0_0_1px_var(--color-hairline)]">
           <ul>
-            {NAV.map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -178,12 +197,22 @@ export function Header() {
             ))}
           </ul>
           <Link
-            href="/contact"
+            href={contact}
             onClick={() => setOpen(false)}
             className="mono-12 mt-1 flex items-center justify-between rounded-[10px] bg-ink px-4 py-3.5 text-washi sm:hidden"
           >
-            Inquire
+            {inquire}
             <span className="block h-[6px] w-[6px] rounded-full bg-vermilion" />
+          </Link>
+          <Link
+            href={other.href}
+            hrefLang={other.lang}
+            lang={other.lang}
+            onClick={() => setOpen(false)}
+            className="mono-12 mt-1 flex items-center justify-between rounded-[10px] px-4 py-3.5 text-ink shadow-[0_0_0_1px_var(--color-hairline)] sm:hidden"
+          >
+            {ja ? "English" : "日本語"}
+            <Arrow dir="ne" className="h-3.5 w-3.5" />
           </Link>
         </nav>
         <Link

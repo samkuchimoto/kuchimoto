@@ -4,7 +4,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: "Legal notice & privacy",
   description: "Who publishes kuchimoto.com, who hosts it, and what happens to the details you send.",
-  alternates: { canonical: "/legal" },
+  alternates: { canonical: "/legal", languages: { en: "/legal", ja: "/ja/legal", "x-default": "/legal" } },
 };
 
 const SECTIONS: { title: string; body: React.ReactNode }[] = [

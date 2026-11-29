@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Studio",
   description:
     "Kuchimoto Studio, Practice II: software engineering and digital design. Custom websites, platforms and AI systems engineered from first principles when they are justified, each scoped by written proposal. You own 100% of the code.",
-  alternates: { canonical: "/studio" },
+  alternates: { canonical: "/studio", languages: { en: "/studio", ja: "/ja/studio", "x-default": "/studio" } },
   openGraph: { url: "/studio", title: "Studio · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 

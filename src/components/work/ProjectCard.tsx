@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { TapLink } from "@/components/ui/TapLink";
+import { JA_PROJECTS, JA_WORK } from "@/data/ja";
 import type { Project } from "@/data/projects";
+import type { Lang } from "@/lib/i18n";
+
 
 /**
  * One live system: the image (hover: a slow 1.03 zoom and a VIEW SYSTEM
@@ -13,12 +16,16 @@ export function ProjectCard({
   project,
   feature = false,
   priority = false,
+  lang = "en",
 }: {
   project: Project;
   feature?: boolean;
   priority?: boolean;
+  lang?: Lang;
 }) {
-  const href = `/work/${project.slug}`;
+  const ja = lang === "ja";
+  const J = JA_PROJECTS[project.slug];
+  const href = `${ja ? "/ja" : ""}/work/${project.slug}`;
   return (
     <article className="flex flex-col">
       <TapLink
@@ -43,11 +50,11 @@ export function ProjectCard({
           {project.index} / {project.domain}
         </span>
         <span aria-hidden="true" className="cursor-pill mono-12 flex h-11 items-center gap-2 rounded-full bg-surface px-5 font-medium whitespace-nowrap text-ink shadow-lg">
-          View system <Arrow dir="ne" className="h-3.5 w-3.5" />
+          {ja ? JA_WORK.view : "View system"} <Arrow dir="ne" className="h-3.5 w-3.5" />
         </span>
       </TapLink>
 
-      <p className={`mono text-ink-2 ${feature ? "mt-10" : "mt-5"}`}>{project.category.join(" · ")}</p>
+      <p className={`mono text-ink-2 ${feature ? "mt-10" : "mt-5"}`}>{(ja && J ? J.category : project.category).join(" · ")}</p>
       <div className="mt-2 flex items-start justify-between gap-6">
         <h3
           className={`font-medium tracking-[-0.035em] ${
@@ -65,11 +72,11 @@ export function ProjectCard({
         >
           {project.domain}
           <Arrow dir="ne" className="h-3 w-3" />
-          <span className="sr-only">(opens the live site)</span>
+          <span className="sr-only">{ja ? JA_WORK.opens : "(opens the live site)"}</span>
         </TapLink>
       </div>
       <p className={`mt-3 max-w-[62ch] leading-relaxed text-ink-2 ${feature ? "text-lg" : ""}`}>
-        {feature ? project.summary : project.short}
+        {ja && J ? (feature ? J.summary : J.short) : feature ? project.summary : project.short}
       </p>
     </article>
   );

@@ -2,6 +2,9 @@ import { Arrow } from "@/components/ui/Icons";
 import { Registration } from "@/components/ui/Registration";
 import { TapLink } from "@/components/ui/TapLink";
 import { MistField } from "@/components/webgl/MistField";
+import { JA_DARKBAND } from "@/data/ja";
+import type { Lang } from "@/lib/i18n";
+
 
 const LINKS = [
   { href: "/studio", label: "Studio" },
@@ -10,16 +13,17 @@ const LINKS = [
 ];
 
 /** The dark band: coastal mist over sumi water, the name, one open question, three ways on. */
-export function DarkBand() {
+export function DarkBand({ lang = "en" }: { lang?: Lang }) {
+  const ja = lang === "ja";
   return (
     <section data-dark="" className="defer-render relative isolate overflow-hidden bg-sumi text-washi" aria-label="Kuchimoto">
       <MistField />
       <div className="container-k relative flex min-h-[80vh] flex-col justify-end pt-40 pb-12 sm:min-h-[94vh] sm:pb-16">
         <p className="mono flex items-center justify-center gap-3 text-washi/70">
-          What comes next
+          {ja ? JA_DARKBAND.next : "What comes next"}
           <TapLink
             href="/lab"
-            aria-label="What comes next? Enter the Kuchimoto Lab"
+            aria-label={ja ? JA_DARKBAND.enterLab : "What comes next? Enter the Kuchimoto Lab"}
             className="group inline-grid h-7 w-7 -rotate-6 place-items-center rounded-[4px] bg-vermilion text-[17px] leading-none font-semibold tracking-normal text-washi normal-case transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-0 hover:scale-110"
           >
             ?
@@ -34,7 +38,7 @@ export function DarkBand() {
         </p>
         <Registration tone="text-washi/50" className="mt-6" />
         <nav aria-label="Explore" className="mt-12 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          {LINKS.map((l) => (
+          {(ja ? JA_DARKBAND.links : LINKS).map((l) => (
             <TapLink
               key={l.href}
               href={l.href}

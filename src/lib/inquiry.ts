@@ -42,7 +42,9 @@ export const InquirySchema = z.object({
     .optional()
     .default(""),
   note: safeText(2000).optional().default(""),
-  source: z.enum(["contact", "footer", "drawer"]).optional().default("contact"),
+  source: z.enum(["contact", "contact-ja", "footer", "drawer"]).optional().default("contact"),
+  /** The site language the form was sent from (29 Nov 2026: Japanese pages under /ja). */
+  lang: z.enum(["en", "ja"]).optional().default("en"),
   page: z.string().max(300).optional().default(""),
   /** Honeypot: people never see it, bots fill it. */
   website: z.string().max(500).optional().default(""),

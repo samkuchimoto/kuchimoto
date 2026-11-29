@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Strategic consulting",
   description:
     "Strategic consulting and independent research: diagnosis of hard operational and technical problems, international benchmarking, constraint analysis and prioritised roadmaps. Depth in ecology, agriculture, science and complex operations.",
-  alternates: { canonical: "/consulting" },
+  alternates: { canonical: "/consulting", languages: { en: "/consulting", ja: "/ja/consulting", "x-default": "/consulting" } },
   openGraph: { url: "/consulting", title: "Strategic consulting · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 

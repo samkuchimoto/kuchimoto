@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Work",
   description:
     "Seven live production platforms engineered and operated by Kuchimoto LLC: physics engines, global service platforms, B2B recruiting and staffing, civic commerce, luxury commerce and a mobile app.",
-  alternates: { canonical: "/work" },
+  alternates: { canonical: "/work", languages: { en: "/work", ja: "/ja/work", "x-default": "/work" } },
   openGraph: { url: "/work", title: "Work · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 

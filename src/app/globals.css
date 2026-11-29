@@ -378,3 +378,31 @@ html[data-js] [data-reveal][data-shown] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Japanese pages (29 Nov 2026): Latin keeps the display face, Japanese uses Noto Sans JP; looser tracking and
+   taller lines for kana and kanji; phrases kept whole at line ends where the browser supports it. */
+html[lang="ja"] body {
+  font-family: var(--font-jakarta), var(--font-noto-jp), "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  line-break: strict;
+}
+html[lang="ja"] :where(p, li, dd, dt, label, legend, td, th) {
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+html[lang="ja"] .display {
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+html[lang="ja"] :where(h1, h2, h3, .display) {
+  word-break: auto-phrase;
+}
+html[lang="ja"] :where(.mono, .mono-12) {
+  letter-spacing: 0.04em;
+}
+/* English set inside a Japanese page (the hero headline, project names) keeps the English display setting. */
+html[lang="ja"] [lang="en"].display,
+html[lang="ja"] [lang="en"] .display {
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  word-break: normal;
+}

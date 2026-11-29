@@ -9,6 +9,8 @@
 
 import { InquirySchema, MIN_FILL_MS, type Inquiry } from "@/lib/inquiry";
 import { recordEmails, saveLead, storageConfigured } from "@/lib/server/db";
+import { createOpportunity } from "@/lib/server/crm";
+import { JA_FORM } from "@/data/ja";
 import { rateLimited, sameOrigin } from "@/lib/server/guard";
 import { EmailNotConfiguredError, escapeHtml, sendEmail, sendSubmission } from "@/lib/server/mail";
 import { BLOCKERS, MARKETS, SECTORS, TRACK_OPTIONS } from "@/data/site";
@@ -25,7 +27,7 @@ async function notify(inquiry: Inquiry, id: string | null, stored: string): Prom
   const a = inquiry.attribution;
   try {
     await sendSubmission({
-      subject: `[Inquiry]${inquiry.budget ? `[${inquiry.budget}]` : ""} ${trackLabel(inquiry.track)} · ${inquiry.company || inquiry.name}`,
+      subject: `[Inquiry]${inquiry.lang === "ja" ? "[JA]" : ""}${inquiry.budget ? `[${inquiry.budget}]` : ""} ${trackLabel(inquiry.track)} · ${inquiry.company || inquiry.name}`,
       replyTo: inquiry.email,
       rows: [
         ["Name", inquiry.name],
@@ -42,6 +44,7 @@ async function notify(inquiry: Inquiry, id: string | null, stored: string): Prom
         ["WhatsApp", inquiry.whatsapp],
         ["Note", inquiry.note],
         ["Form", inquiry.source],
+        ["Language", inquiry.lang === "ja" ? "Japanese (answer in Japanese, with care: machine translation)" : "English"],
         ["Page", inquiry.page],
         ["Shared by (ref)", a.ref ?? ""],
         ["utm_source", a.utm_source ?? ""],
@@ -67,14 +70,25 @@ async function notify(inquiry: Inquiry, id: string | null, stored: string): Prom
 /** The reply to the visitor, from Samuel. Returns what happened, for the record. */
 async function autoReply(inquiry: Inquiry): Promise<string> {
   const first = inquiry.name.split(/\s+/)[0] ?? "";
-  const paragraphs = [
+  const ja = inquiry.lang === "ja";
+  // Japanese form: a Japanese reply (REVIEW: native check), honest that translation is used.
+  const paragraphs = ja
+    ? [
+        `${inquiry.name} 様`,
+        inquiry.track === "consulting"
+          ? "戦略コンサルティングについてのお問い合わせ、ありがとうございます。内容を拝見し、最初に確認する点と範囲の定め方を、私から直接ご連絡いたします。"
+          : `${JA_FORM.tracks[inquiry.track] ?? "ご依頼"}についてのお問い合わせ、ありがとうございます。内容を拝見し、範囲の定め方を私から直接ご連絡いたします。`,
+        "資料、スクリーンショット、参考例がございましたら、このメールにご返信ください。",
+        "本メールは翻訳を用いて日本語で作成しています。英語でのやり取りも可能です。",
+      ]
+    : [
     `Hi ${first},`,
     inquiry.track === "consulting"
       ? "Thanks for your request for a strategic consultation. I'll write back personally with what I'd look at first and how I'd scope it."
       : `Thanks for your request about ${trackLabel(inquiry.track).toLowerCase()}. I'll write back personally with how I'd scope it.`,
     "If you have a document, screenshot or example, reply to this email with it.",
-  ];
-  const signature = ["Samuel Louissaint", "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
+      ];
+  const signature = ["Samuel Louissaint", ja ? "創業者 · Kuchimoto LLC" : "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
   const html = `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#111113">${paragraphs
     .map((p) => `<p>${escapeHtml(p)}</p>`)
     .join("")}<p>${signature.map(escapeHtml).join("<br>")}</p></div>`;
@@ -82,7 +96,7 @@ async function autoReply(inquiry: Inquiry): Promise<string> {
     await sendEmail({
       from: process.env.LEAD_REPLY_FROM || "Samuel Louissaint <samuel@kuchimoto.com>",
       to: [inquiry.email],
-      subject: "Your Kuchimoto request: next steps",
+      subject: ja ? "【Kuchimoto】お問い合わせを受け付けました" : "Your Kuchimoto request: next steps",
       text: [...paragraphs, signature.join("\n")].join("\n\n"),
       html,
       replyTo: "samuel@kuchimoto.com",
@@ -134,6 +148,7 @@ export async function POST(request: Request) {
         message: inquiry.scope,
         source: inquiry.source,
         page: inquiry.page,
+        lang: inquiry.lang,
         attribution: inquiry.attribution,
         details: {
           sectors: inquiry.sectors,
@@ -145,6 +160,21 @@ export async function POST(request: Request) {
         },
       });
       stored = "Yes";
+      // The commercial pipeline: every saved inquiry opens an opportunity. A failure here never loses the lead.
+      try {
+        await createOpportunity({
+          source: "inquiry",
+          leadId: id,
+          company: inquiry.company,
+          contactName: inquiry.name,
+          contactEmail: inquiry.email,
+          lang: inquiry.lang,
+          track: inquiry.track,
+          problem: inquiry.scope,
+        });
+      } catch (error) {
+        console.error("[inquire] could not open the opportunity", error);
+      }
     } catch (error) {
       console.error("[inquire] could not save", error);
       stored = "FAILED: see the Vercel logs";

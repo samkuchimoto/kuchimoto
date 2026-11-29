@@ -1,20 +1,18 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
-import { neon } from "@neondatabase/serverless";
+import { sqlClient, storageConfigured as configured } from "./sql";
 
 // The kuchimoto-leads Neon database (DATABASE_URL, set by the Vercel
 // integration). Every inquiry is written here before any email goes out,
 // so a failed email never loses one. The tables are the ones the previous
 // site created; the two attribution columns are added if missing.
 
-const url = () => process.env.DATABASE_URL || process.env.POSTGRES_URL;
-
-export const storageConfigured = () => Boolean(url());
+export const storageConfigured = configured;
 
 let leadsReady: Promise<unknown> | null = null;
 
 function leadsDb() {
-  const sql = neon(url()!);
+  const sql = sqlClient();
   leadsReady ??= (async () => {
     await sql`
       CREATE TABLE IF NOT EXISTS leads (
@@ -58,6 +56,8 @@ export type LeadRow = {
   source: string;
   page: string;
   attribution: Record<string, string>;
+  /** The site language the inquiry came from (en or ja). */
+  lang?: string;
   /** The optional detail answers, kept as they were given. */
   details?: Record<string, unknown>;
 };
@@ -72,7 +72,7 @@ export async function saveLead(lead: LeadRow): Promise<string> {
   const rows = await sql`
     INSERT INTO leads (token, status, email, need, business, source, page, lang, name, company, message, budget, timeline,
       landing_page, referrer, utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, ref, fbclid, details)
-    VALUES (${token}, 'complete', ${lead.email}, ${lead.need}, 'studio', ${lead.source}, ${lead.page}, 'en',
+    VALUES (${token}, 'complete', ${lead.email}, ${lead.need}, 'studio', ${lead.source}, ${lead.page}, ${lead.lang ?? 'en'},
       ${orNull(lead.name)}, ${orNull(lead.company)}, ${lead.message.slice(0, 5000)}, ${orNull(lead.budget)}, ${orNull(lead.timeline)},
       ${orNull(a.landing_page)}, ${orNull(a.referrer)}, ${orNull(a.utm_source)}, ${orNull(a.utm_medium)},
       ${orNull(a.utm_campaign)}, ${orNull(a.utm_term)}, ${orNull(a.utm_content)}, ${orNull(a.gclid)},
@@ -116,7 +116,7 @@ export type PaymentFields = {
 let paymentsReady: Promise<unknown> | null = null;
 
 function paymentsDb() {
-  const sql = neon(url()!);
+  const sql = sqlClient();
   paymentsReady ??= sql`
     CREATE TABLE IF NOT EXISTS payments (
       session_id text PRIMARY KEY,

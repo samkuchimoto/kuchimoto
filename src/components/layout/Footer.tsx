@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Hanko } from "@/components/ui/Hanko";
+import { JA_SITE, JA_UI } from "@/data/ja";
 import { SITE } from "@/data/site";
+import type { Lang } from "@/lib/i18n";
 import { QuickScope, ScrollTop } from "./FooterClient";
 
 const LINKS = [
@@ -12,7 +14,18 @@ const LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Footer() {
+const JA_LINKS = [
+  { href: "/ja/company", label: "会社概要" },
+  { href: "/ja/work", label: "実績" },
+  { href: "/ja/consulting", label: "コンサルティング" },
+  { href: "/ja/studio", label: "スタジオ" },
+  { href: "/ja/monographs", label: "モノグラフ" },
+  { href: "/ja/partners", label: "パートナー" },
+  { href: "/ja/contact", label: "お問い合わせ" },
+];
+
+export function Footer({ lang = "en" }: { lang?: Lang }) {
+  const ja = lang === "ja";
   return (
     <footer className="defer-render relative bg-washi text-ink">
       <div className="container-k">
@@ -24,12 +37,12 @@ export function Footer() {
               <br />
               {SITE.address[1]}
             </p>
-            <p className="mono mt-5 max-w-[26ch] text-ink-2">{SITE.region}</p>
+            <p className="mono mt-5 max-w-[26ch] text-ink-2">{ja ? JA_SITE.region : SITE.region}</p>
           </address>
 
           <div className="md:col-span-3">
             <ul className="space-y-1.5">
-              {LINKS.map((l) => (
+              {(ja ? JA_LINKS : LINKS).map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-lg transition-colors hover:text-ink-2">
                     {l.label}
@@ -37,7 +50,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mono mt-8 text-ink-2">Direct business inquiries</p>
+            <p className="mono mt-8 text-ink-2">{ja ? JA_UI.footerDirect : "Direct business inquiries"}</p>
             <a href={`mailto:${SITE.email}`} className="mt-1 inline-block text-lg underline-offset-4 hover:underline">
               {SITE.email}
             </a>
@@ -45,11 +58,11 @@ export function Footer() {
 
           <div className="md:col-span-6 lg:col-span-5 lg:col-start-8">
             <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1] tracking-[-0.035em]">
-              What problem
+              {ja ? JA_UI.footerTitle[0] : "What problem"}
               <br />
-              are you solving?
+              {ja ? JA_UI.footerTitle[1] : "are you solving?"}
             </h2>
-            <QuickScope />
+            <QuickScope lang={lang} />
           </div>
         </div>
 
@@ -62,11 +75,11 @@ export function Footer() {
             <Link href="/lab" className="hover:text-ink">
               R&amp;D: kuchimoto.com/lab
             </Link>
-            <span>100% Custom Code</span>
-            <Link href="/legal" className="hover:text-ink">
-              Legal &amp; Privacy
+            <span>{ja ? JA_UI.customCode : "100% Custom Code"}</span>
+            <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-ink">
+              {ja ? JA_UI.legal : "Legal & Privacy"}
             </Link>
-            <ScrollTop />
+            <ScrollTop lang={lang} />
           </div>
         </div>
       </div>

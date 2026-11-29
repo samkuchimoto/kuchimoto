@@ -13,7 +13,8 @@ const SECURITY_HEADERS = [
 // /ja) had pages that no longer exist. Each old address lands on its
 // closest page today, so shared links and search results keep working.
 const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
-  { source: "/:lang(en|ja)", destination: "/" },
+  // 29 Nov 2026: /ja is the Japanese site again, so only the old /en addresses fold into the root.
+  { source: "/en", destination: "/" },
   { source: "/:lang(en|ja)?/happy-homes/:path*", destination: "https://halohappyhomes.com" },
   { source: "/:lang(en|ja)?/happy-homes", destination: "https://halohappyhomes.com" },
   { source: "/:lang(en|ja)?/bambootails", destination: "https://bambootails.com" },
@@ -23,16 +24,22 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/:lang(en|ja)?/payment-success", destination: "/contact" },
   { source: "/:lang(en|ja)?/merci", destination: "/contact" },
   { source: "/:lang(en|ja)?/thank-you", destination: "/contact" },
-  { source: "/:lang(en|ja)?/mentions-legales", destination: "/legal" },
+  { source: "/en/mentions-legales", destination: "/legal" },
+  { source: "/mentions-legales", destination: "/legal" },
+  { source: "/ja/mentions-legales", destination: "/ja/legal" },
   { source: "/:lang(en|ja)?/cgv", destination: "/legal" },
-  { source: "/:lang(en|ja)?/confidentialite", destination: "/legal" },
+  { source: "/:lang(en)?/confidentialite", destination: "/legal" },
+  { source: "/ja/confidentialite", destination: "/ja/legal" },
   { source: "/privacy", destination: "/legal" },
   { source: "/projects", destination: "/work" },
-  { source: "/:lang(en|ja)/:path*", destination: "/:path*" },
+  { source: "/en/:path*", destination: "/:path*" },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Local tests only (DATABASE_URL=pglite:memory): kept out of the server bundle.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  experimental: { globalNotFound: true },
   images: { formats: ["image/avif", "image/webp"], qualities: [70, 80] },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
