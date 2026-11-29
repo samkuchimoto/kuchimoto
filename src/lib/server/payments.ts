@@ -15,6 +15,12 @@ import { stripe } from "./stripe";
 
 export const cardPaymentsEnabled = () => Boolean(stripe()) && process.env.KUCHIMOTO_CARD_PAYMENTS === "on";
 
+/**
+ * The seller on every document is Kuchimoto LLC, a US company: the Stripe account taking the money must be that company's
+ * own (a US account of business type "company"), never a personal or other business's account. Checked on every checkout.
+ */
+export const isCompanyAccount = (a: { country?: string | null; business_type?: string | null }) => a.country === "US" && a.business_type === "company";
+
 export const clientPageUrl = (token: string) => `${SITE.url}/pay/${token}`;
 
 /** Stripe amounts are in the smallest unit: yen have none, dollars and euros have cents. */
@@ -43,6 +49,8 @@ export type AccountStatus =
       currency: string;
       charges: boolean;
       payouts: boolean;
+      /** A US company account: the only kind allowed to take Kuchimoto LLC's card payments. */
+      company: boolean;
       due: string[];
       webhook: string;
     };
@@ -73,6 +81,7 @@ export async function accountStatus(): Promise<AccountStatus> {
       descriptor: a.settings?.payments?.statement_descriptor || a.settings?.card_payments?.statement_descriptor_prefix || "",
       currency: (a.default_currency ?? "").toUpperCase(),
       charges: Boolean(a.charges_enabled),
+      company: isCompanyAccount(a),
       payouts: Boolean(a.payouts_enabled),
       due: a.requirements?.currently_due ?? [],
       webhook,

@@ -208,7 +208,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
               <option value="100">100% upfront</option>
             </select>
           </Field>
-          <Field label="Payment link for an invoice (optional, only while card payment is off: a payment page from your own existing account, https)" wide>
+          <Field label="Payment link for an invoice (while card payment is off: the pay link of a Mercury invoice from Kuchimoto LLC's account, https)" wide>
             <input name="paymentLink" type="url" placeholder="https://" className={input} />
           </Field>
           <div className="sm:col-span-4">
