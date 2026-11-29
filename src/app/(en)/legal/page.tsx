@@ -35,6 +35,11 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
           followed, the page that sent you, and the first page you opened.
         </p>
         <p>When you propose a partnership or register a referral: what you enter in that form.</p>
+        <p>
+          When you accept a quotation on its client page: your name, title, company and email, the time, your IP address and
+          browser, kept as the record of the agreement. When you pay an invoice by card: the payer&apos;s name, email and
+          billing address, the amount and Stripe&apos;s reference. We never receive your card number.
+        </p>
         <p>We use these details only to answer your request, prepare a scope and follow up on it. We do not sell them.</p>
       </>
     ),
@@ -43,10 +48,22 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Where it is kept",
     body: (
       <p>
-        Inquiries and partnership details are stored in a Neon Postgres database and delivered by email through Resend,
+        Inquiries, partnership details, acceptances and payment records are stored in a Neon Postgres database and delivered by email through Resend,
         on servers hosted by Vercel, all in the United States and all service providers acting on our behalf. They are
         kept as long as needed to answer and follow up on your request, and deleted sooner on request.
       </p>
+    ),
+  },
+  {
+    title: "Payments",
+    body: (
+      <>
+        <p>
+          Card payments are made on Stripe&apos;s own secure pages and processed by Stripe under its privacy policy
+          (stripe.com/privacy). {SITE.legalName} does not receive or store card numbers.
+        </p>
+        <p>The scope, price, payment terms and any refund are those of the written proposal you accept.</p>
+      </>
     ),
   },
   {
@@ -102,7 +119,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
 export default function LegalPage() {
   return (
     <section className="container-k pt-32 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="legal-title">
-      <p className="mono text-ink-2">Updated 24 November 2026</p>
+      <p className="mono text-ink-2">Updated 30 November 2026</p>
       <h1 id="legal-title" className="display mt-6 text-[clamp(3rem,7vw,6rem)]">
         Legal notice &amp; privacy
       </h1>

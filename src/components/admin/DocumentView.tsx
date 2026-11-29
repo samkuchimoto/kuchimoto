@@ -1,6 +1,7 @@
 import { SITE } from "@/data/site";
 import type { LineItem } from "@/lib/server/crm";
 import { totals } from "@/lib/server/crm";
+import { money } from "@/lib/server/payments";
 import type { Row } from "@/lib/server/sql";
 
 // A quotation, invoice or receipt, in Japanese or English, laid out for A4 printing (29 Nov 2026).
@@ -19,6 +20,8 @@ const L = {
     totalLabel: "ご請求金額", quoteTotal: "お見積金額", receiptTotal: "領収金額", but: (s: string) => `但し、${s}の代金として`,
     pending: "見本（専門家による確認前の書式のため、発行には使用できません）",
     payOnline: "オンラインでのお支払い",
+    payCard: "カードでのオンラインお支払い",
+    acceptOnline: "オンラインでのご承諾",
     accept: "ご承諾の場合は、本見積書にご署名のうえご返送いただくか、メールにてその旨をお知らせください。",
     acceptFields: ["ご承諾日", "会社名・ご担当者名", "ご署名"],
   },
@@ -31,6 +34,8 @@ const L = {
     totalLabel: "Amount due", quoteTotal: "Quoted amount", receiptTotal: "Amount received", but: (s: string) => `For: ${s}`,
     pending: "Specimen: template pending professional review, not for issue",
     payOnline: "Pay online",
+    payCard: "Pay online by card",
+    acceptOnline: "Or accept it online",
     accept: "To accept this quotation, sign and return it, or confirm your acceptance by email.",
     acceptFields: ["Date accepted", "Company, name and title", "Signature"],
   },
@@ -39,21 +44,23 @@ const L = {
 const day = (v: unknown) => (v ? (v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10)) : "");
 const jaDate = (iso: string) => (iso ? `${iso.slice(0, 4)}年${Number(iso.slice(5, 7))}月${Number(iso.slice(8, 10))}日` : "");
 
-export function money(n: number, currency: string) {
-  return currency === "JPY"
-    ? `¥${Math.round(n).toLocaleString("ja-JP")}`
-    : `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+export { money };
 
 export function DocumentView({
   doc,
   payment,
   pending = false,
+  payUrl,
+  cardOn = false,
 }: {
   doc: Row;
   payment: { configured: boolean; text: string };
   /** A Japanese document whose template is not yet professionally reviewed: shown as a specimen. */
   pending?: boolean;
+  /** The client's page for this document (accept a quotation, pay an invoice), printed on the document. */
+  payUrl?: string;
+  /** Card payment is switched on: the invoice's page takes the payment. */
+  cardOn?: boolean;
 }) {
   const lang = doc.lang === "en" ? "en" : "ja";
   const t = L[lang];
@@ -62,6 +69,7 @@ export function DocumentView({
   const date = (v: unknown) => (lang === "ja" ? jaDate(day(v)) : day(v));
   const client = (doc.client ?? {}) as { company?: string; name?: string; email?: string; address?: string };
   const kind = doc.kind as "quote" | "invoice" | "receipt";
+  const cardLink = kind === "invoice" && cardOn && payUrl ? payUrl : "";
   return (
     <article lang={lang} className="relative mx-auto w-full max-w-[794px] bg-white p-8 text-[13px] leading-relaxed text-ink shadow-[0_0_0_1px_var(--color-hairline)] sm:p-12 print:max-w-none print:p-0 print:shadow-none">
       {doc.status === "draft" && (
@@ -136,7 +144,7 @@ export function DocumentView({
         <tfoot className="tabular-nums">
           <tr>
             <td colSpan={3} className="pt-4 text-right text-ink-2">{t.subtotal}</td>
-            <td className="pt-4 text-right whitespace-nowrap">{money(sum.subtotal, doc.currency)}</td>
+            <td className="pt-4 pl-3 text-right whitespace-nowrap">{money(sum.subtotal, doc.currency)}</td>
           </tr>
           {/* No tax line at 0% unless a note explains the treatment (set per document, as the tax adviser advises). */}
           {(sum.rate > 0 || doc.tax_note) && (
@@ -149,7 +157,7 @@ export function DocumentView({
           )}
           <tr className="text-[15px] font-semibold">
             <td colSpan={3} className="pt-2 text-right">{t.total}</td>
-            <td className="pt-2 text-right whitespace-nowrap">{money(sum.total, doc.currency)}</td>
+            <td className="pt-2 pl-3 text-right whitespace-nowrap">{money(sum.total, doc.currency)}</td>
           </tr>
         </tfoot>
       </table>
@@ -171,8 +179,13 @@ export function DocumentView({
       {kind !== "receipt" && (
         <section className="mt-8">
           <h2 className="mono text-ink-2">{t.pay}</h2>
-          <p className="mt-1 whitespace-pre-line">{payment.configured ? payment.text : doc.payment_link ? "" : t.paySeparately}</p>
-          {kind === "invoice" && doc.payment_link && (
+          <p className="mt-1 whitespace-pre-line">{payment.configured ? payment.text : doc.payment_link || cardLink ? "" : t.paySeparately}</p>
+          {cardLink && (
+            <p className="mt-1">
+              {t.payCard}: <a href={cardLink} className="break-all underline underline-offset-4">{cardLink}</a>
+            </p>
+          )}
+          {kind === "invoice" && !cardLink && doc.payment_link && (
             <p className="mt-1">
               {t.payOnline}: <a href={doc.payment_link} className="break-all underline underline-offset-4">{doc.payment_link}</a>
             </p>
@@ -188,6 +201,11 @@ export function DocumentView({
       {kind === "quote" && (
         <section className="mt-8">
           <p>{t.accept}</p>
+          {payUrl && (
+            <p className="mt-1">
+              {t.acceptOnline}: <a href={payUrl} className="break-all underline underline-offset-4">{payUrl}</a>
+            </p>
+          )}
           <dl className="mt-4 grid gap-4 sm:grid-cols-3">
             {t.acceptFields.map((f) => (
               <div key={f} className="border-b border-ink pb-6">

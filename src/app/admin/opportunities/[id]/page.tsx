@@ -63,6 +63,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
             <select name="termsCurrency" defaultValue={terms.currency || "JPY"} className={input}>
               <option>JPY</option>
               <option>USD</option>
+              <option>EUR</option>
             </select>
           </Field>
         </div>
@@ -87,6 +88,7 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
             <select name="feeCurrency" defaultValue={fee.currency || "JPY"} className={input}>
               <option>JPY</option>
               <option>USD</option>
+              <option>EUR</option>
             </select>
           </Field>
           <Field label="Status">
@@ -161,9 +163,10 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
             </select>
           </Field>
           <Field label="Currency">
-            <select name="currency" className={input} defaultValue="JPY">
+            <select name="currency" className={input} defaultValue={o.lang === "ja" ? "JPY" : "USD"}>
               <option>JPY</option>
               <option>USD</option>
+              <option>EUR</option>
             </select>
           </Field>
           <Field label="Valid until / due">
@@ -197,7 +200,15 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
           <Field label="Notes on the document" wide>
             <input name="notes" className={input} />
           </Field>
-          <Field label="Payment link for an invoice (optional: a payment page from your own existing account, https)" wide>
+          <Field label="Quotation: invoiced on online acceptance">
+            <select name="upfrontPercent" className={input} defaultValue="0">
+              <option value="0">Nothing (acceptance only)</option>
+              <option value="30">30% upfront</option>
+              <option value="50">50% upfront</option>
+              <option value="100">100% upfront</option>
+            </select>
+          </Field>
+          <Field label="Payment link for an invoice (optional, only while card payment is off: a payment page from your own existing account, https)" wide>
             <input name="paymentLink" type="url" placeholder="https://" className={input} />
           </Field>
           <div className="sm:col-span-4">

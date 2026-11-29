@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin, signIn, signOut } from "@/lib/server/admin-auth";
 import {
+  asCurrency,
   createDocument,
   createOpportunity,
   documentPending,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/server/crm";
 
 // Admin mutations (29 Nov 2026). Every action checks the session first; inputs are read from the form, trimmed and
-// bounded. Nothing here sends an email or charges anything.
+// bounded. Nothing here sends an email or charges anything; clients act on their own pages (src/app/pay).
 
 const v = (f: FormData, k: string, max = 5000) => String(f.get(k) ?? "").trim().slice(0, max);
 
@@ -90,7 +91,7 @@ export async function createDocumentAction(opportunityId: string, form: FormData
     opportunityId,
     kind,
     lang: v(form, "lang") === "en" ? "en" : "ja",
-    currency: v(form, "currency") === "USD" ? "USD" : "JPY",
+    currency: asCurrency(v(form, "currency", 3)),
     dueDate: v(form, "dueDate", 10) || null,
     client: { company: v(form, "clientCompany", 200), name: v(form, "clientName", 120), email: v(form, "clientEmail", 254), address: v(form, "clientAddress", 400) },
     items,
@@ -98,6 +99,7 @@ export async function createDocumentAction(opportunityId: string, form: FormData
     taxNote: v(form, "taxNote", 500),
     notes: v(form, "notes", 2000),
     paymentLink: v(form, "paymentLink", 500),
+    upfrontPercent: Number(v(form, "upfrontPercent", 3)) || 0,
   });
   redirect(`/admin/documents/${id}`);
 }

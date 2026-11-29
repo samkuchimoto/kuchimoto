@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EngagementSteps } from "@/components/contact/EngagementSteps";
 import { InquiryForm } from "@/components/contact/InquiryForm";
 import { JA_CONSULTING, JA_CONTACT, JA_ENGINEERING, JA_TRACKS } from "@/data/ja";
 import { SITE, TRACKS } from "@/data/site";
@@ -54,6 +55,7 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
             </div>
           </dl>
           <p className="mono mt-4 text-ink-2">{JA_CONTACT.note}</p>
+          <EngagementSteps lang="ja" />
           <p className="mt-8 leading-relaxed text-ink-2">{JA_CONTACT.language}</p>
           <p className="mt-6">
             <a href={`mailto:${SITE.email}`} className="text-lg underline-offset-4 hover:underline">

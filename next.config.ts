@@ -21,7 +21,9 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/:lang(en|ja)?/bambootails", destination: "https://bambootails.com" },
   { source: "/:lang(en|ja)?/a-propos", destination: "/studio" },
   { source: "/:lang(en|ja)?/demo-triage", destination: "/lab" },
-  { source: "/:lang(en|ja)?/pay/:path*", destination: "/contact" },
+  // Only the old prototype offer: /pay/<token> is the client page of a document since 30 Nov 2026.
+  { source: "/:lang(en|ja)?/pay/prototype", destination: "/contact" },
+  { source: "/:lang(en|ja)/pay/:path*", destination: "/contact" },
   { source: "/:lang(en|ja)?/payment-success", destination: "/contact" },
   { source: "/:lang(en|ja)?/merci", destination: "/contact" },
   { source: "/:lang(en|ja)?/thank-you", destination: "/contact" },

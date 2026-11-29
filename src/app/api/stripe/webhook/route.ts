@@ -6,6 +6,8 @@
 // checkout.session.completed and checkout.session.async_payment_succeeded.
 //   - The 48-hour prototype (metadata kind "prototype"): saved in the
 //     payments table, then emailed as "[Paid €490] {name} · {email}".
+//   - A Kuchimoto LLC invoice paid on its client page (metadata kind "document"): the invoice is settled, the receipt
+//     issued and both sides emailed, once (lib/server/payments.ts settleCheckout; the return page does the same).
 //   - A Happy Homes Thailand booking (while THAILAND_CARD_PAYMENTS is on):
 //     emailed with its booking details, as before.
 // A failed save or email answers 500, so Stripe tries again later.
@@ -13,6 +15,7 @@
 import type Stripe from "stripe";
 import { markPaymentNotified, savePayment, storageConfigured } from "@/lib/server/db";
 import { sendSubmission } from "@/lib/server/mail";
+import { settleCheckout } from "@/lib/server/payments";
 import { stripe } from "@/lib/server/stripe";
 
 function address(details: Stripe.Checkout.Session.CustomerDetails | null): string {
@@ -132,6 +135,16 @@ export async function POST(request: Request) {
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const session = event.data.object;
     if (session.metadata?.kind === "prototype") return prototypePaid(session);
+    if (session.metadata?.kind === "document") {
+      try {
+        await settleCheckout(session);
+      } catch (error) {
+        // Not saved: answer 500 so Stripe delivers the event again.
+        console.error("[stripe-webhook] could not settle", error instanceof Error ? error.message.slice(0, 200) : "");
+        return new Response("not settled", { status: 500 });
+      }
+      return new Response("ok");
+    }
     // Happy Homes Thailand bookings are the only baht payments. Anything else
     // on this Stripe account (Ittsui's subscriptions) has its own webhook.
     if (session.currency === "thb") return bookingPaid(session);

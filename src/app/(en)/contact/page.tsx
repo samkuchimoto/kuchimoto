@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { EngagementSteps } from "@/components/contact/EngagementSteps";
 import { InquiryForm } from "@/components/contact/InquiryForm";
 import { Hanko } from "@/components/ui/Hanko";
 import { CONSULTING, ENGINEERING, SITE, TRACKS } from "@/data/site";
@@ -54,6 +55,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
             </div>
           </dl>
           <p className="mono mt-4 text-ink-2">Each engagement is defined by its own written proposal.</p>
+          <EngagementSteps />
 
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
             <div>
