@@ -2,12 +2,13 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { draftAssist } from "@/lib/server/ai";
 import { requireAdmin, signIn, signOut } from "@/lib/server/admin-auth";
 import {
   createDocument,
   createOpportunity,
-  getOpportunity,
+  documentPending,
+  getDocument,
+  listPartners,
   markInvoicePaid,
   OPPORTUNITY_STATUSES,
   setDocumentStatus,
@@ -34,11 +35,14 @@ export async function logoutAction() {
 
 export async function createOpportunityAction(form: FormData) {
   await requireAdmin();
+  // A deal with an approved partner as the client: the partner pays Kuchimoto LLC for an agreed service.
+  const partner = (await listPartners()).find((p) => p.id === v(form, "partnerId", 40) && p.status === "approved");
   const id = await createOpportunity({
-    source: "manual",
-    company: v(form, "company", 200),
-    contactName: v(form, "contactName", 120),
-    contactEmail: v(form, "contactEmail", 254),
+    source: partner ? "partner" : "manual",
+    partnerId: partner ? (partner.id as string) : null,
+    company: v(form, "company", 200) || (partner?.company as string) || "",
+    contactName: v(form, "contactName", 120) || (partner?.name as string) || "",
+    contactEmail: v(form, "contactEmail", 254) || (partner?.email as string) || "",
     country: v(form, "country", 80),
     lang: v(form, "lang") === "ja" ? "ja" : "en",
     track: v(form, "track", 40),
@@ -93,18 +97,25 @@ export async function createDocumentAction(opportunityId: string, form: FormData
     taxRate: Math.min(Math.max(Number(v(form, "taxRate", 6)) / 100 || 0, 0), 0.25),
     taxNote: v(form, "taxNote", 500),
     notes: v(form, "notes", 2000),
+    paymentLink: v(form, "paymentLink", 500),
   });
   redirect(`/admin/documents/${id}`);
 }
 
 export async function documentStatusAction(id: string, status: "issued" | "void" | "draft") {
   await requireAdmin();
+  if (status === "issued") {
+    const doc = await getDocument(id);
+    if (!doc || documentPending(doc)) redirect(`/admin/documents/${id}?blocked=1`);
+  }
   await setDocumentStatus(id, status);
   revalidatePath(`/admin/documents/${id}`);
 }
 
 export async function markPaidAction(id: string, form: FormData) {
   await requireAdmin();
+  const invoice = await getDocument(id);
+  if (!invoice || documentPending(invoice)) redirect(`/admin/documents/${id}?blocked=1`);
   const receipt = await markInvoicePaid(id, {
     amount: Number(v(form, "amount", 16)) || 0,
     date: v(form, "date", 10) || new Date().toISOString().slice(0, 10),
@@ -118,14 +129,4 @@ export async function partnerStatusAction(id: string, status: "approved" | "decl
   await requireAdmin();
   await setPartnerStatus(id, status);
   revalidatePath("/admin/partners");
-}
-
-export async function aiAssistAction(id: string) {
-  await requireAdmin();
-  const o = await getOpportunity(id);
-  if (!o) redirect("/admin");
-  const result = await draftAssist(o);
-  await updateOpportunity(id, { ai: result });
-  revalidatePath(`/admin/opportunities/${id}`);
-  redirect(`/admin/opportunities/${id}#ai`);
 }

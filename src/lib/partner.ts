@@ -14,12 +14,13 @@ export const ORG_TYPES = [
 ] as const;
 
 export const RELATIONSHIPS = [
-  { id: "project", en: "Project collaboration", ja: "プロジェクトでの協業" },
+  { id: "project", en: "Commercial or project collaboration", ja: "事業・プロジェクトでの協業" },
+  { id: "agency", en: "Agency partnership", ja: "制作会社・エージェンシーとしての提携" },
   { id: "subcontract", en: "Technical subcontracting", ja: "技術面での再委託" },
   { id: "research", en: "Strategic research collaboration", ja: "戦略リサーチでの協業" },
   { id: "referral", en: "Commercial referrals", ja: "案件のご紹介" },
   { id: "bizdev", en: "International business development", ja: "国際的な事業開発" },
-  { id: "reseller", en: "Independent reseller arrangement", ja: "独立した販売代理" },
+  { id: "reseller", en: "Independent reseller arrangement", ja: "独立した再販（リセラー）契約" },
   { id: "revenue", en: "Revenue sharing", ja: "レベニューシェア" },
 ] as const;
 
@@ -46,7 +47,11 @@ export const PartnerApplication = z.object({
   lang: z.enum(["en", "ja"]).optional().default("en"),
   hp: z.string().max(200).optional().default(""),
   elapsed: z.number().optional().default(0),
-  attribution: z.record(z.string(), z.string().max(500)).optional().default({}),
+  attribution: z
+    .record(z.string().max(40), z.string().max(500))
+    .refine((o) => Object.keys(o).length <= 12, "attribution")
+    .optional()
+    .default({}),
 });
 
 export const ReferralRegistration = z.object({

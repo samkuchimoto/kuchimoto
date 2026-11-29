@@ -7,7 +7,7 @@ import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "お問い合わせ",
-  description: "技術的な仕様の有無にかかわらず、課題をお聞かせください。戦略コンサルティング・リサーチ、またはソフトウェアエンジニアリング・デジタルデザインのご依頼。各委託は書面のご提案で範囲を定めます。",
+  description: "技術的な仕様の有無にかかわらず、課題をお聞かせください。戦略コンサルティング・リサーチ、またはソフトウェアエンジニアリング・デジタルデザインのご依頼。各案件の範囲は書面のご提案で定めます。",
   alternates: alternates("/contact", "ja"),
 };
 
@@ -43,6 +43,14 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
                   {JA_TRACKS[t.id].title}
                 </dd>
               ))}
+            </div>
+            <div className="border-b border-hairline-strong py-4">
+              <dt className="mono text-ink-2">協業・再委託・ご紹介・販売代理</dt>
+              <dd className="mt-2 text-[15px]">
+                <Link href="/ja/partners#apply" className="underline-offset-4 hover:underline">
+                  パートナーシップのページからお問い合わせください
+                </Link>
+              </dd>
             </div>
           </dl>
           <p className="mono mt-4 text-ink-2">{JA_CONTACT.note}</p>

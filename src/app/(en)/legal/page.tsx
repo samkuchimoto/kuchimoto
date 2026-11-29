@@ -31,9 +31,10 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <>
         <p>
           When you send the inquiry form: your name, email, company or website, the kind of work, the
-          field, markets and timeline you choose, the brief you describe, and your WhatsApp number and note if you give them. With it, where your visit began: a referral tag or campaign tags in the link you
+          field, markets, hardest parts and timeline you choose, the brief you describe, your current website or app, and your WhatsApp number and note if you give them. With it, where your visit began: a referral tag or campaign tags in the link you
           followed, the page that sent you, and the first page you opened.
         </p>
+        <p>When you propose a partnership or register a referral: what you enter in that form.</p>
         <p>We use these details only to answer your request, prepare a scope and follow up on it. We do not sell them.</p>
       </>
     ),
@@ -42,9 +43,18 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Where it is kept",
     body: (
       <p>
-        Inquiries are stored in a Neon Postgres database and delivered by email through Resend, both service providers
-        acting on our behalf. They are kept as long as needed to answer and follow up on your request, and deleted
-        sooner on request.
+        Inquiries and partnership details are stored in a Neon Postgres database and delivered by email through Resend,
+        on servers hosted by Vercel, all in the United States and all service providers acting on our behalf. They are
+        kept as long as needed to answer and follow up on your request, and deleted sooner on request.
+      </p>
+    ),
+  },
+  {
+    title: "Referred companies",
+    body: (
+      <p>
+        A partner who registers another company (the referred company) must have that company&apos;s agreement first. The
+        referral form asks the partner to confirm it.
       </p>
     ),
   },
@@ -52,7 +62,7 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Cookies and trackers",
     body: (
       <p>
-        This site sets no cookies and runs no advertising or analytics trackers. Your browser keeps three small
+        This site sets one cookie, and only if you press the EN / 日本語 language switch: it remembers that choice for twelve months. It runs no advertising or analytics trackers. Your browser keeps three small
         preferences in its own storage: whether sound is on, whether the intro has played in this session, and where
         your visit began (until you send a form or close the tab). Fonts, images and videos are served from this
         domain.
@@ -66,6 +76,15 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         You can ask to see, correct or delete the details you sent us at any time: write to{" "}
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you are in the European Union or the United Kingdom, you
         can also complain to your data protection authority.
+      </p>
+    ),
+  },
+  {
+    title: "Organised crime",
+    body: (
+      <p>
+        {SITE.legalName} has no relationship with organised crime groups or other anti-social forces and does not deal
+        with them. If a counterparty is found to be one, we decline the transaction or end it immediately.
       </p>
     ),
   },

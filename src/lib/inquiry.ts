@@ -50,7 +50,11 @@ export const InquirySchema = z.object({
   website: z.string().max(500).optional().default(""),
   /** Milliseconds between the form appearing and being sent. */
   elapsed: z.number().optional().default(0),
-  attribution: z.record(z.string(), z.string().max(500)).optional().default({}),
+  attribution: z
+    .record(z.string().max(40), z.string().max(500))
+    .refine((o) => Object.keys(o).length <= 12, "attribution")
+    .optional()
+    .default({}),
 });
 
 export type Inquiry = z.infer<typeof InquirySchema>;

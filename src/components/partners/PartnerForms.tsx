@@ -15,23 +15,23 @@ const field =
 
 const T = {
   ja: {
-    required: "・必須", optional: "・任意", company: "会社名", name: "ご担当者名", title: "役職", email: "メールアドレス",
+    required: "（必須）", optional: "（任意）", company: "会社名", name: "ご担当者名", title: "役職", email: "メールアドレス",
     country: "国・地域", website: "ウェブサイト", orgType: "組織の種類", relationships: "ご関心のある協業の形（複数選択可）",
     message: "メッセージ（貴社の事業と、Kuchimoto と取り組みたいこと）", send: "送信する", sending: "送信中…",
-    sentTitle: "受け付けました。", sentApply: "Samuel が内容を拝見し、直接ご連絡いたします。条件は案件ごとに書面で合意します。",
-    sentReferral: "ご紹介を登録しました。紹介先へご連絡する前に、Samuel からご連絡いたします。",
+    sentTitle: "受け付けました。", sentApply: "内容を拝見のうえ、担当者より直接ご連絡いたします。なお、条件は案件ごとに書面にて取り決めます。",
+    sentReferral: "ご紹介を登録いたしました。ご紹介先へご連絡する前に、担当者より貴社へご連絡いたします。",
     code: "パートナーコード", partnerEmail: "パートナーのメールアドレス（ご登録のもの）", refCompany: "紹介先の会社名",
     refName: "紹介先のご担当者名", refEmail: "紹介先のメールアドレス", problem: "紹介先の課題の概要",
-    consent: "紹介先から、Kuchimoto への情報提供について同意を得ています。",
-    privacy: "いただいた情報は、このお問い合わせへの対応にのみ使用します（", privacyLink: "プライバシー", privacyEnd: "）。",
+    consent: "紹介先から、Kuchimoto LLC（米国）に情報を提供し、その情報が米国で保管されることについて、同意を得ています。",
+    privacy: "いただいた情報は、このお問い合わせ・ご登録への対応にのみ利用します（", privacyLink: "プライバシーについて", privacyEnd: "）。",
     errors: {
-      company: "会社名をご記入ください。", name: "お名前をご記入ください。", email: "有効なメールアドレスをご記入ください。",
-      message: "メッセージを10文字以上でご記入ください。", problem: "課題の概要を10文字以上でご記入ください。",
-      code: "パートナーコードとメールアドレスの組み合わせを確認できませんでした。", consent: "紹介先の同意の確認が必要です。",
-      partnerEmail: "有効なメールアドレスをご記入ください。",
+      company: "会社名をご入力ください。", name: "お名前をご入力ください。", email: "有効なメールアドレスをご入力ください。",
+      message: "メッセージを10文字以上でご入力ください。", problem: "課題の概要を10文字以上でご入力ください。",
+      code: "パートナーコードとメールアドレスの組み合わせを確認できませんでした。", consent: "紹介先の同意を得ていることをご確認のうえ、チェックを入れてください。",
+      partnerEmail: "有効なメールアドレスをご入力ください。",
     } as Record<string, string>,
     failed: "送信できませんでした。お手数ですが samuel@kuchimoto.com までご連絡ください。",
-    unavailable: "ただいまご紹介の登録を受け付けられません。samuel@kuchimoto.com までご連絡ください。",
+    unavailable: "ただいま、ご紹介の登録を受け付けることができません。お手数ですが、samuel@kuchimoto.com までご連絡ください。",
   },
   en: {
     required: " · required", optional: " · optional", company: "Company", name: "Your name", title: "Title", email: "Email",

@@ -20,7 +20,7 @@ export default function GlobalNotFound() {
           <div className="mono-12 flex flex-wrap gap-6">
             <Link href="/" className="underline underline-offset-4">Home</Link>
             <Link href="/contact" className="underline underline-offset-4">Inquire</Link>
-            <Link href="/ja" lang="ja" className="underline underline-offset-4">日本語トップ</Link>
+            <Link href="/ja" lang="ja" className="underline underline-offset-4">日本語サイトのトップへ</Link>
           </div>
         </main>
       </body>

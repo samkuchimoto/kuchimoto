@@ -52,7 +52,7 @@ export default async function AdminHome() {
                 </td>
                 <td className="py-3 pr-3">
                   {o.source}
-                  {o.partner_company && <span className="block text-ink-2">via {o.partner_company}</span>}
+                  {o.partner_company && <span className="block text-ink-2">{o.source === "partner" ? "partner as client" : `via ${o.partner_company}`}</span>}
                 </td>
                 <td className="py-3 pr-3">{o.lang}</td>
                 <td className="py-3 text-ink-2">{String(o.problem ?? "").slice(0, 160)}</td>

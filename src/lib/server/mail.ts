@@ -20,6 +20,8 @@ export async function sendEmail(message: {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) throw new EmailNotConfiguredError();
   const { replyTo, ...rest } = message;
+  // A subject is one line: a line break typed into a form field never reaches the header.
+  rest.subject = rest.subject.replace(/[\r\n]+/g, " ").slice(0, 300);
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },

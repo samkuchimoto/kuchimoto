@@ -4,12 +4,14 @@ import { JA_SITE, JA_UI } from "@/data/ja";
 import { SITE } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 import { QuickScope, ScrollTop } from "./FooterClient";
+import { LangSwitch } from "./LangSwitch";
 
 const LINKS = [
   { href: "/work", label: "Work" },
   { href: "/consulting", label: "Consulting" },
   { href: "/studio", label: "Studio" },
   { href: "/monographs", label: "Monographs" },
+  { href: "/partners", label: "Partners" },
   { href: "/lab", label: "Lab" },
   { href: "/contact", label: "Contact" },
 ];
@@ -68,7 +70,7 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
 
         <div className="flex flex-col gap-5 border-t border-hairline pt-6 pb-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
-            <Hanko className="h-8 w-5" title="口元, the Kuchimoto seal" />
+            <Hanko className="h-8 w-5" title={ja ? "口元（Kuchimoto の印）" : "口元, the Kuchimoto seal"} />
             <p className="mono text-ink-2">© 2026 KUCHIMOTO LLC. All rights reserved.</p>
           </div>
           <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-2">
@@ -79,6 +81,9 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
             <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-ink">
               {ja ? JA_UI.legal : "Legal & Privacy"}
             </Link>
+            <LangSwitch className="hover:text-ink" label={ja ? "English: English version" : "日本語: Japanese version"}>
+              {ja ? "English" : "日本語"}
+            </LangSwitch>
             <ScrollTop lang={lang} />
           </div>
         </div>

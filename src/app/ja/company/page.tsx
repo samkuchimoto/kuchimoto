@@ -17,22 +17,22 @@ export const metadata: Metadata = {
 /** The one-page profile, generated from the same facts by scripts/build-profile-pdf.mjs. */
 const PROFILE_PDF = "/docs/kuchimoto-company-profile-ja.pdf";
 
-// Verified facts only (29 Nov 2026). Left out until confirmed: founding date, bank, staff count, any Japanese
-// client, partner, office or registration. REVIEW: representative's full legal name and the Japan stay dates.
+// Verified facts only (29 Nov 2026). Left out until confirmed: founding date, bank, staff count, the representative's
+// legal name (a firm, not a personal brand: add it only once verified, or if a document legally requires it), any
+// Japanese client, partner, office or registration.
 const FACTS: [string, React.ReactNode][] = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
-  ["代表者", "Samuel Louissaint（創業者）"],
   ["所在地", SITE.addressLine],
   ["事業内容", "戦略コンサルティング・リサーチ、ソフトウェアエンジニアリング・デジタルデザイン"],
   [
     "稼働中のシステム",
     <Link key="w" href="/ja/work" className="underline underline-offset-4">
-      自社で設計・構築・運営する7つのプロダクションシステム
+      自社で設計・構築・運営する、本番稼働中の7つのシステム
     </Link>,
   ],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],
-  ["対応言語", "日本語（翻訳を使用）、英語、フランス語"],
+  ["対応言語", "日本語（翻訳を併用）、英語、フランス語"],
   [
     "お問い合わせ",
     <a key="m" href={`mailto:${SITE.email}`} className="underline underline-offset-4">
@@ -92,9 +92,9 @@ export default function JaCompanyPage() {
           <Reveal delay={0.06} className="flex flex-col rounded-[var(--radius-card)] bg-surface p-7 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-9">
             <p className="mono text-ink-2">{JA_ENGINEERING.practice}</p>
             <p className="mt-6 leading-relaxed">
-              カスタムのウェブサイト、プラットフォーム、AI システムを第一原理から設計・構築し、すべてのソースコードをお渡しします。
+              オーダーメイドのウェブサイト、プラットフォーム、AI システムを第一原理から設計・構築し、すべてのソースコードをお渡しします。
             </p>
-            <p className="mt-4 leading-relaxed text-ink-2">各委託は書面のご提案で範囲を確定します。時間単位の課金はありません。</p>
+            <p className="mt-4 leading-relaxed text-ink-2">いずれのご依頼も、書面でのご提案により範囲を確定します。時間単位での請求は行いません。</p>
             <Link href="/ja/studio" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">
               スタジオ <Arrow className="h-4 w-4" />
             </Link>
@@ -129,7 +129,7 @@ export default function JaCompanyPage() {
               ご相談・協業のお問い合わせ
             </h2>
             <p className="mt-6 max-w-[56ch] leading-relaxed text-washi/75">
-              代表は2026年12月より日本に滞在する予定です。東京での面談をご希望の場合は、お問い合わせの際にお知らせください。
+              ご相談はオンラインで承ります。日本語でお問い合わせいただけます。回答は日本語（翻訳を併用）または英語でいたします。
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

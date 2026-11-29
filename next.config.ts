@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { LANG_COOKIE, MIRRORED, toJa } from "./src/lib/i18n";
 
 // Sent with every page. Vercel adds HSTS on the domains.
 const SECURITY_HEADERS = [
@@ -35,6 +36,30 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/en/:path*", destination: "/:path*" },
 ];
 
+// Language default (29 Nov 2026). Visitors connecting from Japan start on the Japanese page; everyone else on the
+// English one. A choice made with the EN / 日本語 switch (the k_lang cookie, a year) always wins, in both
+// directions, so a visitor's own selection is never overridden. These run in Vercel's routing layer before the
+// cache: no function call, no paid geolocation (x-vercel-ip-country is a free Vercel header). Crawlers and
+// prefetches are never redirected; hreflang tells search engines which page is which. Temporary (307) only.
+const PREFETCH = [
+  { type: "header" as const, key: "next-router-prefetch" },
+  { type: "header" as const, key: "purpose", value: "prefetch" },
+];
+const CRAWLER = ".*([Bb]ot|[Cc]rawl|[Ss]pider|[Ss]lurp|facebookexternalhit|[Ee]mbedly|[Pp]review).*";
+const LANGUAGE_REDIRECTS = [...MIRRORED, "/work/:slug([\\w-]+)"].flatMap((en) => {
+  const ja = toJa(en);
+  return [
+    { source: en, destination: ja, has: [{ type: "cookie" as const, key: LANG_COOKIE, value: "ja" }], missing: PREFETCH },
+    { source: ja, destination: en, has: [{ type: "cookie" as const, key: LANG_COOKIE, value: "en" }], missing: PREFETCH },
+    {
+      source: en,
+      destination: ja,
+      has: [{ type: "header" as const, key: "x-vercel-ip-country", value: "JP" }],
+      missing: [...PREFETCH, { type: "cookie" as const, key: LANG_COOKIE }, { type: "header" as const, key: "user-agent", value: CRAWLER }],
+    },
+  ];
+});
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Local tests only (DATABASE_URL=pglite:memory): kept out of the server bundle.
@@ -45,7 +70,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
   async redirects() {
-    return LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true }));
+    return [
+      ...LEGACY_REDIRECTS.map((r) => ({ ...r, permanent: true })),
+      ...LANGUAGE_REDIRECTS.map((r) => ({ ...r, permanent: false })),
+    ];
   },
 };
 

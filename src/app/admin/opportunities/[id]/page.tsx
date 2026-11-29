@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { aiAssistAction, createDocumentAction, updateOpportunityAction } from "@/app/admin/actions";
-import { AdminShell, button, ghost, input } from "@/components/admin/AdminShell";
+import { createDocumentAction, updateOpportunityAction } from "@/app/admin/actions";
+import { AdminShell, button, input } from "@/components/admin/AdminShell";
 import { money } from "@/components/admin/DocumentView";
-import { aiConfigured } from "@/lib/server/ai";
 import { requireAdmin } from "@/lib/server/admin-auth";
 import { getOpportunity, listDocuments, OPPORTUNITY_STATUSES, totals, type LineItem } from "@/lib/server/crm";
+import { composeLinks, replyDrafts } from "@/lib/replies";
 
 const Field = ({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) => (
   <label className={`flex flex-col gap-2 ${wide ? "sm:col-span-2" : ""}`}>
@@ -14,7 +14,7 @@ const Field = ({ label, children, wide }: { label: string; children: React.React
   </label>
 );
 
-/** One opportunity: the problem, the proposal, the agreed terms, the referral fee, the AI draft and the documents. */
+/** One opportunity: the problem, the first-reply templates, the proposal, the agreed terms, the referral fee and the documents. */
 export default async function OpportunityPage({ params, searchParams }: PageProps<"/admin/opportunities/[id]">) {
   await requireAdmin();
   const { id } = await params;
@@ -24,15 +24,14 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
   const docs = await listDocuments(id);
   const terms = (o.terms ?? {}) as Record<string, string>;
   const fee = (o.referral_fee ?? {}) as Record<string, string>;
-  const ai = o.ai as { ok?: boolean; text?: string; error?: string; model?: string; at?: string } | null;
+  const drafts = replyDrafts(o);
   const update = updateOpportunityAction.bind(null, id);
   const createDoc = createDocumentAction.bind(null, id);
-  const assist = aiAssistAction.bind(null, id);
   return (
     <AdminShell title={o.company || o.contact_name || "Opportunity"}>
       <p className="mono text-ink-2">
         {o.source}
-        {o.partner_company ? ` · referred by ${o.partner_company} (${o.partner_code})` : ""} · {o.lang} · {o.contact_name} · {o.contact_email} · received{" "}
+        {o.partner_company ? ` · ${o.source === "partner" ? "client is the partner" : "referred by"} ${o.partner_company} (${o.partner_code})` : ""} · {o.lang} · {o.contact_name} · {o.contact_email} · received{" "}
         {new Date(o.created_at).toISOString().slice(0, 10)}
       </p>
       {saved && <p className="mt-4 rounded-[10px] bg-surface px-4 py-3 text-[15px] shadow-[0_0_0_1px_var(--color-hairline)]">Saved.</p>}
@@ -109,23 +108,27 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
         </div>
       </form>
 
-      <section id="ai" className="mt-14 border-t border-hairline-strong pt-8">
-        <h2 className="text-xl font-medium">AI draft</h2>
-        <p className="mt-2 text-ink-2">Classification, open questions, a first step and a reply draft. A draft only: check every line before using it.</p>
-        {aiConfigured() ? (
-          <form action={assist} className="mt-4">
-            <button className={ghost}>{ai ? "Draft again" : "Draft with AI"}</button>
-          </form>
-        ) : (
-          <p className="mono mt-4 text-ink-2">Off: ANTHROPIC_API_KEY is not set on the server.</p>
-        )}
-        {ai?.error && <p className="mt-4 text-vermilion">{ai.error}</p>}
-        {ai?.text && (
-          <pre className="mt-4 overflow-x-auto rounded-[12px] bg-surface p-5 text-[14px] leading-relaxed whitespace-pre-wrap shadow-[0_0_0_1px_var(--color-hairline)]">
-            {ai.text}
-            {"\n\n"}Drafted by {ai.model}, {ai.at}
-          </pre>
-        )}
+      <section id="replies" className="mt-14 border-t border-hairline-strong pt-8">
+        <h2 className="text-xl font-medium">First reply</h2>
+        <p className="mt-2 text-ink-2">Templates filled from this opportunity. Open one in your email, adjust it, send it yourself. Nothing is sent from here.</p>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {drafts.map((d) => {
+            const links = composeLinks(d);
+            return (
+              <div key={d.label} className="rounded-[12px] bg-surface p-5 shadow-[0_0_0_1px_var(--color-hairline)]">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="font-medium">{d.label}</h3>
+                  <span className="flex gap-4 text-[14px]">
+                    <a href={links.gmail} target="_blank" rel="noreferrer" className="underline underline-offset-4">Open in Gmail</a>
+                    <a href={links.mailto} className="underline underline-offset-4">Email app</a>
+                  </span>
+                </div>
+                <p className="mono mt-3 text-ink-2">To: {d.to || "(no address)"} · {d.subject}</p>
+                <pre lang={d.lang} className="mt-3 overflow-x-auto text-[14px] leading-relaxed whitespace-pre-wrap">{d.body}</pre>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       <section className="mt-14 border-t border-hairline-strong pt-8">
@@ -193,6 +196,9 @@ export default async function OpportunityPage({ params, searchParams }: PageProp
           </Field>
           <Field label="Notes on the document" wide>
             <input name="notes" className={input} />
+          </Field>
+          <Field label="Payment link for an invoice (optional: a payment page from your own existing account, https)" wide>
+            <input name="paymentLink" type="url" placeholder="https://" className={input} />
           </Field>
           <div className="sm:col-span-4">
             <button className={button}>Create draft document</button>

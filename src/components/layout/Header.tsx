@@ -9,7 +9,8 @@ import { Arrow } from "@/components/ui/Icons";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { JA_NAV, JA_UI } from "@/data/ja";
 import { NAV } from "@/data/site";
-import { counterpart, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
+import { LangSwitch } from "./LangSwitch";
 
 /** True while any [data-dark] section passes under the wordmark (a 1 px line at its height). */
 function useDarkUnderHeader(pathname: string): boolean {
@@ -57,8 +58,6 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
   const pathname = usePathname();
   const ja = lang === "ja";
   const nav = ja ? JA_NAV : NAV;
-  // The same page in the other language (29 Nov 2026: English at the root, Japanese under /ja).
-  const other = counterpart(pathname);
   const contact = ja ? "/ja/contact" : "/contact";
   const inquire = ja ? JA_UI.inquire : "Inquire";
   const [open, setOpen] = useState(false);
@@ -122,17 +121,14 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
 
       <div className="fixed top-4 right-4 z-50 flex items-center gap-2 sm:top-6 sm:right-8 sm:gap-3 lg:right-[52px]">
         <SoundToggle />
-        <Link
-          href={other.href}
-          hrefLang={other.lang}
-          lang={other.lang}
+        <LangSwitch
           onPointerEnter={audio.tap}
           // The accessible name starts with the visible text (WCAG 2.5.3, label in name).
-          aria-label={ja ? "EN: English version" : "日本語: Japanese version"}
+          label={ja ? "EN: English version" : "日本語: Japanese version"}
           className="mono-12 hidden h-10 items-center rounded-full bg-surface px-4 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline)] transition-colors hover:bg-white sm:flex"
         >
           {ja ? "EN" : "日本語"}
-        </Link>
+        </LangSwitch>
         <Magnetic className="hidden sm:block">
           <Link
             href={contact}
@@ -204,16 +200,13 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
             {inquire}
             <span className="block h-[6px] w-[6px] rounded-full bg-vermilion" />
           </Link>
-          <Link
-            href={other.href}
-            hrefLang={other.lang}
-            lang={other.lang}
+          <LangSwitch
             onClick={() => setOpen(false)}
             className="mono-12 mt-1 flex items-center justify-between rounded-[10px] px-4 py-3.5 text-ink shadow-[0_0_0_1px_var(--color-hairline)] sm:hidden"
           >
             {ja ? "English" : "日本語"}
             <Arrow dir="ne" className="h-3.5 w-3.5" />
-          </Link>
+          </LangSwitch>
         </nav>
         <Link
           href="/lab"

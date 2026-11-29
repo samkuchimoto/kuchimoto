@@ -4,12 +4,13 @@ import { documentStatusAction, markPaidAction } from "@/app/admin/actions";
 import { AdminShell, button, ghost, input } from "@/components/admin/AdminShell";
 import { DocumentView } from "@/components/admin/DocumentView";
 import { requireAdmin } from "@/lib/server/admin-auth";
-import { getDocument, paymentInstructions, totals, type LineItem } from "@/lib/server/crm";
+import { documentPending, getDocument, paymentInstructions, totals, type LineItem } from "@/lib/server/crm";
 
 /** One document, ready to print (Ctrl+P, A4) or save as PDF, with its controls above it. */
-export default async function DocumentPage({ params }: PageProps<"/admin/documents/[id]">) {
+export default async function DocumentPage({ params, searchParams }: PageProps<"/admin/documents/[id]">) {
   await requireAdmin();
   const { id } = await params;
+  const { blocked } = await searchParams;
   const doc = await getDocument(id);
   if (!doc) notFound();
   if (doc.related_id) doc.related = await getDocument(doc.related_id as string);
@@ -18,13 +19,14 @@ export default async function DocumentPage({ params }: PageProps<"/admin/documen
   const issue = documentStatusAction.bind(null, id, "issued");
   const toVoid = documentStatusAction.bind(null, id, "void");
   const paid = markPaidAction.bind(null, id);
+  const pending = documentPending(doc);
   return (
     <AdminShell title={`${doc.number} · ${doc.kind} · ${doc.status}`}>
       <div className="mb-8 flex flex-wrap items-center gap-3 print:hidden">
         <Link href={`/admin/opportunities/${doc.opportunity_id}`} className={ghost}>
           Back to the opportunity
         </Link>
-        {doc.status === "draft" && (
+        {doc.status === "draft" && !pending && (
           <form action={issue}>
             <button className={button}>Mark issued</button>
           </form>
@@ -37,6 +39,16 @@ export default async function DocumentPage({ params }: PageProps<"/admin/documen
         <p className="mono text-ink-2">Print or save as PDF with Ctrl+P (A4). The admin frame is hidden when printing.</p>
       </div>
 
+      {(pending || blocked) && (
+        <div className="mb-8 rounded-[12px] bg-vermilion/10 p-4 text-[14px] leading-relaxed text-ink print:hidden">
+          <p className="font-medium">Japanese documents are specimens until a Japanese tax adviser has reviewed the template.</p>
+          <p className="mt-1">
+            Prepare and print it to show the adviser; it cannot be marked issued or paid. After the review, apply their corrections and set
+            JA_DOCUMENTS_REVIEWED=yes on Vercel. To bill now, create the same document in English (yen or dollars).
+          </p>
+        </div>
+      )}
+
       <div className="mb-8 rounded-[12px] bg-surface p-4 text-[14px] leading-relaxed shadow-[0_0_0_1px_var(--color-hairline)] print:hidden">
         <p className="mono text-ink-2">Payment rails</p>
         <ul className="mt-2 list-disc pl-5">
@@ -47,7 +59,7 @@ export default async function DocumentPage({ params }: PageProps<"/admin/documen
         </ul>
       </div>
 
-      {doc.kind === "invoice" && doc.status !== "paid" && doc.status !== "void" && (
+      {doc.kind === "invoice" && doc.status !== "paid" && doc.status !== "void" && !pending && (
         <form action={paid} className="mb-8 grid gap-3 rounded-[12px] bg-surface p-4 shadow-[0_0_0_1px_var(--color-hairline)] sm:grid-cols-5 print:hidden">
           <p className="mono text-ink-2 sm:col-span-5">Record a payment received (creates the receipt)</p>
           <input name="amount" defaultValue={String(total)} inputMode="decimal" className={input} aria-label="Amount received" />
@@ -63,7 +75,7 @@ export default async function DocumentPage({ params }: PageProps<"/admin/documen
         </p>
       )}
 
-      <DocumentView doc={doc} payment={payment} />
+      <DocumentView doc={doc} payment={payment} pending={pending} />
     </AdminShell>
   );
 }

@@ -40,7 +40,7 @@ function db() {
         status text NOT NULL DEFAULT 'new',
         company text, contact_name text, contact_email text, country text,
         lang text NOT NULL DEFAULT 'en', track text, problem text,
-        proposal text, terms jsonb, referral_fee jsonb, notes text, ai jsonb
+        proposal text, terms jsonb, referral_fee jsonb, notes text
       )`;
     await sql`
       CREATE TABLE IF NOT EXISTS documents (
@@ -52,7 +52,7 @@ function db() {
         issue_date date NOT NULL DEFAULT CURRENT_DATE, due_date date,
         client jsonb, items jsonb NOT NULL, tax_rate numeric NOT NULL DEFAULT 0, tax_note text,
         notes text, payment_reference text, status text NOT NULL DEFAULT 'draft',
-        paid_at date, paid_amount numeric, paid_method text, related_id uuid
+        paid_at date, paid_amount numeric, paid_method text, related_id uuid, payment_link text
       )`;
   })().catch((error) => {
     ready = null;
@@ -114,7 +114,8 @@ export async function findPartner(code: string, email: string): Promise<Row | nu
 // ------------------------------------------------------------------ opportunities
 
 export type OpportunityInput = {
-  source: "inquiry" | "referral" | "manual"; leadId?: string | null; partnerId?: string | null;
+  /** partner: an approved partner is itself the client (it buys a service from Kuchimoto LLC). */
+  source: "inquiry" | "referral" | "manual" | "partner"; leadId?: string | null; partnerId?: string | null;
   company?: string; contactName?: string; contactEmail?: string; country?: string; lang?: string; track?: string; problem?: string;
 };
 
@@ -152,7 +153,7 @@ export type ReferralFee = { percent?: string; amount?: string; currency?: string
 
 export async function updateOpportunity(
   id: string,
-  u: { status?: OpportunityStatus; proposal?: string; terms?: Terms; referralFee?: ReferralFee; notes?: string; problem?: string; ai?: unknown },
+  u: { status?: OpportunityStatus; proposal?: string; terms?: Terms; referralFee?: ReferralFee; notes?: string; problem?: string },
 ): Promise<void> {
   const { sql, ready } = db();
   await ready;
@@ -164,7 +165,6 @@ export async function updateOpportunity(
       referral_fee = COALESCE(${u.referralFee ? json(u.referralFee) : null}::jsonb, referral_fee),
       notes = COALESCE(${u.notes ?? null}, notes),
       problem = COALESCE(${u.problem ?? null}, problem),
-      ai = COALESCE(${u.ai ? json(u.ai) : null}::jsonb, ai),
       updated_at = now()
     WHERE id = ${id}`;
 }
@@ -176,6 +176,8 @@ export type DocumentInput = {
   opportunityId: string; kind: DocKind; lang: "ja" | "en"; currency: "JPY" | "USD";
   dueDate?: string | null; client: { company?: string; name?: string; email?: string; address?: string };
   items: LineItem[]; taxRate?: number; taxNote?: string; notes?: string; relatedId?: string | null;
+  /** A payment page from Samuel's own existing account (https only), printed on the invoice. */
+  paymentLink?: string;
 };
 
 const PREFIX: Record<DocKind, string> = { quote: "KQ", invoice: "KI", receipt: "KR" };
@@ -200,9 +202,10 @@ export async function createDocument(d: DocumentInput): Promise<string> {
     .filter((i) => i.description.trim())
     .map((i) => ({ description: i.description.trim().slice(0, 300), quantity: Number(i.quantity) || 0, unitPrice: Number(i.unitPrice) || 0 }));
   const rows = await sql`
-    INSERT INTO documents (opportunity_id, kind, number, lang, currency, due_date, client, items, tax_rate, tax_note, notes, related_id)
+    INSERT INTO documents (opportunity_id, kind, number, lang, currency, due_date, client, items, tax_rate, tax_note, notes, related_id, payment_link)
     VALUES (${d.opportunityId}, ${d.kind}, ${number}, ${d.lang}, ${d.currency}, ${d.dueDate || null}, ${json(d.client)}::jsonb,
-      ${json(items)}::jsonb, ${d.taxRate ?? 0}, ${s(d.taxNote, 500)}, ${s(d.notes, 2000)}, ${d.relatedId ?? null})
+      ${json(items)}::jsonb, ${d.taxRate ?? 0}, ${s(d.taxNote, 500)}, ${s(d.notes, 2000)}, ${d.relatedId ?? null},
+      ${/^https:\/\/[^\s<>"]{4,490}$/.test(d.paymentLink ?? "") ? d.paymentLink : null})
     RETURNING id`;
   return rows[0].id as string;
 }
@@ -252,6 +255,14 @@ export async function markInvoicePaid(id: string, p: { amount: number; date: str
 }
 
 /** Payment instructions come only from the server environment (never invented, never in the client bundle). */
+/**
+ * Japanese quotations, invoices and receipts can be prepared, but not issued or paid, until a Japanese tax adviser has
+ * reviewed the template (consumption tax, invoice wording, receipt) and JA_DOCUMENTS_REVIEWED=yes is set. English
+ * documents, in yen or dollars, are not affected.
+ */
+export const jaDocumentsReviewed = () => process.env.JA_DOCUMENTS_REVIEWED === "yes";
+export const documentPending = (doc: Row) => doc.lang === "ja" && !jaDocumentsReviewed();
+
 export function paymentInstructions(): { configured: boolean; text: string } {
   const text = (process.env.KUCHIMOTO_PAYMENT_INSTRUCTIONS ?? "").trim();
   return { configured: Boolean(text), text };

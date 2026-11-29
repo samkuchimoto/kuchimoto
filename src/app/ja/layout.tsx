@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: "/ja",
     locale: "ja_JP",
     alternateLocale: ["en_US"],
-    images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630, alt: "Kuchimoto：黒漆、玄武岩、チタンの継手" }],
+    images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630, alt: "Kuchimoto：黒漆・玄武岩・チタンの部材を組み合わせた継手" }],
   },
   twitter: { card: "summary_large_image", title: "Kuchimoto · Crafted in Code. Built to Endure.", description: JA_SITE.description, images: ["/og/kuchimoto-crafted.jpg"] },
 };

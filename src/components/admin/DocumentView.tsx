@@ -5,17 +5,22 @@ import type { Row } from "@/lib/server/sql";
 
 // A quotation, invoice or receipt, in Japanese or English, laid out for A4 printing (29 Nov 2026).
 // It never claims Japanese registration: Kuchimoto LLC holds no qualified invoice (T) number, and the invoice says so.
-// Payment instructions come only from KUCHIMOTO_PAYMENT_INSTRUCTIONS on the server. REVIEW: a Japanese tax adviser
-// should confirm the consumption-tax treatment before the first Japanese invoice is issued.
+// Payment instructions come only from KUCHIMOTO_PAYMENT_INSTRUCTIONS on the server. Japanese documents stay drafts
+// (watermarked, not issuable) until a Japanese tax adviser has reviewed this template and JA_DOCUMENTS_REVIEWED=yes
+// is set: the consumption-tax treatment, the invoice wording and the receipt are theirs to confirm.
 
 const L = {
   ja: {
-    quote: "見積書", invoice: "請求書", receipt: "領収書", no: "番号", issued: "発行日", validUntil: "有効期限", due: "お支払期限",
+    quote: "見積書", invoice: "請求書", receipt: "領収書", no: "No.", issued: "発行日", validUntil: "有効期限", due: "お支払期限",
     item: "品目", qty: "数量", unit: "単価", amount: "金額", subtotal: "小計", tax: "消費税", total: "合計", notes: "備考",
-    pay: "お支払い方法", paySeparately: "お支払い方法は別途ご案内いたします。", honor: "御中", person: "様", draft: "下書き",
-    received: "上記の金額を正に領収いたしました。", paidOn: "お支払日", method: "方法", reference: "参照",
-    noT: "Kuchimoto LLC は、日本の適格請求書発行事業者の登録番号を有していません。本書は適格請求書ではありません。",
-    totalLabel: "ご請求金額", quoteTotal: "お見積金額", taxNone: "対象外または別途",
+    pay: "お支払方法", paySeparately: "お支払い方法は別途ご案内いたします。", honor: "御中", person: "様", draft: "下書き",
+    received: "上記正に領収いたしました。", paidOn: "お支払日", method: "お支払方法", reference: "参照番号",
+    noT: "Kuchimoto LLC は適格請求書発行事業者の登録を受けておらず、登録番号はありません。本書は適格請求書（インボイス）ではありません。",
+    totalLabel: "ご請求金額", quoteTotal: "お見積金額", receiptTotal: "領収金額", but: (s: string) => `但し、${s}の代金として`,
+    pending: "見本（専門家による確認前の書式のため、発行には使用できません）",
+    payOnline: "オンラインでのお支払い",
+    accept: "ご承諾の場合は、本見積書にご署名のうえご返送いただくか、メールにてその旨をお知らせください。",
+    acceptFields: ["ご承諾日", "会社名・ご担当者名", "ご署名"],
   },
   en: {
     quote: "Quotation", invoice: "Invoice", receipt: "Receipt", no: "No.", issued: "Issue date", validUntil: "Valid until", due: "Payment due",
@@ -23,7 +28,11 @@ const L = {
     pay: "Payment", paySeparately: "Payment instructions will be sent separately.", honor: "", person: "", draft: "DRAFT",
     received: "Received with thanks.", paidOn: "Paid on", method: "Method", reference: "Reference",
     noT: "Kuchimoto LLC holds no Japanese qualified invoice (T) registration number.",
-    totalLabel: "Amount due", quoteTotal: "Quoted amount", taxNone: "not applicable or separate",
+    totalLabel: "Amount due", quoteTotal: "Quoted amount", receiptTotal: "Amount received", but: (s: string) => `For: ${s}`,
+    pending: "Specimen: template pending professional review, not for issue",
+    payOnline: "Pay online",
+    accept: "To accept this quotation, sign and return it, or confirm your acceptance by email.",
+    acceptFields: ["Date accepted", "Company, name and title", "Signature"],
   },
 };
 
@@ -36,7 +45,16 @@ export function money(n: number, currency: string) {
     : `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export function DocumentView({ doc, payment }: { doc: Row; payment: { configured: boolean; text: string } }) {
+export function DocumentView({
+  doc,
+  payment,
+  pending = false,
+}: {
+  doc: Row;
+  payment: { configured: boolean; text: string };
+  /** A Japanese document whose template is not yet professionally reviewed: shown as a specimen. */
+  pending?: boolean;
+}) {
   const lang = doc.lang === "en" ? "en" : "ja";
   const t = L[lang];
   const items = (doc.items ?? []) as LineItem[];
@@ -49,6 +67,7 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
       {doc.status === "draft" && (
         <p className="mono absolute top-6 right-8 rounded-full bg-vermilion/10 px-3 py-1 text-vermilion print:top-0 print:right-0">{t.draft}</p>
       )}
+      {pending && <p className="mb-6 border border-vermilion px-4 py-2 text-center text-[13px] text-vermilion">{t.pending}</p>}
       <header className="flex flex-wrap items-start justify-between gap-6 border-b border-hairline-strong pb-6">
         <div>
           <h1 className="text-[28px] font-semibold tracking-[0.08em]">{t[kind]}</h1>
@@ -77,7 +96,8 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
         {client.company && (
           <p className="text-[17px] font-medium">
             {client.company}
-            {t.honor && <span className="ml-2">{t.honor}</span>}
+            {/* 御中 only when no person is named; with a name, 様 follows the name (never both). */}
+            {t.honor && !client.name && <span className="ml-2">{t.honor}</span>}
           </p>
         )}
         {client.name && (
@@ -90,7 +110,7 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
       </section>
 
       <p className="mt-6 flex items-baseline justify-between border-y border-ink py-3 text-[17px]">
-        <span>{kind === "quote" ? t.quoteTotal : t.totalLabel}</span>
+        <span>{kind === "quote" ? t.quoteTotal : kind === "receipt" ? t.receiptTotal : t.totalLabel}</span>
         <span className="font-semibold tabular-nums">{money(sum.total, doc.currency)}</span>
       </p>
 
@@ -118,12 +138,15 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
             <td colSpan={3} className="pt-4 text-right text-ink-2">{t.subtotal}</td>
             <td className="pt-4 text-right whitespace-nowrap">{money(sum.subtotal, doc.currency)}</td>
           </tr>
-          <tr>
-            <td colSpan={3} className="text-right text-ink-2">
-              {t.tax} {sum.rate > 0 ? `(${Math.round(sum.rate * 1000) / 10}%)` : `(${doc.tax_note || t.taxNone})`}
-            </td>
-            <td className="text-right whitespace-nowrap">{money(sum.tax, doc.currency)}</td>
-          </tr>
+          {/* No tax line at 0% unless a note explains the treatment (set per document, as the tax adviser advises). */}
+          {(sum.rate > 0 || doc.tax_note) && (
+            <tr>
+              <td colSpan={3} className="text-right text-ink-2">
+                {t.tax} {sum.rate > 0 ? `(${Math.round(sum.rate * 1000) / 10}%)` : `(${doc.tax_note})`}
+              </td>
+              <td className="text-right whitespace-nowrap">{money(sum.tax, doc.currency)}</td>
+            </tr>
+          )}
           <tr className="text-[15px] font-semibold">
             <td colSpan={3} className="pt-2 text-right">{t.total}</td>
             <td className="pt-2 text-right whitespace-nowrap">{money(sum.total, doc.currency)}</td>
@@ -131,7 +154,12 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
         </tfoot>
       </table>
 
-      {kind === "receipt" && <p className="mt-8 text-[15px]">{t.received}</p>}
+      {kind === "receipt" && (
+        <div className="mt-8 text-[15px]">
+          {items.length > 0 && <p>{t.but(items.map((i) => i.description).join(lang === "ja" ? "、" : ", "))}</p>}
+          <p className="mt-1">{t.received}</p>
+        </div>
+      )}
 
       {doc.notes && (
         <section className="mt-8">
@@ -143,12 +171,30 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
       {kind !== "receipt" && (
         <section className="mt-8">
           <h2 className="mono text-ink-2">{t.pay}</h2>
-          <p className="mt-1 whitespace-pre-line">{payment.configured ? payment.text : t.paySeparately}</p>
+          <p className="mt-1 whitespace-pre-line">{payment.configured ? payment.text : doc.payment_link ? "" : t.paySeparately}</p>
+          {kind === "invoice" && doc.payment_link && (
+            <p className="mt-1">
+              {t.payOnline}: <a href={doc.payment_link} className="break-all underline underline-offset-4">{doc.payment_link}</a>
+            </p>
+          )}
           {doc.payment_reference && (
             <p className="mt-1 text-ink-2">
               {t.reference}: {doc.payment_reference}
             </p>
           )}
+        </section>
+      )}
+
+      {kind === "quote" && (
+        <section className="mt-8">
+          <p>{t.accept}</p>
+          <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+            {t.acceptFields.map((f) => (
+              <div key={f} className="border-b border-ink pb-6">
+                <dt className="mono text-ink-2">{f}</dt>
+              </div>
+            ))}
+          </dl>
         </section>
       )}
 
@@ -158,7 +204,7 @@ export function DocumentView({ doc, payment }: { doc: Row; payment: { configured
         </p>
       )}
 
-      {doc.currency === "JPY" && <p className="mt-10 border-t border-hairline pt-4 text-[11px] text-ink-2">{t.noT}</p>}
+      {(doc.currency === "JPY" || lang === "ja") && <p className="mt-10 border-t border-hairline pt-4 text-[11px] text-ink-2">{t.noT}</p>}
     </article>
   );
 }

@@ -15,14 +15,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       { url: ja, lastModified: now, priority: Math.max(priority - 0.1, 0.1), alternates: { languages } },
     ];
   };
-  const both = ["", "/work", "/consulting", "/monographs", "/monographs/industrial-biochar", "/studio", "/contact", "/legal"].flatMap((p) =>
-    pair(p, p === "" ? 1 : p === "/legal" ? 0.2 : 0.8),
+  const both = ["", "/work", "/consulting", "/monographs", "/monographs/industrial-biochar", "/studio", "/partners", "/contact", "/legal"].flatMap((p) =>
+    pair(p, p === "" ? 1 : p === "/legal" ? 0.2 : p === "/partners" ? 0.7 : 0.8),
   );
   const work = PROJECTS.flatMap((p) => pair(`/work/${p.slug}`, 0.7));
   const single = [
     { url: `${SITE.url}/lab`, lastModified: now, priority: 0.6 },
     { url: `${SITE.url}/ja/company`, lastModified: now, priority: 0.8 },
-    { url: `${SITE.url}/ja/partners`, lastModified: now, priority: 0.7 },
   ];
   return [...both, ...work, ...single];
 }

@@ -9,7 +9,7 @@ const J = JA_MONOGRAPHS.m01;
 
 export const metadata: Metadata = {
   title: `${J.titleJa}｜モノグラフ ${M.number}`,
-  description: `モノグラフ ${M.number} / ${J.field}：${J.titleJa}。${J.subtitle} 公開情報にもとづく独立調査です。`,
+  description: `モノグラフ ${M.number} / ${J.field}：${J.titleJa}。${J.subtitle}公開情報にもとづく独立調査です。`,
   alternates: alternates(`/monographs/${M.slug}`, "ja"),
 };
 

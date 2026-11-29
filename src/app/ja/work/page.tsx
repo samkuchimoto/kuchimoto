@@ -6,7 +6,7 @@ import { PROJECTS } from "@/data/projects";
 import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "実績",
+  title: "プロジェクト",
   description: JA_WORK.pageLead,
   alternates: alternates("/work", "ja"),
 };

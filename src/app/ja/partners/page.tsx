@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
 import { PartnerApplicationForm, ReferralForm } from "@/components/partners/PartnerForms";
 import { Reveal } from "@/components/ui/Reveal";
+import { alternates } from "@/lib/i18n";
 import { RELATIONSHIPS } from "@/lib/partner";
 
 export const metadata: Metadata = {
   title: "パートナーシップ",
   description:
     "コンサルティング会社、リサーチ会社、デザインスタジオ、ソフトウェア開発会社、独立コンサルタント、事業開発の専門家の皆さまと、独立したリサーチ・デザイン・エンジニアリングのパートナーとして協業します。",
-  alternates: { canonical: "/ja/partners" },
+  alternates: alternates("/partners", "ja"),
 };
 
 const AUDIENCE = ["コンサルティング会社", "リサーチ会社", "デザインスタジオ", "ソフトウェア開発会社", "独立コンサルタント", "事業開発の専門家", "海外進出の専門家", "販売代理店", "地域のプロジェクト調整を担う事業者"];
 
 const PRINCIPLES = [
   ["独立した事業者どうしの取引", "雇用や求人ではありません。それぞれが独立した事業者として協業します。"],
-  ["独占は求めません", "独占契約や、事前の約束を前提にした取引は求めません。"],
+  ["独占は求めません", "独占契約や、事前の確約（コミットメント）を前提とした取引は求めません。"],
   ["条件は書面で合意", "役割、範囲、報酬、紹介料などの条件は、案件ごとに書面で合意してから始めます。"],
   ["契約の主体", "当社側の契約主体は Kuchimoto LLC（米国）です。日本国内に法人、事務所、従業員はありません。"],
 ];
@@ -22,7 +23,7 @@ const PRINCIPLES = [
 const STEPS = [
   ["お問い合わせ", "下のフォームから、貴社の事業と取り組みたいことをお知らせください。"],
   ["オンラインでの面談", "課題、役割分担、進め方を確認します。"],
-  ["書面での条件合意", "案件ごと、または紹介の条件を書面で取り決めます。"],
+  ["書面での条件合意", "案件ごとの条件、または紹介の条件を書面で取り決めます。"],
   ["パートナーコードの発行", "ご紹介の場合は、承認後にパートナーコードを発行します。紹介案件はこのページから登録できます。"],
 ];
 

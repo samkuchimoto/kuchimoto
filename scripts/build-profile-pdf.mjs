@@ -20,11 +20,10 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const facts = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
-  ["代表者", "Samuel Louissaint（創業者）"],
   ["所在地", SITE.addressLine],
   ["事業内容", "戦略コンサルティング・リサーチ、ソフトウェアエンジニアリング・デジタルデザイン"],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],
-  ["対応言語", "日本語（翻訳を使用）、英語、フランス語"],
+  ["対応言語", "日本語（翻訳を併用）、英語、フランス語"],
   ["お問い合わせ", `${SITE.email} ・ ${SITE.url.replace("https://", "")}/ja`],
 ];
 
@@ -62,7 +61,7 @@ ul.sys b { font-weight: 600; }
 <h2>2つのプラクティス</h2>
 <div class="two">
   <div class="box"><span class="label">${esc(JA_CONSULTING.practice)}</span><p>${esc(JA_CONSULTING.lead)}</p><p>${esc(JA_CONSULTING.outcome)}</p></div>
-  <div class="box"><span class="label">${esc(JA_ENGINEERING.practice)}</span><p>カスタムのウェブサイト、プラットフォーム、AI システムを第一原理から設計・構築し、すべてのソースコードをお渡しします。</p><p>各委託は書面のご提案で範囲を確定します。時間単位の課金はありません。</p></div>
+  <div class="box"><span class="label">${esc(JA_ENGINEERING.practice)}</span><p>オーダーメイドのウェブサイト、プラットフォーム、AI システムを第一原理から設計・構築し、ソースコードはすべてお渡しします。</p><p>各案件の範囲は書面のご提案で確定します。時間単位でのご請求は行いません。</p></div>
 </div>
 <h2>メソッド</h2>
 <ol class="method">${JA_CONSULTING.method.map((m) => `<li><b>${esc(m.title)}</b>${esc(m.body)}</li>`).join("")}</ol>

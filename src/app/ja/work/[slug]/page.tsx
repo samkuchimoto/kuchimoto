@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/ja/work/[slug]">)
   const ja = JA_PROJECTS[slug];
   if (!project || !ja) return {};
   return {
-    title: `${project.name}｜実績`,
+    title: `${project.name}｜プロジェクト`,
     description: ja.summary,
     alternates: alternates(`/work/${slug}`, "ja"),
     openGraph: { url: `/ja/work/${slug}`, title: `${project.name} · Kuchimoto`, images: [{ url: project.og, width: 1200, height: 630 }] },

@@ -68,33 +68,46 @@ async function notify(inquiry: Inquiry, id: string | null, stored: string): Prom
 }
 
 /** The reply to the visitor, from Samuel. Returns what happened, for the record. */
+/**
+ * The name as a greeting, only when it looks like a name: letters, marks, spaces and . ' - ・ ー, at most 40
+ * characters. Anything else (a link, a sentence) gets the generic greeting, so the reply can never carry a
+ * stranger's text to a third party.
+ */
+const greetingName = (name: string) => (/^[\p{L}\p{M}][\p{L}\p{M} .'’\-・ー]{0,39}$/u.test(name.trim()) ? name.trim() : "");
+
 async function autoReply(inquiry: Inquiry): Promise<string> {
-  const first = inquiry.name.split(/\s+/)[0] ?? "";
+  const safe = greetingName(inquiry.name);
+  const first = safe.split(/\s+/)[0] ?? "";
   const ja = inquiry.lang === "ja";
   // Japanese form: a Japanese reply (REVIEW: native check), honest that translation is used.
   const paragraphs = ja
     ? [
-        `${inquiry.name} 様`,
+        safe ? `${safe} 様` : "ご担当者様",
         inquiry.track === "consulting"
-          ? "戦略コンサルティングについてのお問い合わせ、ありがとうございます。内容を拝見し、最初に確認する点と範囲の定め方を、私から直接ご連絡いたします。"
-          : `${JA_FORM.tracks[inquiry.track] ?? "ご依頼"}についてのお問い合わせ、ありがとうございます。内容を拝見し、範囲の定め方を私から直接ご連絡いたします。`,
-        "資料、スクリーンショット、参考例がございましたら、このメールにご返信ください。",
-        "本メールは翻訳を用いて日本語で作成しています。英語でのやり取りも可能です。",
+          ? "この度は、戦略コンサルティングについてお問い合わせいただき、誠にありがとうございます。内容を拝見のうえ、最初に確認すべき点と範囲の定め方について、担当者より改めてご連絡いたします。"
+          : inquiry.track === "unsure" || !JA_FORM.tracks[inquiry.track]
+            ? "この度は、お問い合わせいただき、誠にありがとうございます。内容を拝見のうえ、進め方について、担当者より改めてご連絡いたします。"
+            : `この度は、${JA_FORM.tracks[inquiry.track]}についてお問い合わせいただき、誠にありがとうございます。内容を拝見のうえ、範囲の定め方について、担当者より改めてご連絡いたします。`,
+        "資料、スクリーンショット、参考例などがございましたら、本メールへのご返信に添付してお送りください。",
+        "本メールは、翻訳を用いて日本語で作成しております。英語でのやり取りも承ります。",
       ]
     : [
-    `Hi ${first},`,
+    first ? `Hi ${first},` : "Hello,",
     inquiry.track === "consulting"
       ? "Thanks for your request for a strategic consultation. I'll write back personally with what I'd look at first and how I'd scope it."
       : `Thanks for your request about ${trackLabel(inquiry.track).toLowerCase()}. I'll write back personally with how I'd scope it.`,
     "If you have a document, screenshot or example, reply to this email with it.",
       ];
-  const signature = ["Samuel Louissaint", ja ? "創業者 · Kuchimoto LLC" : "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
+  // Japanese mail speaks for the firm (Kuchimoto LLC); the English reply keeps Samuel's signature as before.
+  const signature = ja
+    ? ["Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"]
+    : ["Samuel Louissaint", "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
   const html = `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#111113">${paragraphs
     .map((p) => `<p>${escapeHtml(p)}</p>`)
     .join("")}<p>${signature.map(escapeHtml).join("<br>")}</p></div>`;
   try {
     await sendEmail({
-      from: process.env.LEAD_REPLY_FROM || "Samuel Louissaint <samuel@kuchimoto.com>",
+      from: ja ? "Kuchimoto LLC <samuel@kuchimoto.com>" : process.env.LEAD_REPLY_FROM || "Samuel Louissaint <samuel@kuchimoto.com>",
       to: [inquiry.email],
       subject: ja ? "【Kuchimoto】お問い合わせを受け付けました" : "Your Kuchimoto request: next steps",
       text: [...paragraphs, signature.join("\n")].join("\n\n"),

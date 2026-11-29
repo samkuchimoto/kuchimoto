@@ -30,15 +30,17 @@ async function mail(subject: string, replyTo: string, rows: [string, string][]):
 async function acknowledge(to: string, ja: boolean, referral: boolean): Promise<void> {
   const lines = ja
     ? referral
-      ? ["ご紹介の登録、ありがとうございます。内容を確認し、紹介先へのご連絡の前に、私からご連絡いたします。", "本メールは翻訳を用いて日本語で作成しています。"]
-      : ["Kuchimoto との協業についてのお問い合わせ、ありがとうございます。内容を拝見し、私から直接ご連絡いたします。条件は案件ごとに書面で合意します。", "本メールは翻訳を用いて日本語で作成しています。英語でのやり取りも可能です。"]
+      ? ["この度は、ご紹介をご登録いただき、誠にありがとうございます。内容を確認のうえ、ご紹介先へご連絡する前に、担当者より貴社へご連絡いたします。", "本メールは、翻訳を用いて日本語で作成しております。英語でのやり取りも承ります。"]
+      : ["この度は、Kuchimoto との協業についてお問い合わせいただき、誠にありがとうございます。内容を拝見のうえ、担当者より改めてご連絡いたします。なお、条件は案件ごとに書面にて取り決めます。", "本メールは、翻訳を用いて日本語で作成しております。英語でのやり取りも承ります。"]
     : referral
       ? ["Thank you for registering this referral. I will review it and write to you before contacting the company."]
       : ["Thank you for your interest in working with Kuchimoto. I will read your note and answer personally. Terms are always agreed in writing, case by case."];
-  const signature = ["Samuel Louissaint", ja ? "創業者 · Kuchimoto LLC" : "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
+  const signature = ja
+    ? ["Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"]
+    : ["Samuel Louissaint", "Founder, Kuchimoto LLC", "kuchimoto.com | samuel@kuchimoto.com"];
   try {
     await sendEmail({
-      from: process.env.LEAD_REPLY_FROM || "Samuel Louissaint <samuel@kuchimoto.com>",
+      from: ja ? "Kuchimoto LLC <samuel@kuchimoto.com>" : process.env.LEAD_REPLY_FROM || "Samuel Louissaint <samuel@kuchimoto.com>",
       to: [to],
       subject: ja ? (referral ? "【Kuchimoto】ご紹介を受け付けました" : "【Kuchimoto】協業のお問い合わせを受け付けました") : referral ? "Your Kuchimoto referral" : "Working with Kuchimoto",
       text: [...lines, signature.join("\n")].join("\n\n"),
