@@ -408,3 +408,38 @@ html[lang="ja"] [lang="en"] .display {
   line-height: 0.92;
   word-break: normal;
 }
+
+/* A statement that darkens word by word as it scrolls up through the view (30 Nov 2026, after lusion.co). CSS only:
+   without scroll-driven animations, or with reduced motion, the words simply stay as they are. */
+.scroll-words {
+  display: block;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-words {
+      view-timeline: --words block;
+    }
+    .scroll-words > span {
+      animation: words-in linear both;
+      animation-timeline: --words;
+      animation-range: cover calc(8% + var(--w) * 34%) cover calc(16% + var(--w) * 34%);
+    }
+  }
+}
+@keyframes words-in {
+  from {
+    opacity: 0.18;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The purpose statement on Japanese pages is set in Mincho with open tracking, as Japanese companies set theirs
+   (corp.hitachi-gls.co.jp). System Mincho faces only: no extra font download. */
+html[lang="ja"] .statement-mincho {
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+}

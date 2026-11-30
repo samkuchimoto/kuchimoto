@@ -1,5 +1,6 @@
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { ScrollWords } from "@/components/ui/ScrollWords";
 import { VideoLoop } from "@/components/ui/VideoLoop";
 import { JA_PHILOSOPHY } from "@/data/ja";
 import type { Lang } from "@/lib/i18n";
@@ -13,10 +14,10 @@ const STILL = "/videos/ink-to-code-poster.jpg";
 export function Philosophy({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
   return (
-    <section className="defer-render relative isolate overflow-hidden pt-32 pb-28 sm:pt-44 sm:pb-40" aria-labelledby="philosophy-title">
+    <section className="defer-render relative isolate overflow-clip pt-32 pb-28 sm:pt-44 sm:pb-40" aria-labelledby="philosophy-title">
       <div className="container-k">
         <Reveal>
-          <h2 id="philosophy-title" className="display display-lg">
+          <h2 id="philosophy-title" className={`display display-lg${ja ? " statement-mincho" : ""}`}>
             {ja ? JA_PHILOSOPHY.title[0] : "We don’t follow trends."}
             <br />
             <span className="text-ink-2">{ja ? JA_PHILOSOPHY.title[1] : "We build what wasn’t there."}</span>
@@ -32,9 +33,14 @@ export function Philosophy({ lang = "en" }: { lang?: Lang }) {
           </Reveal>
           <Reveal className="lg:col-span-5 lg:col-start-8 lg:pt-6" delay={0.1}>
             <p className="text-[clamp(1.2rem,1.7vw,1.5rem)] leading-[1.45] tracking-[-0.01em]">
-              {ja
-                ? JA_PHILOSOPHY.body
-                : "Kuchimoto LLC builds production software, AI platforms, and avant-garde web architecture from the ground up. You own 100% of the source code, built to scale internationally."}
+              <ScrollWords
+                lang={lang}
+                text={
+                  ja
+                    ? JA_PHILOSOPHY.body
+                    : "Kuchimoto LLC builds production software, AI platforms, and avant-garde web architecture from the ground up. You own 100% of the source code, built to scale internationally."
+                }
+              />
             </p>
             <div className="mt-10">
               <PillLink href={ja ? "/ja/studio" : "/studio"}>{ja ? JA_PHILOSOPHY.cta : "Explore the studio"}</PillLink>

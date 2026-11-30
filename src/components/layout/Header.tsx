@@ -123,6 +123,29 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
         <span className="mt-[-10px] block h-[5px] w-[5px] rounded-full bg-current" aria-hidden="true" />
       </Link>
 
+      {/* Wide screens: the main sections stay in view beside the wordmark (hitachi.com, kkaa.co.jp); Menu keeps the rest. */}
+      <nav
+        aria-label={ja ? "主要ページ" : "Sections"}
+        className={`fixed top-6 left-[232px] z-50 hidden items-center gap-0.5 rounded-full bg-surface p-1 shadow-[0_0_0_1px_var(--color-hairline)] ${
+          "xl:flex"
+        }`}
+      >
+        {nav
+          .filter((item) => item.href !== "/" && item.href !== "/ja" && item.href !== contact)
+          .map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onPointerEnter={audio.tap}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="mono-12 flex h-8 items-center rounded-full px-3.5 font-medium text-ink transition-colors hover:bg-washi aria-[current=page]:bg-ink aria-[current=page]:text-washi"
+            >
+              {item.label}
+              {"count" in item && <span className="ml-1.5 opacity-60">{item.count}</span>}
+            </Link>
+          ))}
+      </nav>
+
       <div className="fixed top-4 right-4 z-50 flex items-center gap-1.5 sm:top-6 sm:right-8 sm:gap-3 lg:right-[52px]">
         <SoundToggle />
         <LangSwitch

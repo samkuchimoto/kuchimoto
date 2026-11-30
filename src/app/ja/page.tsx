@@ -3,6 +3,7 @@ import { Consulting } from "@/components/home/Consulting";
 import { DarkBand } from "@/components/home/DarkBand";
 import { Engagement } from "@/components/home/Engagement";
 import { Hero } from "@/components/home/Hero";
+import { News } from "@/components/home/News";
 import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
@@ -37,6 +38,7 @@ export default function JaHome() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
       <Hero lang="ja" />
       <Wedge lang="ja" />
+      <News lang="ja" />
       <Consulting lang="ja" />
       <Philosophy lang="ja" />
       <Reel />

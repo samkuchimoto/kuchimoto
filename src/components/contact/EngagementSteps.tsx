@@ -35,7 +35,7 @@ export function EngagementSteps({ lang = "en" }: { lang?: Lang }) {
   const t = STEPS[lang];
   const card = process.env.KUCHIMOTO_CARD_PAYMENTS === "on" && Boolean(process.env.STRIPE_SECRET_KEY);
   return (
-    <section aria-labelledby="engagement-title" className="mt-12">
+    <section id="payment" aria-labelledby="engagement-title" className="mt-12 scroll-mt-28">
       <h2 id="engagement-title" className="mono text-ink-2">
         {t.label}
       </h2>
