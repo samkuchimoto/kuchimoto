@@ -95,7 +95,9 @@ async function autoReply(inquiry: Inquiry): Promise<string> {
     first ? `Hi ${first},` : "Hello,",
     inquiry.track === "consulting"
       ? "Thanks for your request for a strategic consultation. I'll write back personally with what I'd look at first and how I'd scope it."
-      : `Thanks for your request about ${trackLabel(inquiry.track).toLowerCase()}. I'll write back personally with how I'd scope it.`,
+      : inquiry.track === "unsure" || !TRACK_OPTIONS.some((t) => t.id === inquiry.track)
+        ? "Thanks for your request. I'll write back personally with how I'd scope it."
+        : `Thanks for your request about ${trackLabel(inquiry.track).toLowerCase()}. I'll write back personally with how I'd scope it.`,
     "If you have a document, screenshot or example, reply to this email with it.",
       ];
   // Japanese mail speaks for the firm (Kuchimoto LLC); the English reply keeps Samuel's signature as before.
