@@ -35,11 +35,6 @@ const OPERATIONS = [
     body: "Four scheduled jobs, with regional runs for Asia-Oceania, Europe-Gulf and the Americas.",
   },
   {
-    system: "Seal & Staff",
-    href: "/work/seal-and-staff",
-    body: "Deal orders that carry a written scope through partner confirmation and client acceptance, matched to the first qualified partner to accept.",
-  },
-  {
     system: "Ittsui",
     href: "/work/ittsui-app",
     body: "A weekly proposal engine with a three-tier fallback: retrieval service, then Firestore rules, then a static catalogue.",

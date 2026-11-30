@@ -28,7 +28,7 @@ const FACTS: [string, React.ReactNode][] = [
   [
     "稼働中のシステム",
     <Link key="w" href="/ja/work" className="underline underline-offset-4">
-      自社で設計・構築・運営する、本番稼働中の7つのシステム
+      自社で設計・構築・運営する、本番稼働中の6つのシステム
     </Link>,
   ],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],

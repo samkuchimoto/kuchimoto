@@ -3,6 +3,7 @@
 // client or partner is implied; prices, deadlines and compliance claims are never added. No em dash (check-copy).
 // Items marked REVIEW need a native or professional check before launch (see the hand-over notes).
 
+import { WORK_COUNT } from "./projects";
 import type { TrackId } from "./site";
 
 export const JA_SITE = {
@@ -20,7 +21,7 @@ export const JA_NAV = [
   { href: "/ja/company", label: "会社概要" },
   { href: "/ja/consulting", label: "コンサルティング" },
   { href: "/ja/studio", label: "スタジオ" },
-  { href: "/ja/work", label: "実績", count: "07" },
+  { href: "/ja/work", label: "実績", count: WORK_COUNT },
   { href: "/ja/partners", label: "パートナー" },
   { href: "/ja/contact", label: "お問い合わせ" },
 ] as const;
@@ -62,7 +63,7 @@ export const JA_CONSULTING = {
   adds: [
     "独立した判断：ソフトウェアは、それが解決策となる場合にのみ提案します",
     "日本、韓国、フランス、スペイン、コロンビアでの、生態系に配慮した農業の実地経験",
-    "当社スタジオが設計・構築・運営する、本番稼働中の7つのシステム",
+    "当社スタジオが設計・構築・運営する、本番稼働中の6つのシステム",
     "計画を実装する必要がある場合は、デザインとエンジニアリングを社内で担当",
   ],
   engagements:
@@ -125,18 +126,18 @@ export const JA_PHILOSOPHY = {
 
 export const JA_WORK = {
   title: "実績",
-  note: "Kuchimoto LLC が自ら構築・運用する、本番稼働中の7つのシステム。",
+  note: "Kuchimoto LLC が自ら構築・運用する、本番稼働中の6つのシステム。",
   all: "実績一覧",
   view: "詳しく見る",
   opens: "（公開サイトを開きます）",
   caseStudy: "詳細なケーススタディ（英語）",
   live: "公開サイト",
   pageLead:
-    "Kuchimoto LLC が設計・構築・運営する、本番稼働中の7つのプラットフォームです。いずれも独自のドメインで公開しており、技術的な詳細は各ケーススタディ（英語）でご覧いただけます。",
+    "Kuchimoto LLC が設計・構築・運営する、本番稼働中の6つのプラットフォームです。いずれも独自のドメインで公開しており、技術的な詳細は各ケーススタディ（英語）でご覧いただけます。",
   back: "実績一覧へ戻る",
 } as const;
 
-/** Japanese summaries of the seven live systems; facts are the English ones, translated. */
+/** Japanese summaries of the live systems (hidden ones kept); facts are the English ones, translated. */
 export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string }> = {
   manakael: {
     category: ["航空宇宙", "SWaP-C 物理エンジン", "インタラクティブな計算ツール"],

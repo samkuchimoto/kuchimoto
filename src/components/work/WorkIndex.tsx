@@ -10,7 +10,7 @@ import { ProjectCard } from "./ProjectCard";
 
 type View = "index" | "grid";
 
-/** The seven systems, filterable, as an index (with a floating preview) or a grid. */
+/** The live systems, filterable, as an index (with a floating preview) or a grid. */
 export function WorkIndex() {
   const [filter, setFilter] = useState<ProjectFilter | "All">("All");
   const [view, setView] = useState<View>("index");

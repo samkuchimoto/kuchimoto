@@ -1,6 +1,8 @@
 // Company facts and the commercial offer, in one place. Every page reads
 // from here, so a price or an address changes once.
 
+import { WORK_COUNT } from "./projects";
+
 export const SITE = {
   name: "Kuchimoto",
   legalName: "Kuchimoto LLC",
@@ -18,7 +20,7 @@ export const SITE = {
 
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/work", label: "Work", count: "07" },
+  { href: "/work", label: "Work", count: WORK_COUNT },
   { href: "/consulting", label: "Consulting" },
   { href: "/studio", label: "Studio" },
   { href: "/contact", label: "Contact" },
@@ -149,7 +151,7 @@ export const CONSULTING = {
   adds: [
     "Independent judgment: software is recommended only when it is the answer",
     "Hands-on ecological farming experience in Japan, South Korea, France, Spain and Colombia",
-    "Seven live production systems designed, built and operated by the studio",
+    "Six live production systems designed, built and operated by the studio",
     "Design and engineering in-house, when the plan needs to be built",
   ],
   engagements:

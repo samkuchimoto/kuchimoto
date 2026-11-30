@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { JA_WORK } from "@/data/ja";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, WORK_COUNT } from "@/data/projects";
 import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -11,12 +11,12 @@ export const metadata: Metadata = {
   alternates: alternates("/work", "ja"),
 };
 
-/** The seven live systems, in Japanese: one card each, full detail in each English case study. */
+/** The live systems, in Japanese: one card each, full detail in each English case study. */
 export default function JaWorkPage() {
   const [flagship, ...rest] = PROJECTS;
   return (
     <section className="container-k pt-32 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="work-title">
-      <p className="mono text-ink-2">KUCHIMOTO · WORK 07</p>
+      <p className="mono text-ink-2">KUCHIMOTO · WORK {WORK_COUNT}</p>
       <h1 id="work-title" className="display mt-6 text-[clamp(3.4rem,12vw,11rem)]">
         {JA_WORK.title}
       </h1>
@@ -26,7 +26,17 @@ export default function JaWorkPage() {
       </Reveal>
       <div className="mt-20 grid gap-x-5 gap-y-20 sm:mt-28 md:grid-cols-2 lg:gap-x-6">
         {rest.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 2) * 0.08} className={i % 2 === 1 ? "md:mt-24" : undefined}>
+          <Reveal
+            key={project.slug}
+            delay={(i % 2) * 0.08}
+            className={
+              rest.length % 2 === 1 && i === rest.length - 1
+              ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)] lg:w-[calc(50%-0.75rem)]"
+              : i % 2 === 1
+                ? "md:mt-24"
+                : undefined
+            }
+          >
             <ProjectCard project={project} lang="ja" />
           </Reveal>
         ))}

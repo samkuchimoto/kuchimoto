@@ -1,4 +1,4 @@
-// The seven live systems engineered and operated by Kuchimoto LLC.
+// The live systems engineered and operated by Kuchimoto LLC (the ones in HIDDEN are kept but not shown).
 // Every fact below comes from the product's own source code (checked
 // 24 Nov 2026): stacks, counts and feature names are what the repositories
 // contain, nothing projected. Images and videos live at the paths given,
@@ -27,7 +27,7 @@ export type Project = {
   facts: { label: string; value: string }[];
 };
 
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     slug: "manakael",
     index: "01",
@@ -269,6 +269,21 @@ export const PROJECTS: Project[] = [
     ],
   },
 ];
+
+// Hidden on the founder's call, 1 Dec 2026: Seal & Staff repeated Ittsui Works (both supply people to US firms).
+// Its data, images and sealstaff.com stay; take its slug out of HIDDEN to show it again. The numbers (01, 02...)
+// follow the order of what is shown, so there is never a gap.
+const HIDDEN = new Set(["seal-and-staff"]);
+
+export const HIDDEN_SLUGS = [...HIDDEN];
+
+export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !HIDDEN.has(p.slug)).map((p, i) => ({
+  ...p,
+  index: String(i + 1).padStart(2, "0"),
+}));
+
+/** How many systems the site shows ("06"), for the counts beside Work. */
+export const WORK_COUNT = String(PROJECTS.length).padStart(2, "0");
 
 export const FILTERS: ProjectFilter[] = ["Engineering", "Platforms", "B2B", "Commerce", "Mobile"];
 

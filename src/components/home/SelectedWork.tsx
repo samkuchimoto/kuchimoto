@@ -3,7 +3,7 @@ import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { JA_WORK } from "@/data/ja";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, WORK_COUNT } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 
@@ -18,10 +18,10 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
         </h2>
         <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end lg:text-right">
           <p className="mono max-w-[38ch] text-ink-2">
-            {ja ? JA_WORK.note : "Seven live systems, built and run by Kuchimoto LLC."}
+            {ja ? JA_WORK.note : "Six live systems, built and run by Kuchimoto LLC."}
           </p>
           <Link href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-2 text-2xl font-medium tracking-[-0.03em]">
-            {ja ? JA_WORK.all : "WORK"} <span className="text-ink-2">07</span>
+            {ja ? JA_WORK.all : "WORK"} <span className="text-ink-2">{WORK_COUNT}</span>
             <Arrow dir="se" className="h-6 w-6 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1" />
           </Link>
         </div>
@@ -33,7 +33,17 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
 
       <div className="mt-20 grid gap-x-5 gap-y-20 sm:mt-28 md:grid-cols-2 lg:gap-x-6 lg:gap-y-28">
         {rest.map((project, i) => (
-          <Reveal key={project.slug} delay={(i % 2) * 0.08} className={i % 2 === 1 ? "md:mt-24" : undefined}>
+          <Reveal
+            key={project.slug}
+            delay={(i % 2) * 0.08}
+            className={
+              rest.length % 2 === 1 && i === rest.length - 1
+              ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.625rem)] lg:w-[calc(50%-0.75rem)]"
+              : i % 2 === 1
+                ? "md:mt-24"
+                : undefined
+            }
+          >
             <ProjectCard project={project} lang={lang} />
           </Reveal>
         ))}

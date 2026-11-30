@@ -7,7 +7,7 @@ import { PROJECTS } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Seven live production platforms engineered and operated by Kuchimoto LLC: physics engines, global service platforms, B2B recruiting and staffing, civic commerce, luxury commerce and a mobile app.",
+    "Six live production platforms engineered and operated by Kuchimoto LLC: physics engines, global service platforms, B2B recruiting, civic commerce, luxury commerce and a mobile app.",
   alternates: { canonical: "/work", languages: { en: "/work", ja: "/ja/work", "x-default": "/work" } },
   openGraph: { url: "/work", title: "Work · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
@@ -28,7 +28,7 @@ export default function WorkPage() {
           </div>
         </div>
         <p className="mono mt-10 max-w-[56ch] text-ink-2">
-          Seven live production platforms engineered and operated by Kuchimoto LLC. Every one runs on its own domain,
+          Six live production platforms engineered and operated by Kuchimoto LLC. Every one runs on its own domain,
           on code we wrote.
         </p>
       </section>
