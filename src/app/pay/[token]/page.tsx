@@ -15,11 +15,11 @@ import { stripe } from "@/lib/server/stripe";
 // documents have none until the tax adviser's review.
 
 const field =
-  "w-full rounded-[10px] bg-white px-3 py-2.5 text-[15px] text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
+  "w-full rounded-[2px] bg-white px-3 py-2.5 text-[15px] text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
 const primary =
-  "inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-7 text-[15px] font-medium text-washi hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-12 items-center justify-center rounded-[2px] bg-ink px-7 text-[15px] font-medium text-washi hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2";
 const quiet =
-  "mono-12 inline-flex h-10 items-center justify-center rounded-full px-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white";
+  "mono-12 inline-flex h-10 items-center justify-center rounded-[2px] px-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white";
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 const day = (v: unknown) => (v ? (v instanceof Date ? v.toISOString().slice(0, 10) : String(v).slice(0, 10)) : "");
 const total = (d: Row) => totals({ currency: d.currency, items: d.items as LineItem[], tax_rate: d.tax_rate }).total;
@@ -72,7 +72,7 @@ export default async function ClientDocumentPage({ params, searchParams }: PageP
         </p>
       </header>
 
-      <section aria-labelledby="action-title" className="mt-8 rounded-[14px] bg-surface p-5 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-7 print:hidden">
+      <section aria-labelledby="action-title" className="mt-8 rounded-[2px] bg-surface p-5 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-7 print:hidden">
         {doc.status === "void" ? (
           <p id="action-title" className="text-lg">{t.void}</p>
         ) : doc.kind === "quote" ? (

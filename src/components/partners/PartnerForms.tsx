@@ -11,7 +11,7 @@ import { ORG_TYPES, RELATIONSHIPS } from "@/lib/partner";
 // partner registers with its code. Labels in Japanese or English; the API answers in English, the form translates.
 
 const field =
-  "w-full rounded-[12px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
+  "w-full rounded-[2px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
 
 const T = {
   ja: {
@@ -130,7 +130,7 @@ function Footer({ status, t, lang, message }: { status: string; t: (typeof T)["e
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group mono-12 inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-ink px-8 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
+          className="group mono-12 inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-[2px] bg-ink px-8 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
         >
           <span className="block h-[6px] w-[6px] rounded-full bg-vermilion" />
           {status === "sending" ? t.sending : t.send}
@@ -138,7 +138,7 @@ function Footer({ status, t, lang, message }: { status: string; t: (typeof T)["e
         </button>
       </div>
       {message && (
-        <p role="alert" className="rounded-[12px] bg-vermilion/10 px-4 py-3 text-[15px] text-ink">
+        <p role="alert" className="rounded-[2px] bg-vermilion/10 px-4 py-3 text-[15px] text-ink">
           {message}
         </p>
       )}
@@ -213,7 +213,7 @@ export function PartnerApplicationForm({ lang = "ja" }: { lang?: Lang }) {
             return (
               <label
                 key={r.id}
-                className={`cursor-pointer rounded-full px-4 py-2.5 text-[15px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${on ? "bg-ink text-washi" : "bg-surface text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white"}`}
+                className={`cursor-pointer rounded-[2px] px-4 py-2.5 text-[15px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${on ? "bg-ink text-washi" : "bg-surface text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white"}`}
               >
                 <input type="checkbox" className="sr-only" checked={on} onChange={() => setRel(on ? rel.filter((x) => x !== r.id) : [...rel, r.id])} />
                 {r[lang]}

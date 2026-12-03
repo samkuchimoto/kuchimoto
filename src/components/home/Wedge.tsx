@@ -16,7 +16,7 @@ export function Wedge({ lang = "en" }: { lang?: Lang }) {
     <section className="container-k pt-28 sm:pt-40" aria-labelledby="wedge-title">
       <Reveal>
         <p className="mono text-ink-2">{t.label}</p>
-        <h2 id="wedge-title" className={`display mt-6 max-w-[22ch] ${ja ? "text-[clamp(1.9rem,4.4vw,3.8rem)] leading-[1.3]" : "display-md"}`}>
+        <h2 id="wedge-title" className={`display mt-6 ${ja ? "max-w-[22ch] text-[clamp(1.9rem,4.4vw,3.8rem)] leading-[1.3]" : "display-md max-w-[36ch]"}`}>
           {t.title}
         </h2>
       </Reveal>

@@ -1,10 +1,7 @@
-import { Consulting } from "@/components/home/Consulting";
 import { DarkBand } from "@/components/home/DarkBand";
-import { Engagement } from "@/components/home/Engagement";
-import { Hero } from "@/components/home/Hero";
+import { HomeHero } from "@/components/home/HomeHero";
+import { Commitments, KeyFigures, NewsBar, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
-import { Philosophy } from "@/components/home/Philosophy";
-import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Wedge } from "@/components/home/Wedge";
 import { SITE } from "@/data/site";
@@ -32,14 +29,14 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
-      <Hero />
+      <HomeHero />
+      <NewsBar />
+      <KeyFigures />
+      <Practices />
       <Wedge />
-      <Consulting />
-      <Philosophy />
-      <Reel />
+      <Commitments />
       <SelectedWork />
       <News />
-      <Engagement />
       <DarkBand />
     </>
   );

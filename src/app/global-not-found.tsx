@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 
 // With two root layouts (English and /ja) a 404 for an unknown address has no single layout to sit in, so it is
 // one plain page in both languages (29 Nov 2026).
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap" });
 
 export const metadata: Metadata = { title: "Not found · Kuchimoto", robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
       <body>
         <main className="container-k flex min-h-screen flex-col justify-center gap-8 py-24">
           <p className="mono text-ink-2">404 · KUCHIMOTO</p>

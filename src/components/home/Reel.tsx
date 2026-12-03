@@ -140,7 +140,7 @@ function ReelModal({ onClose }: { onClose: () => void }) {
         ref={close}
         type="button"
         onClick={onClose}
-        className="mono-12 absolute top-4 right-4 z-10 flex h-10 items-center gap-2 rounded-full bg-washi pr-3 pl-4 text-ink md:top-6 md:right-6"
+        className="mono-12 absolute top-4 right-4 z-10 flex h-10 items-center gap-2 rounded-[2px] bg-washi pr-3 pl-4 text-ink md:top-6 md:right-6"
       >
         Close <Close className="h-4 w-4" />
       </button>

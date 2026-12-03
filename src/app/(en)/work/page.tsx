@@ -17,14 +17,14 @@ export default function WorkPage() {
     <>
       <section className="container-k pt-32 sm:pt-44" aria-labelledby="work-page-title">
         <div className="flex items-start justify-between gap-6">
-          <h1 id="work-page-title" className="text-[clamp(4.2rem,17vw,16rem)] leading-[0.8] font-normal tracking-[-0.06em]">
+          <h1 id="work-page-title" className="display display-page">
             WORK
           </h1>
           <div className="flex flex-col items-end gap-4 pt-[1vw]">
-            <span className="text-[clamp(1.6rem,3.4vw,3.2rem)] leading-none font-light tabular-nums">
+            <span className="display text-[clamp(1.6rem,3vw,2.6rem)] leading-none text-ink-2 tabular-nums">
               {String(PROJECTS.length).padStart(2, "0")}
             </span>
-            <Arrow dir="se" className="h-[clamp(28px,4vw,56px)] w-[clamp(28px,4vw,56px)]" strokeWidth={1.2} />
+            <Arrow dir="se" className="h-7 w-7 text-ink-2" strokeWidth={1.2} />
           </div>
         </div>
         <p className="mono mt-10 max-w-[56ch] text-ink-2">

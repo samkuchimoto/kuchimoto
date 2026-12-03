@@ -15,10 +15,10 @@ type Slots = { open: boolean; slots: string[] } | null;
 type Done = { format: MeetingFormat; start: string; place: string; video: string | null; calendar: string; token: string };
 
 const field =
-  "w-full rounded-[12px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow placeholder:text-ink-2/60 focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
+  "w-full rounded-[2px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow placeholder:text-ink-2/60 focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
 const pill = (on: boolean) =>
   // relative: the visually hidden radio stays inside its pill, so the scrolling day strip never widens the page.
-  `relative cursor-pointer rounded-full px-4 py-2.5 text-[15px] tabular-nums transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${
+  `relative cursor-pointer rounded-[2px] px-4 py-2.5 text-[15px] tabular-nums transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${
     on ? "bg-ink text-washi" : "bg-surface text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white"
   }`;
 
@@ -145,17 +145,17 @@ export function MeetingBooker({ lang = "en" }: { lang?: Lang }) {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           {done.video && (
-            <a href={done.video} target="_blank" rel="noopener" className="mono-12 inline-flex h-11 items-center rounded-full bg-washi px-5 font-medium text-ink">
+            <a href={done.video} target="_blank" rel="noopener" className="mono-12 inline-flex h-11 items-center rounded-[2px] bg-washi px-5 font-medium text-ink">
               {t.join}
             </a>
           )}
           {done.format === "video" && done.calendar && (
-            <a href={done.calendar} target="_blank" rel="noopener" className="mono-12 inline-flex h-11 items-center rounded-full px-5 font-medium text-washi shadow-[0_0_0_1px_rgb(255_255_255/0.3)]">
+            <a href={done.calendar} target="_blank" rel="noopener" className="mono-12 inline-flex h-11 items-center rounded-[2px] px-5 font-medium text-washi shadow-[0_0_0_1px_rgb(255_255_255/0.3)]">
               {t.calendar}
             </a>
           )}
           {done.token && (
-            <Link href={`/meeting/${done.token}`} className="mono-12 inline-flex h-11 items-center rounded-full px-5 font-medium text-washi shadow-[0_0_0_1px_rgb(255_255_255/0.3)]">
+            <Link href={`/meeting/${done.token}`} className="mono-12 inline-flex h-11 items-center rounded-[2px] px-5 font-medium text-washi shadow-[0_0_0_1px_rgb(255_255_255/0.3)]">
               {t.manage}
             </Link>
           )}
@@ -217,7 +217,7 @@ export function MeetingBooker({ lang = "en" }: { lang?: Lang }) {
           {zones.length > 0 && (
             <label className="flex items-center gap-2">
               <span className="sr-only">{t.zone}</span>
-              <select value={zone} onChange={(e) => setZone(e.target.value)} className="max-w-[14rem] rounded-full bg-surface px-3 py-1.5 text-[14px] text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)]" aria-label={t.zone}>
+              <select value={zone} onChange={(e) => setZone(e.target.value)} className="max-w-[14rem] rounded-[2px] bg-surface px-3 py-1.5 text-[14px] text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)]" aria-label={t.zone}>
                 {zones.map((z) => (
                   <option key={z} value={z}>
                     {z}
@@ -313,7 +313,7 @@ export function MeetingBooker({ lang = "en" }: { lang?: Lang }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group mono-12 inline-flex h-12 items-center gap-3 rounded-full bg-ink pr-5 pl-6 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
+          className="group mono-12 inline-flex h-12 items-center gap-3 rounded-[2px] bg-ink pr-5 pl-6 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
         >
           {status === "sending" ? t.sending : format === "video" ? t.bookVideo : t.bookInPerson}
           <span className="block h-[6px] w-[6px] rounded-full bg-vermilion" aria-hidden="true" />

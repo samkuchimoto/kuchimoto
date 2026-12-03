@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { Consulting } from "@/components/home/Consulting";
 import { DarkBand } from "@/components/home/DarkBand";
-import { Engagement } from "@/components/home/Engagement";
-import { Hero } from "@/components/home/Hero";
+import { HomeHero } from "@/components/home/HomeHero";
+import { Commitments, KeyFigures, NewsBar, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
-import { Philosophy } from "@/components/home/Philosophy";
-import { Reel } from "@/components/home/Reel";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { Wedge } from "@/components/home/Wedge";
 import { JA_SITE } from "@/data/ja";
@@ -31,19 +28,19 @@ const ORGANIZATION = {
   address: { "@type": "PostalAddress", streetAddress: SITE.address[0], addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" },
 };
 
-/** The Japanese home page: the same sections as the English one, in Japanese. */
+/** The Japanese home page: the same sections as the English one, in Japanese (3 Dec 2026, institutional). */
 export default function JaHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
-      <Hero lang="ja" />
+      <HomeHero lang="ja" />
+      <NewsBar lang="ja" />
+      <KeyFigures lang="ja" />
+      <Practices lang="ja" />
       <Wedge lang="ja" />
-      <News lang="ja" />
-      <Consulting lang="ja" />
-      <Philosophy lang="ja" />
-      <Reel />
+      <Commitments lang="ja" />
       <SelectedWork lang="ja" />
-      <Engagement lang="ja" />
+      <News lang="ja" />
       <DarkBand lang="ja" />
     </>
   );

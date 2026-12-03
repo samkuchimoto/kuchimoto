@@ -23,7 +23,7 @@ export default function ConsultingPage() {
     <>
       <section className="container-k pt-32 sm:pt-44" aria-labelledby="consulting-title">
         <p className="mono text-ink-2">{CONSULTING.practice}</p>
-        <h1 id="consulting-title" className="display mt-6 text-[clamp(3.4rem,10vw,9.5rem)]">
+        <h1 id="consulting-title" className="display display-page mt-6">
           Strategic consulting.
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -40,7 +40,7 @@ export default function ConsultingPage() {
         </div>
         <ul className="mt-14 flex flex-wrap gap-2" aria-label="Areas of depth">
           {CONSULTING.fields.map((field) => (
-            <li key={field} className="rounded-full px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
+            <li key={field} className="rounded-[2px] px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
               {field}
             </li>
           ))}

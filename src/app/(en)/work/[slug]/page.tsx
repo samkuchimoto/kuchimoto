@@ -48,11 +48,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <span aria-hidden="true">/</span>
           <span>{project.index}</span>
         </nav>
-        <h1 className="display mt-6 text-[clamp(3.4rem,10vw,9.5rem)]">{project.name}</h1>
+        <h1 className="display display-page mt-6">{project.name}</h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <ul className="flex flex-wrap content-start items-start gap-2 self-start lg:col-span-5" aria-label="Disciplines">
             {project.category.map((c) => (
-              <li key={c} className="mono rounded-full bg-surface px-3 py-2 shadow-[0_0_0_1px_var(--color-hairline)]">
+              <li key={c} className="mono rounded-[2px] bg-surface px-3 py-2 shadow-[0_0_0_1px_var(--color-hairline)]">
                 {c}
               </li>
             ))}
@@ -125,7 +125,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </h2>
         <ul className="mt-8 flex flex-wrap gap-2">
           {project.stack.map((s) => (
-            <li key={s} className="mono-12 rounded-full bg-ink px-4 py-2.5 text-washi">
+            <li key={s} className="mono-12 rounded-[2px] bg-ink px-4 py-2.5 text-washi">
               {s}
             </li>
           ))}

@@ -11,7 +11,7 @@ import type { Lang } from "@/lib/i18n";
 const FILM = { mp4: "/videos/ink-to-code.mp4", webm: "/videos/ink-to-code.webm" };
 const STILL = "/videos/ink-to-code-poster.jpg";
 
-export function Philosophy({ lang = "en" }: { lang?: Lang }) {
+export function Philosophy({ lang = "en", cta = true }: { lang?: Lang; cta?: boolean }) {
   const ja = lang === "ja";
   return (
     <section className="defer-render relative isolate overflow-clip pt-32 pb-28 sm:pt-44 sm:pb-40" aria-labelledby="philosophy-title">
@@ -42,9 +42,11 @@ export function Philosophy({ lang = "en" }: { lang?: Lang }) {
                 }
               />
             </p>
+            {cta && (
             <div className="mt-10">
               <PillLink href={ja ? "/ja/studio" : "/studio"}>{ja ? JA_PHILOSOPHY.cta : "Explore the studio"}</PillLink>
             </div>
+            )}
           </Reveal>
         </div>
       </div>

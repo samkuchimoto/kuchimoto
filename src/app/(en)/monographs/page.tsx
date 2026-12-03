@@ -15,7 +15,7 @@ export default function MonographsPage() {
   return (
     <section className="container-k pt-32 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="monographs-title">
       <p className="mono text-ink-2">Kuchimoto · Independent Investigations</p>
-      <h1 id="monographs-title" className="display mt-6 text-[clamp(3.4rem,10vw,9.5rem)]">
+      <h1 id="monographs-title" className="display display-page mt-6">
         Monographs.
       </h1>
       <p className="mt-10 max-w-[52ch] text-[clamp(1.2rem,1.8vw,1.5rem)] leading-[1.4] tracking-[-0.015em]">

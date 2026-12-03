@@ -46,10 +46,10 @@ export function ProjectCard({
           sizes={feature ? "(min-width: 1024px) calc(100vw - 104px), 100vw" : "(min-width: 1024px) 50vw, 100vw"}
           className="object-cover transition-transform duration-[1.4s] ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
         />
-        <span aria-hidden="true" className="mono absolute top-4 left-4 rounded-full bg-sumi/55 px-3 py-1.5 text-washi backdrop-blur-md sm:top-5 sm:left-5">
+        <span aria-hidden="true" className="mono absolute top-4 left-4 rounded-[2px] bg-sumi/55 px-3 py-1.5 text-washi backdrop-blur-md sm:top-5 sm:left-5">
           {project.index} / {project.domain}
         </span>
-        <span aria-hidden="true" className="cursor-pill mono-12 flex h-11 items-center gap-2 rounded-full bg-surface px-5 font-medium whitespace-nowrap text-ink shadow-lg">
+        <span aria-hidden="true" className="cursor-pill mono-12 flex h-11 items-center gap-2 rounded-[2px] bg-surface px-5 font-medium whitespace-nowrap text-ink shadow-lg">
           {ja ? JA_WORK.view : "View system"} <Arrow dir="ne" className="h-3.5 w-3.5" />
         </span>
       </TapLink>
@@ -57,9 +57,7 @@ export function ProjectCard({
       <p className={`mono text-ink-2 ${feature ? "mt-10" : "mt-5"}`}>{(ja && J ? J.category : project.category).join(" · ")}</p>
       <div className="mt-2 flex items-start justify-between gap-6">
         <h3
-          className={`font-medium tracking-[-0.035em] ${
-            feature ? "text-[clamp(2.2rem,4.5vw,4rem)] leading-[1]" : "text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.02]"
-          }`}
+          className={`display ${feature ? "text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.05]" : "text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.1]"}`}
         >
           <Link href={href} className="hover:text-ink-2">
             {project.name}
@@ -68,7 +66,7 @@ export function ProjectCard({
         <TapLink
           href={project.url}
           external
-          className="mono mt-2 inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-ink-2 shadow-[0_0_0_1px_var(--color-hairline-strong)] transition-colors hover:bg-ink hover:text-washi"
+          className="mono mt-2 inline-flex shrink-0 items-center gap-1.5 rounded-[2px] px-3 py-2 text-ink-2 shadow-[0_0_0_1px_var(--color-hairline-strong)] transition-colors hover:bg-ink hover:text-washi"
         >
           {project.domain}
           <Arrow dir="ne" className="h-3 w-3" />

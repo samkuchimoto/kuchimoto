@@ -9,8 +9,8 @@ import { getMeetingByToken, googleCalendarLink, meetingHasPassed } from "@/lib/s
 // A visitor's own meeting page (30 Nov 2026), reached through the link in their confirmation: the time in their zone,
 // the call link, the calendar, and cancelling. Reached only through its secret link; never indexed.
 
-const primary = "mono-12 inline-flex h-11 items-center rounded-full bg-ink px-5 font-medium text-washi hover:bg-black";
-const quiet = "mono-12 inline-flex h-11 items-center rounded-full px-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white";
+const primary = "mono-12 inline-flex h-11 items-center rounded-[2px] bg-ink px-5 font-medium text-washi hover:bg-black";
+const quiet = "mono-12 inline-flex h-11 items-center rounded-[2px] px-5 font-medium text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white";
 
 export default async function MeetingPage({ params }: PageProps<"/meeting/[token]">) {
   const { token } = await params;
@@ -31,7 +31,7 @@ export default async function MeetingPage({ params }: PageProps<"/meeting/[token
         </Link>
         <p className="mono text-ink-2">{t.page}</p>
       </header>
-      <section aria-labelledby="meeting-title" className="mt-8 rounded-[14px] bg-surface p-5 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-8">
+      <section aria-labelledby="meeting-title" className="mt-8 rounded-[2px] bg-surface p-5 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-8">
         <h1 id="meeting-title" className="text-2xl font-medium tracking-[-0.01em]">
           {m.status === "cancelled" ? t.cancelledNote : past ? t.past : t.status[m.status]}
         </h1>

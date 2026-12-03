@@ -17,7 +17,7 @@ export default function JaWorkPage() {
   return (
     <section className="container-k pt-32 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="work-title">
       <p className="mono text-ink-2">KUCHIMOTO · WORK {WORK_COUNT}</p>
-      <h1 id="work-title" className="display mt-6 text-[clamp(3.4rem,12vw,11rem)]">
+      <h1 id="work-title" className="display display-page mt-6">
         {JA_WORK.title}
       </h1>
       <p className="mt-10 max-w-[60ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.7]">{JA_WORK.pageLead}</p>

@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Preloader } from "@/components/layout/Preloader";
 import { Providers } from "@/components/layout/Providers";
 import { SITE } from "@/data/site";
 import "../globals.css";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  weight: ["400", "500"],
-  // Preloaded like the display face: the labels in the first screen use it,
-  // and a font found late in the stylesheet would hold the first paint.
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -41,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f2ed",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -51,16 +43,15 @@ const SEEN = `var d=document.documentElement;d.setAttribute("data-js","");try{if
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SEEN }} />
       </head>
       <body>
-        <Preloader />
         <Providers>
           <a
             href="#main"
-            className="mono fixed left-4 top-4 z-[90] -translate-y-24 rounded-full bg-ink px-4 py-3 text-washi focus:translate-y-0"
+            className="mono fixed left-4 top-4 z-[90] -translate-y-24 rounded-[2px] bg-ink px-4 py-3 text-washi focus:translate-y-0"
           >
             Skip to content
           </a>

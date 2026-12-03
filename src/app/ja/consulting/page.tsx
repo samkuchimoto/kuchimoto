@@ -45,7 +45,7 @@ export default function JaConsultingPage() {
         </h2>
         <ul className="mt-6 flex flex-wrap gap-2">
           {C.fields.map((f) => (
-            <li key={f} className="rounded-full px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
+            <li key={f} className="rounded-[2px] px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
               {f}
             </li>
           ))}

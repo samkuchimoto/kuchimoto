@@ -52,7 +52,7 @@ export function WorkIndex() {
                 aria-pressed={on}
                 onPointerEnter={audio.tap}
                 onClick={() => setFilter(f)}
-                className={`mono-12 h-10 rounded-full px-4 transition-colors ${
+                className={`mono-12 h-10 rounded-[2px] px-4 transition-colors ${
                   on ? "bg-ink text-washi" : "bg-surface text-ink shadow-[0_0_0_1px_var(--color-hairline)] hover:bg-white"
                 }`}
               >
@@ -71,7 +71,7 @@ export function WorkIndex() {
               type="button"
               aria-pressed={view === v}
               onClick={() => setView(v)}
-              className={`mono-12 h-8 rounded-full px-4 ${view === v ? "bg-ink text-washi" : "text-ink-2 hover:text-ink"}`}
+              className={`mono-12 h-8 rounded-[2px] px-4 ${view === v ? "bg-ink text-washi" : "text-ink-2 hover:text-ink"}`}
             >
               {v}
             </button>
@@ -130,7 +130,7 @@ export function WorkIndex() {
       <div
         ref={preview}
         aria-hidden="true"
-        className={`pointer-events-none fixed top-0 left-0 z-40 hidden aspect-[3/2] w-[min(30vw,440px)] overflow-hidden rounded-[16px] shadow-[0_40px_80px_-30px_rgb(17_17_19/0.55)] transition-[opacity,scale] duration-500 ease-[var(--ease-out-expo)] md:block ${
+        className={`pointer-events-none fixed top-0 left-0 z-40 hidden aspect-[3/2] w-[min(30vw,440px)] overflow-hidden rounded-[2px] shadow-[0_40px_80px_-30px_rgb(17_17_19/0.55)] transition-[opacity,scale] duration-500 ease-[var(--ease-out-expo)] md:block ${
           active && view === "index" ? "scale-100 opacity-100" : "scale-90 opacity-0"
         }`}
         style={{ backgroundColor: active?.image.tone }}

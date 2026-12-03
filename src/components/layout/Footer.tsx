@@ -74,21 +74,21 @@ const SITEMAP: Record<Lang, Column[]> = {
 export function Footer({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
   return (
-    <footer className="defer-render relative bg-washi text-ink">
+    <footer data-dark="" className="defer-render relative mt-28 bg-sumi text-white sm:mt-36">
       <div className="container-k">
-        <div className="grid gap-12 border-t border-hairline-strong pt-14 pb-16 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-24">
+        <div className="grid gap-12 pt-16 pb-16 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-20">
           <address className="not-italic md:col-span-4">
-            <p className="font-semibold tracking-[0.02em]">KUCHIMOTO LLC</p>
-            <p className="mt-3 leading-relaxed text-ink-2">
+            <p className="text-[15px] font-medium tracking-[0.3em]">KUCHIMOTO</p>
+            <p className="mt-4 leading-relaxed text-white/70">
               {SITE.address[0]}
               <br />
               {SITE.address[1]}
             </p>
-            <p className="mono mt-5 max-w-[26ch] text-ink-2">{ja ? JA_SITE.region : SITE.region}</p>
+            <p className="mono mt-5 max-w-[26ch] text-white/55">{ja ? JA_SITE.region : SITE.region}</p>
           </address>
 
           <div className="md:col-span-7 lg:col-span-5 lg:col-start-8">
-            <h2 className="display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1] tracking-[-0.035em]">
+            <h2 className="display text-[clamp(1.9rem,3vw,2.6rem)]">
               {ja ? JA_UI.footerTitle[0] : "What problem"}
               <br />
               {ja ? JA_UI.footerTitle[1] : "are you solving?"}
@@ -97,15 +97,15 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
           </div>
         </div>
 
-        <nav aria-label={ja ? "サイトマップ" : "Site map"} className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-hairline pt-10 pb-14 md:grid-cols-4 md:pb-20">
+        <nav aria-label={ja ? "サイトマップ" : "Site map"} className="grid grid-cols-2 gap-x-6 gap-y-10 border-t border-white/15 pt-10 pb-14 md:grid-cols-4 md:pb-16">
           {SITEMAP[lang].map((col, i) => (
             // Phones: the contact column takes the full width, so the email address stays on one line.
             <div key={col.title} className={i === 3 ? "col-span-2 md:col-span-1" : undefined}>
-              <h2 className="border-l-2 border-vermilion pl-3 text-[15px] leading-tight font-semibold">{col.title}</h2>
+              <h2 className="border-l-2 border-vermilion pl-3 text-[14px] leading-tight font-medium tracking-[0.04em]">{col.title}</h2>
               <ul className="mt-4 space-y-2">
                 {col.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} lang={l.en ? "en" : undefined} className="text-ink-2 transition-colors hover:text-ink">
+                    <Link href={l.href} lang={l.en ? "en" : undefined} className="text-[15px] text-white/65 transition-colors hover:text-white">
                       {l.label}
                     </Link>
                   </li>
@@ -113,8 +113,8 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
               </ul>
               {i === 3 && (
                 <>
-                  <p className="mono mt-6 text-ink-2">{ja ? JA_UI.footerDirect : "Direct business inquiries"}</p>
-                  <a href={`mailto:${SITE.email}`} className="mt-1 inline-block underline-offset-4 hover:underline">
+                  <p className="mono mt-6 text-white/55">{ja ? JA_UI.footerDirect : "Direct business inquiries"}</p>
+                  <a href={`mailto:${SITE.email}`} className="mt-1 inline-block text-white underline-offset-4 hover:underline">
                     {SITE.email}
                   </a>
                 </>
@@ -123,20 +123,20 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
           ))}
         </nav>
 
-        <div className="flex flex-col gap-5 border-t border-hairline pt-6 pb-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-5 border-t border-white/15 pt-6 pb-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <Hanko className="h-8 w-5" title={ja ? "口元（Kuchimoto の印）" : "口元, the Kuchimoto seal"} />
-            <p className="mono text-ink-2">© 2026 KUCHIMOTO LLC. All rights reserved.</p>
+            <p className="mono text-white/55">© 2026 KUCHIMOTO LLC. All rights reserved.</p>
           </div>
-          <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-2">
-            <Link href="/lab" className="hover:text-ink">
+          <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-white/55">
+            <Link href="/lab" className="hover:text-white">
               R&amp;D: kuchimoto.com/lab
             </Link>
             <span>{ja ? JA_UI.customCode : "100% Custom Code"}</span>
-            <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-ink">
+            <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-white">
               {ja ? JA_UI.legal : "Legal & Privacy"}
             </Link>
-            <LangSwitch className="hover:text-ink" label={ja ? "English: English version" : "日本語: Japanese version"}>
+            <LangSwitch className="hover:text-white" label={ja ? "English: English version" : "日本語: Japanese version"}>
               {ja ? "English" : "日本語"}
             </LangSwitch>
             <ScrollTop lang={lang} />

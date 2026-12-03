@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 /*
- * Shibui Precision. Washi paper, sumi ink, hairlines, one vermilion seal.
- * Contrast on washi #f4f2ed: ink 17.6:1 · ink-2 6.0:1 · vermilion 4.6:1
- * (vermilion is kept to dots, seals and focus rings: under 3% of a screen).
+ * Institutional (3 Dec 2026, Samuel: "institutional serious visual authority", after hitachi.com, global.toyota,
+ * kkaa.co.jp and masouken.com): white paper, ink, hairlines, one vermilion seal; a serif for statements, a neutral
+ * sans for everything else; square corners; no inertia, no curtains, no sound.
+ * Contrast on white: ink 18.6:1 · ink-2 7.4:1 · vermilion 4.9:1 (vermilion stays small: seals, rules, focus).
  */
 @theme {
-  --color-washi: #f4f2ed;
-  --color-surface: #faf9f6;
-  --color-sumi: #0b0b0d;
-  --color-sumi-2: #161618;
+  --color-washi: #ffffff;
+  --color-surface: #f5f5f3;
+  --color-sumi: #1c1c1e;
+  --color-sumi-2: #26262a;
   --color-ink: #111113;
-  --color-ink-2: #5c5b57;
+  --color-ink-2: #55555a;
   --color-mist: #a9a7a1;
   --color-vermilion: #c83e2b;
   --color-aizome: #28427b;
@@ -20,14 +21,16 @@
   --color-hairline-strong: rgb(17 17 19 / 0.16);
   --color-hairline-dark: rgb(244 242 237 / 0.12);
 
-  --font-sans: var(--font-jakarta), "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+  /* Each var() has a fallback: the admin pages still load their own faces and must not lose a font-family. */
+  --font-sans: var(--font-inter, var(--font-jakarta, "Helvetica Neue")), "Helvetica Neue", Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif, Georgia), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains, ui-monospace), ui-monospace, "SFMono-Regular", monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
 
-  --radius-stage: 24px;
-  --radius-card: 20px;
+  --radius-stage: 2px;
+  --radius-card: 2px;
 }
 
 @layer base {
@@ -43,7 +46,7 @@
   body {
     background: var(--color-washi);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
+    font-feature-settings: "kern";
     overflow-x: clip;
   }
   ::selection {
@@ -73,42 +76,51 @@ html.lenis body {
 }
 
 @layer components {
-  /* Technical metadata: specs, counters, tags. */
+  /* Labels: section names, dates, categories (kkaa.co.jp, global.toyota). The sans, small, spaced capitals. */
   .mono {
-    font-family: var(--font-mono);
-    font-size: 11px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
   .mono-12 {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
-  /* Monumental display type. */
+  /* Statements: the serif, measured, never monumental. */
   .display {
-    font-weight: 500;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
   }
   .display-xl {
-    font-size: clamp(3.2rem, 8vw, 7.5rem);
+    font-size: clamp(2.5rem, 5.2vw, 4.6rem);
   }
   .display-lg {
-    font-size: clamp(2.6rem, 6vw, 5.75rem);
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+  }
+  /* Page titles: one word or a name, larger than a statement, still measured (hitachi.com, kkaa.co.jp). */
+  .display-page {
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    line-height: 1.05;
   }
   .display-md {
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    letter-spacing: -0.035em;
-    line-height: 1;
+    font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
   }
   .container-k {
     width: 100%;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: 16px;
   }
@@ -382,16 +394,19 @@ html[data-js] [data-reveal][data-shown] {
 /* Japanese pages (29 Nov 2026): Latin keeps the display face, Japanese uses Noto Sans JP; looser tracking and
    taller lines for kana and kanji; phrases kept whole at line ends where the browser supports it. */
 html[lang="ja"] body {
-  font-family: var(--font-jakarta), var(--font-noto-jp), "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-family: var(--font-inter, var(--font-jakarta, "Helvetica Neue")), var(--font-noto-jp, "Hiragino Sans"), "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
   line-break: strict;
 }
 html[lang="ja"] :where(p, li, dd, dt, label, legend, td, th) {
   line-height: 1.85;
   letter-spacing: 0.02em;
 }
+/* Japanese statements in Mincho, as Japanese companies set theirs (masouken.com, corp.hitachi-gls.co.jp). System faces only. */
 html[lang="ja"] .display {
-  letter-spacing: -0.01em;
-  line-height: 1.15;
+  font-family: var(--font-source-serif, Georgia), "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.42;
 }
 html[lang="ja"] :where(h1, h2, h3, .display) {
   word-break: auto-phrase;
@@ -404,35 +419,20 @@ html[lang="ja"] :where(.mono, .mono-12) {
 /* English set inside a Japanese page (the hero headline, project names) keeps the English display setting. */
 html[lang="ja"] [lang="en"].display,
 html[lang="ja"] [lang="en"] .display {
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.12;
   word-break: normal;
 }
 
-/* A statement that darkens word by word as it scrolls up through the view (30 Nov 2026, after lusion.co). CSS only:
-   without scroll-driven animations, or with reduced motion, the words simply stay as they are. */
+main:has(> [data-dark]:last-child) + footer {
+  margin-top: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+}
+
+/* ScrollWords text (3 Dec 2026): the word-by-word darkening is gone; the words stay as they are. */
 .scroll-words {
   display: block;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-words {
-      view-timeline: --words block;
-    }
-    .scroll-words > span {
-      animation: words-in linear both;
-      animation-timeline: --words;
-      animation-range: cover calc(8% + var(--w) * 34%) cover calc(16% + var(--w) * 34%);
-    }
-  }
-}
-@keyframes words-in {
-  from {
-    opacity: 0.18;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 /* The purpose statement on Japanese pages is set in Mincho with open tracking, as Japanese companies set theirs

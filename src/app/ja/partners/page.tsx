@@ -43,7 +43,7 @@ export default function JaPartnersPage() {
         <MeetLink lang="ja" className="mt-6" />
         <ul className="mt-10 flex flex-wrap gap-2">
           {AUDIENCE.map((a) => (
-            <li key={a} className="rounded-full px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
+            <li key={a} className="rounded-[2px] px-4 py-2.5 text-[15px] shadow-[0_0_0_1px_var(--color-hairline-strong)]">
               {a}
             </li>
           ))}

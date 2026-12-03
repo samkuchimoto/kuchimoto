@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Engagement } from "@/components/home/Engagement";
+import { Philosophy } from "@/components/home/Philosophy";
+import { Reel } from "@/components/home/Reel";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
@@ -22,7 +24,7 @@ export default function JaStudioPage() {
     <>
       <section className="container-k pt-32 sm:pt-44" aria-labelledby="studio-title">
         <p className="mono text-ink-2">{JA_ENGINEERING.practice}</p>
-        <h1 id="studio-title" className="display mt-6 text-[clamp(3.4rem,12vw,11rem)]">
+        <h1 id="studio-title" className="display display-page mt-6">
           {S.title}
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
@@ -108,6 +110,8 @@ export default function JaStudioPage() {
         </div>
       </section>
 
+      <Philosophy lang="ja" cta={false} />
+      <Reel />
       <Engagement lang="ja" />
     </>
   );

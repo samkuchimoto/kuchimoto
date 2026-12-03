@@ -18,7 +18,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = Partial<Record<string, string>>;
 
 const field =
-  "w-full rounded-[12px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow placeholder:text-ink-2/60 focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
+  "w-full rounded-[2px] bg-surface px-4 py-3.5 text-base text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] outline-none transition-shadow placeholder:text-ink-2/60 focus:shadow-[0_0_0_1.5px_var(--color-ink)]";
 
 /** Every field says whether it is required or optional (Baymard: marking only one kind leaves people guessing). */
 function Mark({ required }: { required?: boolean }) {
@@ -28,7 +28,7 @@ function Mark({ required }: { required?: boolean }) {
 }
 
 function pillClass(on: boolean) {
-  return `cursor-pointer rounded-full px-4 py-2.5 text-[15px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${
+  return `cursor-pointer rounded-[2px] px-4 py-2.5 text-[15px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion ${
     on ? "bg-ink text-washi" : "bg-surface text-ink shadow-[0_0_0_1px_var(--color-hairline-strong)] hover:bg-white"
   }`;
 }
@@ -376,7 +376,7 @@ export function InquiryForm({
           type="submit"
           disabled={status === "sending"}
           onPointerEnter={audio.tap}
-          className="group mono-12 inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-full bg-ink px-8 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
+          className="group mono-12 inline-flex h-14 shrink-0 items-center justify-center gap-3 rounded-[2px] bg-ink px-8 font-medium text-washi transition-colors hover:bg-black disabled:opacity-60"
         >
           <span className="block h-[6px] w-[6px] rounded-full bg-vermilion transition-transform duration-300 group-hover:scale-150" />
           {status === "sending" ? (ja ? JA_FORM.sending : "Sending…") : consulting ? (ja ? JA_FORM.sendConsulting : "Request a consultation") : ja ? JA_FORM.send : "Send inquiry"}
@@ -384,7 +384,7 @@ export function InquiryForm({
         </button>
       </div>
       {status === "error" && (
-        <p role="alert" className="rounded-[12px] bg-vermilion/10 px-4 py-3 text-[15px] text-ink">
+        <p role="alert" className="rounded-[2px] bg-vermilion/10 px-4 py-3 text-[15px] text-ink">
           {Object.keys(errors).length ? (ja ? JA_FORM.checkFields : "Please check the highlighted fields.") : ja ? JA_FORM.failed : "Your request could not be sent just now. Please write to "}
           {!Object.keys(errors).length && (
             <a href={`mailto:${SITE.email}`} className="font-medium underline underline-offset-2">

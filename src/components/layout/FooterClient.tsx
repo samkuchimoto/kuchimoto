@@ -15,7 +15,7 @@ export function QuickScope({ lang = "en" }: { lang?: Lang }) {
   const [brief, setBrief] = useState("");
   return (
     <form
-      className="mt-8 flex h-16 items-center rounded-[14px] bg-surface pr-2 pl-6 shadow-[0_0_0_1px_var(--color-hairline)] focus-within:shadow-[0_0_0_1px_var(--color-ink)]"
+      className="mt-8 flex h-16 items-center rounded-[2px] bg-white/[0.06] pr-2 pl-6 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.22)] focus-within:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.7)]"
       onSubmit={(e) => {
         e.preventDefault();
         const value = brief.trim();
@@ -33,12 +33,12 @@ export function QuickScope({ lang = "en" }: { lang?: Lang }) {
         value={brief}
         onChange={(e) => setBrief(e.target.value)}
         placeholder={ja ? JA_UI.quickPlaceholder : "Describe it in a sentence"}
-        className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-2/70"
+        className="h-full min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-white/50"
       />
       <button
         type="submit"
         aria-label={ja ? JA_UI.quickSubmit : "Continue to the inquiry form"}
-        className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] transition-colors hover:bg-washi"
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-[2px] text-white transition-colors hover:bg-white/10"
       >
         <Arrow className="h-5 w-5" />
       </button>
@@ -53,7 +53,7 @@ export function ScrollTop({ lang = "en" }: { lang?: Lang }) {
       type="button"
       onClick={toTop}
       aria-label={lang === "ja" ? JA_UI.toTop : "Back to top"}
-      className="grid h-12 w-12 place-items-center rounded-full bg-ink text-washi transition-transform duration-300 hover:-translate-y-0.5"
+      className="grid h-12 w-12 place-items-center rounded-[2px] text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)] transition-colors hover:bg-white/10"
     >
       <Arrow dir="n" className="h-5 w-5" />
     </button>

@@ -48,7 +48,7 @@ export default function LabPage() {
         <MistField />
         <div className="container-k relative pt-32 pb-24 sm:pt-44 sm:pb-36">
           <p className="mono text-washi/60">Kuchimoto Lab · Research &amp; development</p>
-          <h1 id="lab-title" className="display mt-6 text-[clamp(4.5rem,17vw,16rem)] text-washi">
+          <h1 id="lab-title" className="display display-page mt-6 text-washi">
             Lab
           </h1>
           <div className="mt-10 grid gap-8 lg:grid-cols-12">
