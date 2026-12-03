@@ -4,6 +4,7 @@ import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS } from "@/data/ja";
+import { RESEARCH } from "@/data/research";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
 
@@ -78,15 +79,15 @@ export default function JaCompanyPage() {
 
       <section className="container-k pt-24 sm:pt-32" aria-labelledby="practices-title">
         <h2 id="practices-title" className="display display-md">
-          2つのプラクティス
+          3つのプラクティス
         </h2>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           <Reveal className="flex flex-col rounded-[var(--radius-card)] bg-surface p-7 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-9">
-            <p className="mono text-ink-2">{JA_CONSULTING.practice}</p>
-            <p className="mt-6 leading-relaxed">{JA_CONSULTING.lead}</p>
-            <p className="mt-4 leading-relaxed text-ink-2">{JA_CONSULTING.outcome}</p>
-            <Link href="/ja/consulting" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">
-              コンサルティング <Arrow className="h-4 w-4" />
+            <p className="mono text-ink-2">{RESEARCH.ja.practice}</p>
+            <p className="mt-6 leading-relaxed">{RESEARCH.ja.lead}</p>
+            <p className="mt-4 leading-relaxed text-ink-2">{RESEARCH.ja.note}</p>
+            <Link href="/ja/research" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">
+              研究 <Arrow className="h-4 w-4" />
             </Link>
           </Reveal>
           <Reveal delay={0.06} className="flex flex-col rounded-[var(--radius-card)] bg-surface p-7 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-9">
@@ -96,7 +97,15 @@ export default function JaCompanyPage() {
             </p>
             <p className="mt-4 leading-relaxed text-ink-2">いずれのご依頼も、書面でのご提案により範囲を確定します。時間単位での請求は行いません。</p>
             <Link href="/ja/studio" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">
-              スタジオ <Arrow className="h-4 w-4" />
+              エンジニアリング <Arrow className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <Reveal delay={0.12} className="flex flex-col rounded-[var(--radius-card)] bg-surface p-7 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-9">
+            <p className="mono text-ink-2">{JA_CONSULTING.practice}</p>
+            <p className="mt-6 leading-relaxed">{JA_CONSULTING.lead}</p>
+            <p className="mt-4 leading-relaxed text-ink-2">{JA_CONSULTING.outcome}</p>
+            <Link href="/ja/consulting" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">
+              コンサルティング <Arrow className="h-4 w-4" />
             </Link>
           </Reveal>
         </div>

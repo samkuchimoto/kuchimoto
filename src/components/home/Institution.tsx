@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { HOME } from "@/data/home";
+import { RESEARCH } from "@/data/research";
 import { JA_CONSULTING, JA_ENGINEERING, JA_SITE } from "@/data/ja";
 import { CONSULTING, ENGINEERING, SITE } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
@@ -32,10 +33,39 @@ export function KeyFigures({ lang = "en" }: { lang?: Lang }) {
   );
 }
 
-/** The two practices side by side, each with its picture, title, one line and a link (hitachi.com's solutions). */
+/** The three practices side by side (4 Dec 2026), research first, each with its picture, title, one line and a link. */
 export function Practices({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
   const t = HOME[lang];
+  const cards = [
+    {
+      href: ja ? "/ja/research" : "/research",
+      img: "/images/projects/manakael.jpg",
+      dark: true,
+      practice: ja ? RESEARCH.ja.practice : RESEARCH.en.practice,
+      title: "Manakael",
+      titleEn: true,
+      line: t.researchLine,
+    },
+    {
+      href: ja ? "/ja/studio" : "/studio",
+      img: "/images/studio/kigumi-sculpture.jpg",
+      dark: true,
+      practice: ja ? JA_ENGINEERING.practice : ENGINEERING.practice,
+      title: "Crafted in Code. Built to Endure.",
+      titleEn: true,
+      line: t.studioLine,
+    },
+    {
+      href: ja ? "/ja/consulting" : "/consulting",
+      img: "/images/studio/shoji-washi.jpg",
+      dark: false,
+      practice: ja ? JA_CONSULTING.practice : CONSULTING.practice,
+      title: ja ? JA_CONSULTING.title : CONSULTING.title,
+      titleEn: false,
+      line: t.consultingLine,
+    },
+  ];
   return (
     <section aria-labelledby="practices-title" className="container-k pt-24 sm:pt-32">
       <Reveal>
@@ -44,50 +74,31 @@ export function Practices({ lang = "en" }: { lang?: Lang }) {
           {t.whatTitle}
         </h2>
       </Reveal>
-      <div className="mt-12 grid gap-x-8 gap-y-16 md:grid-cols-2">
-        <Reveal as="article" className="group">
-          <Link href={ja ? "/ja/consulting" : "/consulting"} className="block">
-            <div className="relative aspect-[4/3] overflow-hidden bg-surface">
-              <Image
-                src="/images/studio/shoji-washi.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-              />
-            </div>
-            <p className="mono mt-6 text-ink-2">{ja ? JA_CONSULTING.practice : CONSULTING.practice}</p>
-            <h3 className="display display-md mt-3">{ja ? JA_CONSULTING.title : CONSULTING.title}</h3>
-            <p className="mt-4 max-w-[46ch] leading-relaxed text-ink-2">{t.consultingLine}</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium">
-              {t.more}
-              <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Link>
-        </Reveal>
-        <Reveal as="article" delay={0.06} className="group">
-          <Link href={ja ? "/ja/studio" : "/studio"} className="block">
-            {/* The joinery sculpture, still; the live one stays on the Studio page. */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-sumi">
-              <Image
-                src="/images/studio/kigumi-sculpture.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-              />
-            </div>
-            <p className="mono mt-6 text-ink-2">{ja ? JA_ENGINEERING.practice : ENGINEERING.practice}</p>
-            <h3 className="display display-md mt-3" lang={ja ? "en" : undefined}>
-              Crafted in Code. Built to Endure.
-            </h3>
-            <p className="mt-4 max-w-[46ch] leading-relaxed text-ink-2">{t.studioLine}</p>
-            <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium">
-              {t.more}
-              <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
-          </Link>
-        </Reveal>
+      <div className="mt-12 grid gap-x-8 gap-y-16 lg:grid-cols-3">
+        {cards.map((c, i) => (
+          <Reveal as="article" key={c.href} delay={i * 0.06} className="group">
+            <Link href={c.href} className="block">
+              <div className={`relative aspect-[4/3] overflow-hidden ${c.dark ? "bg-sumi" : "bg-surface"}`}>
+                <Image
+                  src={c.img}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
+              <p className="mono mt-6 text-ink-2">{c.practice}</p>
+              <h3 className="display display-md mt-3" lang={ja && c.titleEn ? "en" : undefined}>
+                {c.title}
+              </h3>
+              <p className="mt-4 max-w-[46ch] leading-relaxed text-ink-2">{c.line}</p>
+              <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-medium">
+                {t.more}
+                <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

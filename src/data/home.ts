@@ -8,20 +8,21 @@ import { WORK_COUNT } from "./projects";
 
 export const HOME = {
   en: {
-    title: "We are a consulting and design firm.",
-    sub: "We deal with companies who want to grow ethically.",
+    title: "We are an independent scientific, technical and engineering firm.",
+    sub: "Original research and our own computational models, for institutions, companies and researchers worldwide.",
     meet: "Book a meeting",
     inquire: "Inquire",
     figuresLabel: "Kuchimoto in figures",
     figures: [
-      { value: "2", label: "Practices: consulting and design" },
+      { value: "3", label: "Practices: research, engineering, consulting" },
       { value: WORK_COUNT, label: "Live systems we built and run" },
+      { value: "2.9°", label: "Neptune, found by our model from Uranus alone" },
       { value: "100%", label: "Of the source code is yours" },
-      { value: "5", label: "Countries of hands-on ecological farming" },
     ],
     whatLabel: "What we do",
-    whatTitle: "Consulting and design.",
+    whatTitle: "Research, engineering and consulting.",
     more: "Learn more",
+    researchLine: "Our first research program: a model that learns the law, not the data.",
     consultingLine: "Independent diagnosis of hard operational and technical problems.",
     studioLine:
       "We design and engineer custom websites, web applications and AI systems from first principles, then hand you every line of the source.",
@@ -50,20 +51,21 @@ export const HOME = {
     ],
   },
   ja: {
-    title: "私たちは、コンサルティングとデザインの会社です。",
-    sub: "倫理的な成長を目指す企業とお取引しています。",
+    title: "私たちは、独立した科学・技術・エンジニアリングの会社です。",
+    sub: "独自の研究と自社開発の計算モデルを、世界の研究機関、企業、研究者へ。",
     meet: "面談を予約する",
     inquire: "お問い合わせ",
     figuresLabel: "数字で見る Kuchimoto",
     figures: [
-      { value: "2", label: "部門：コンサルティングとデザイン" },
+      { value: "3", label: "部門：研究、エンジニアリング、コンサルティング" },
       { value: WORK_COUNT, label: "自社で構築・運用する稼働中のシステム" },
+      { value: "2.9°", label: "天王星の観測だけから自社モデルが推定した、海王星の位置の誤差" },
       { value: "100%", label: "ソースコードはすべてお客様のもの" },
-      { value: "5", label: "生態系に配慮した農業の実地経験がある国" },
     ],
     whatLabel: "事業内容",
-    whatTitle: "コンサルティングとデザイン。",
+    whatTitle: "研究、エンジニアリング、コンサルティング。",
     more: "詳しく見る",
+    researchLine: "最初の研究プログラム。データではなく、法則を学ぶモデルです。",
     consultingLine: "業務と技術における難しい課題を、独立した立場から診断します。",
     studioLine:
       "オーダーメイドのウェブサイト、ウェブアプリケーション、AI システムを第一原理から設計・構築し、ソースコードはすべてお渡しします。",

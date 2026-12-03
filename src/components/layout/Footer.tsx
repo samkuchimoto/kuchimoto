@@ -14,10 +14,11 @@ type Column = { title: string; links: { href: string; label: string; en?: boolea
 const SITEMAP: Record<Lang, Column[]> = {
   en: [
     {
-      title: "Services",
+      title: "Practices",
       links: [
+        { href: "/research", label: "Research" },
+        { href: "/studio", label: "Engineering & design" },
         { href: "/consulting", label: "Strategic consulting" },
-        { href: "/studio", label: "Software & design studio" },
         { href: "/monographs", label: "Monographs" },
         { href: "/#news", label: "News" },
       ],
@@ -43,8 +44,9 @@ const SITEMAP: Record<Lang, Column[]> = {
     {
       title: "事業内容",
       links: [
+        { href: "/ja/research", label: "研究" },
+        { href: "/ja/studio", label: "エンジニアリング・デザイン" },
         { href: "/ja/consulting", label: "戦略コンサルティング" },
-        { href: "/ja/studio", label: "スタジオ" },
         { href: "/ja/monographs", label: "モノグラフ" },
         { href: "/ja#news", label: "お知らせ" },
       ],

@@ -7,22 +7,22 @@ import { WORK_COUNT } from "./projects";
 import type { TrackId } from "./site";
 
 export const JA_SITE = {
-  title: "Kuchimoto｜戦略リサーチ・デザイン・カスタムソフトウェア",
+  title: "Kuchimoto｜研究・エンジニアリング・コンサルティング",
   description:
-    "手作業、継ぎはぎのツール、人手不足。止まっている業務を、御社が完全に所有するオーダーメイドのシステムひとつで解決します。まず調査、100% オーダーメイドのコード、5,000米ドルからの固定価格、ソースコードは100%お渡し。Kuchimoto LLC（米国）。",
-  headline: "独立した立場での戦略リサーチ、カスタムソフトウェア、デジタルアーキテクチャ。",
-  metadataLine: "KUCHIMOTO LLC · リサーチ・戦略・デザイン・カスタムシステム",
-  region: "リサーチ・戦略・デザイン・カスタムシステム",
+    "Kuchimoto は、独立した科学・技術・エンジニアリングの会社です。独自の研究、自社開発の計算モデル、システムの設計・構築、そしてコンサルティング。Kuchimoto LLC（米国）。",
+  headline: "倫理的な成長を目指す企業とお取引しています。",
+  metadataLine: "KUCHIMOTO LLC · 研究・エンジニアリング・コンサルティング",
+  region: "研究・エンジニアリング・コンサルティング",
   skip: "本文へスキップ",
 } as const;
 
 export const JA_NAV = [
   { href: "/ja", label: "ホーム" },
   { href: "/ja/company", label: "会社概要" },
+  { href: "/ja/research", label: "研究" },
+  { href: "/ja/studio", label: "エンジニアリング" },
   { href: "/ja/consulting", label: "コンサルティング" },
-  { href: "/ja/studio", label: "スタジオ" },
   { href: "/ja/work", label: "実績", count: WORK_COUNT },
-  { href: "/ja/partners", label: "パートナー" },
   { href: "/ja/contact", label: "お問い合わせ" },
 ] as const;
 
@@ -48,7 +48,7 @@ export const JA_UI = {
 
 /** Practice I, as on the English home page and /consulting. */
 export const JA_CONSULTING = {
-  practice: "Practice I · 戦略コンサルティング・リサーチ",
+  practice: "Practice III · 戦略コンサルティング",
   title: "戦略コンサルティング。",
   lead: "業務と技術における難しい課題を、独立した立場から診断します。国際的なベンチマーク、制約の分析、優先順位をつけたロードマップを提供します。特に生態系、農業、科学、複雑なオペレーションの分野に知見があります。",
   outcome:
@@ -76,7 +76,7 @@ export const JA_CONSULTING = {
   methodTitle: "メソッド",
 } as const;
 
-export const JA_ENGINEERING = { practice: "Practice II · ソフトウェアエンジニアリング・デジタルデザイン" } as const;
+export const JA_ENGINEERING = { practice: "Practice II · エンジニアリング・デザイン" } as const;
 
 export const JA_TRACKS: Record<TrackId, { title: string; body: string; includes: string[] }> = {
   flagship: {
@@ -184,7 +184,7 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
 };
 
 export const JA_STUDIO = {
-  title: "スタジオ",
+  title: "エンジニアリング",
   lead: "オーダーメイドのウェブサイト、ウェブアプリケーション、AI システムを第一原理から設計・構築し、ソースコードはすべてお渡しします。",
   film: "2つの部材、1つの継手、接着剤なし",
   principlesTitle: "すべての制作に通底する、4つの原則。",
@@ -210,9 +210,9 @@ export const JA_DARKBAND = {
   next: "次に来るもの",
   enterLab: "次に来るもの：Kuchimoto Lab へ",
   links: [
-    { href: "/ja/studio", label: "スタジオ" },
-    { href: "/lab", label: "ラボ（英語）" },
-    { href: "/ja/contact", label: "制作を依頼する" },
+    { href: "/ja/research", label: "研究" },
+    { href: "/ja/studio", label: "エンジニアリング" },
+    { href: "/ja/contact", label: "お問い合わせ" },
   ],
 } as const;
 

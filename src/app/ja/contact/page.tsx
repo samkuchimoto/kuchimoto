@@ -5,6 +5,7 @@ import { InquiryForm } from "@/components/contact/InquiryForm";
 import { MeetLink } from "@/components/meet/MeetLink";
 import { JA_CONSULTING, JA_CONTACT, JA_ENGINEERING, JA_TRACKS } from "@/data/ja";
 import { SITE, TRACKS } from "@/data/site";
+import { RESEARCH } from "@/data/research";
 import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -32,10 +33,10 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
           <MeetLink lang="ja" className="mt-6" />
           <dl className="mt-12 border-t border-hairline-strong">
             <div className="border-b border-hairline-strong py-4">
-              <dt className="mono text-ink-2">{JA_CONSULTING.practice}</dt>
+              <dt className="mono text-ink-2">{RESEARCH.ja.practice}</dt>
               <dd className="mt-2 text-[15px]">
-                <Link href="/ja/consulting" className="underline-offset-4 hover:underline">
-                  {JA_CONTACT.practiceI}
+                <Link href="/ja/research" className="underline-offset-4 hover:underline">
+                  共同研究、Manakael
                 </Link>
               </dd>
             </div>
@@ -46,6 +47,14 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
                   {JA_TRACKS[t.id].title}
                 </dd>
               ))}
+            </div>
+            <div className="border-b border-hairline-strong py-4">
+              <dt className="mono text-ink-2">{JA_CONSULTING.practice}</dt>
+              <dd className="mt-2 text-[15px]">
+                <Link href="/ja/consulting" className="underline-offset-4 hover:underline">
+                  {JA_CONTACT.practiceI}
+                </Link>
+              </dd>
             </div>
             <div className="border-b border-hairline-strong py-4">
               <dt className="mono text-ink-2">協業・再委託・ご紹介・販売代理</dt>

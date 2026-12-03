@@ -4,7 +4,6 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { Commitments, KeyFigures, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { Wedge } from "@/components/home/Wedge";
 import { JA_SITE } from "@/data/ja";
 import { SITE } from "@/data/site";
 import { alternates } from "@/lib/i18n";
@@ -36,7 +35,6 @@ export default function JaHome() {
       <HomeHero lang="ja" />
       <KeyFigures lang="ja" />
       <Practices lang="ja" />
-      <Wedge lang="ja" />
       <Commitments lang="ja" />
       <SelectedWork lang="ja" />
       <News lang="ja" />

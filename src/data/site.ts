@@ -10,18 +10,19 @@ export const SITE = {
   email: "samuel@kuchimoto.com",
   address: ["30 N Gould St, Ste R", "Sheridan, WY 82801, USA"],
   addressLine: "30 N Gould St, Ste R, Sheridan, WY 82801, USA",
-  region: "Research, strategy, design & custom systems",
-  title: "Kuchimoto · Strategy, design and custom software",
-  headline: "Independent strategic research, custom software and digital architecture.",
+  region: "Research, engineering & consulting",
+  title: "Kuchimoto · Research, engineering and consulting",
+  headline: "We deal with companies who want to grow ethically.",
   description:
-    "Operations bottlenecked by manual work, duct-taped tools, and hiring limits: solved by one custom-engineered system you own outright. Research first, 100% custom code, one fixed price from $5,000, 100% of the source code. Kuchimoto LLC.",
-  metadataLine: "KUCHIMOTO LLC · RESEARCH, STRATEGY, DESIGN & CUSTOM SYSTEMS",
+    "Kuchimoto is an independent scientific, technical and engineering firm: original research, our own computational models, engineered systems and consulting. Kuchimoto LLC.",
+  metadataLine: "KUCHIMOTO LLC · RESEARCH, ENGINEERING & CONSULTING",
 } as const;
 
 export const NAV = [
   { href: "/", label: "Home" },
+  { href: "/research", label: "Research" },
+  { href: "/studio", label: "Engineering" },
   { href: "/consulting", label: "Consulting" },
-  { href: "/studio", label: "Studio" },
   { href: "/work", label: "Work", count: WORK_COUNT },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -124,7 +125,7 @@ export const BLOCKERS = [
  * durations or response times: each engagement is defined by its own written proposal. Only claims that can be shown.
  */
 export const CONSULTING = {
-  practice: "Practice I · Strategic Consulting & Research",
+  practice: "Practice III · Strategic Consulting",
   title: "Strategic consulting",
   lead: "Independent diagnosis of hard operational and technical problems: international benchmarking, constraint analysis and a prioritised roadmap. Depth in ecology, agriculture, science and complex operations.",
   outcome:
@@ -160,7 +161,7 @@ export const CONSULTING = {
 } as const;
 
 export const ENGINEERING = {
-  practice: "Practice II · Software Engineering & Digital Design",
+  practice: "Practice II · Engineering & Design",
 } as const;
 
 /**

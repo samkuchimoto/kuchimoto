@@ -3,7 +3,6 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { Commitments, KeyFigures, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
 import { SelectedWork } from "@/components/home/SelectedWork";
-import { Wedge } from "@/components/home/Wedge";
 import { SITE } from "@/data/site";
 
 const ORGANIZATION = {
@@ -32,7 +31,6 @@ export default function Home() {
       <HomeHero />
       <KeyFigures />
       <Practices />
-      <Wedge />
       <Commitments />
       <SelectedWork />
       <News />

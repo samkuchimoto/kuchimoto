@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Engagement } from "@/components/home/Engagement";
 import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
+import { Wedge } from "@/components/home/Wedge";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,11 +11,11 @@ import { VideoLoop } from "@/components/ui/VideoLoop";
 import { ENGINEERING, PRINCIPLES, PROCESS, SITE, TRACKS } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Studio",
+  title: "Engineering",
   description:
-    "Kuchimoto Studio, Practice II: software engineering and digital design. Custom websites, platforms and AI systems engineered from first principles when they are justified, each scoped by written proposal. You own 100% of the code.",
+    "Kuchimoto Engineering, Practice II: software engineering and digital design. Custom websites, platforms and AI systems engineered from first principles when they are justified, each scoped by written proposal. You own 100% of the code.",
   alternates: { canonical: "/studio", languages: { en: "/studio", ja: "/ja/studio", "x-default": "/studio" } },
-  openGraph: { url: "/studio", title: "Studio · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/studio", title: "Engineering · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
 };
 
 export default function StudioPage() {
@@ -23,7 +24,7 @@ export default function StudioPage() {
       <section className="container-k pt-32 sm:pt-44" aria-labelledby="studio-title">
         <p className="mono text-ink-2">{ENGINEERING.practice}</p>
         <h1 id="studio-title" className="display display-page mt-6">
-          Studio
+          Engineering
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <p className="text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.35] tracking-[-0.02em] lg:col-span-7">
@@ -50,6 +51,8 @@ export default function StudioPage() {
           <Registration count={5} className="absolute right-0 -bottom-[18px] left-0" />
         </div>
       </section>
+
+      <Wedge />
 
       <section className="container-k pt-28 sm:pt-40" aria-labelledby="principles-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">

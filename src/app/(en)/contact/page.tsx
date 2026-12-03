@@ -6,6 +6,7 @@ import { InquiryForm } from "@/components/contact/InquiryForm";
 import { MeetLink } from "@/components/meet/MeetLink";
 import { Hanko } from "@/components/ui/Hanko";
 import { CONSULTING, ENGINEERING, SITE, TRACKS } from "@/data/site";
+import { RESEARCH } from "@/data/research";
 
 export const metadata: Metadata = {
   title: "Inquire",
@@ -40,10 +41,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
           <dl className="mt-12 border-t border-hairline-strong">
             <div className="border-b border-hairline-strong py-4">
-              <dt className="mono text-ink-2">{CONSULTING.practice}</dt>
+              <dt className="mono text-ink-2">{RESEARCH.en.practice}</dt>
               <dd className="mt-2 text-[15px]">
-                <Link href="/consulting" className="underline-offset-4 hover:underline">
-                  Diagnosis, benchmarking and roadmaps
+                <Link href="/research" className="underline-offset-4 hover:underline">
+                  Research collaboration, Manakael
                 </Link>
               </dd>
             </div>
@@ -54,6 +55,14 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                   {t.title}
                 </dd>
               ))}
+            </div>
+            <div className="border-b border-hairline-strong py-4">
+              <dt className="mono text-ink-2">{CONSULTING.practice}</dt>
+              <dd className="mt-2 text-[15px]">
+                <Link href="/consulting" className="underline-offset-4 hover:underline">
+                  Diagnosis, benchmarking and roadmaps
+                </Link>
+              </dd>
             </div>
           </dl>
           <p className="mono mt-4 text-ink-2">Each engagement is defined by its own written proposal.</p>

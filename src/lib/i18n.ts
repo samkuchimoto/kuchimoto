@@ -4,7 +4,7 @@
 export type Lang = "en" | "ja";
 
 /** English paths that have a Japanese page. Work case studies also exist at /ja/work/[slug]. */
-export const MIRRORED = ["/", "/work", "/consulting", "/studio", "/monographs", "/monographs/industrial-biochar", "/partners", "/contact", "/meet", "/legal"];
+export const MIRRORED = ["/", "/research", "/work", "/consulting", "/studio", "/monographs", "/monographs/industrial-biochar", "/partners", "/contact", "/meet", "/legal"];
 
 export const toJa = (path: string) => (path === "/" ? "/ja" : `/ja${path}`);
 
