@@ -105,7 +105,21 @@ export function Commitments({ lang = "en" }: { lang?: Lang }) {
             {t.howTitle}
           </h2>
         </Reveal>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="mt-12">
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden bg-sumi sm:aspect-[21/9]">
+              <Image
+                src="/images/iceland/moss-lava-wide.jpg"
+                alt={t.plateAlt}
+                fill
+                sizes="(min-width: 1440px) 1376px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mono mt-4 text-ink-2">{t.plateCaption}</figcaption>
+          </figure>
+        </Reveal>
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.commitments.map((c, i) => (
             <Reveal as="li" key={c.title} delay={i * 0.05} className="flex flex-col bg-white p-7 shadow-[inset_0_0_0_1px_var(--color-hairline)]">
               <span className="block h-[2px] w-8 bg-vermilion" aria-hidden="true" />

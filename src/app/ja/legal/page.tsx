@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PHOTO_CREDITS } from "@/data/credits";
 import { SITE } from "@/data/site";
 import { alternates } from "@/lib/i18n";
 
@@ -92,6 +93,21 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
       <p>
         当社は、暴力団をはじめとする反社会的勢力とは一切の関係を持たず、取引も行いません。取引の相手方が反社会的勢力に該当することが判明した場合は、新たな取引を行わず、既存の取引は直ちに解消します。
       </p>
+    ),
+  },
+  {
+    title: "写真",
+    body: (
+      <ul className="space-y-2">
+        {PHOTO_CREDITS.map((p) => (
+          <li key={p.url}>
+            {p.ja}：{" "}
+            <a href={p.url} target="_blank" rel="noopener" className="underline underline-offset-4" lang="en">
+              {p.credit}
+            </a>
+          </li>
+        ))}
+      </ul>
     ),
   },
 ];

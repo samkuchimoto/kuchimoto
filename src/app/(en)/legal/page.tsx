@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PHOTO_CREDITS } from "@/data/credits";
 import { SITE } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -117,6 +118,21 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
         The projects shown are live systems engineered and operated by {SITE.legalName}; their names and marks belong
         to their respective owners. Facts about each system are taken from its production source code.
       </p>
+    ),
+  },
+  {
+    title: "Photographs",
+    body: (
+      <ul className="space-y-2">
+        {PHOTO_CREDITS.map((p) => (
+          <li key={p.url}>
+            {p.en}:{" "}
+            <a href={p.url} target="_blank" rel="noopener" className="underline underline-offset-4">
+              {p.credit}
+            </a>
+          </li>
+        ))}
+      </ul>
     ),
   },
 ];

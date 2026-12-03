@@ -27,6 +27,8 @@ export const HOME = {
       "We design and engineer custom websites, web applications and AI systems from first principles, then hand you every line of the source.",
     howLabel: "Responsibility",
     howTitle: "How we work.",
+    plateAlt: "Moss covering black lava in Iceland, white with frost.",
+    plateCaption: "Moss on lava, Iceland. Growth that takes its time.",
     commitments: [
       {
         title: "Software only when it is the answer",
@@ -67,6 +69,8 @@ export const HOME = {
       "オーダーメイドのウェブサイト、ウェブアプリケーション、AI システムを第一原理から設計・構築し、ソースコードはすべてお渡しします。",
     howLabel: "責任",
     howTitle: "仕事の進め方。",
+    plateAlt: "霜の降りた、黒い溶岩を覆うアイスランドのコケ。",
+    plateCaption: "溶岩を覆うコケ、アイスランド。時間をかけた成長。",
     commitments: [
       {
         title: "ソフトウェアは、それが答えのときだけ",
