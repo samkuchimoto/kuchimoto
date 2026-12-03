@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
-import { JA_CONSULTING, JA_MONOGRAPHS } from "@/data/ja";
-import { MONOGRAPHS } from "@/data/site";
+import { Examples } from "@/components/consulting/Examples";
+import { JA_CONSULTING } from "@/data/ja";
 import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -83,35 +81,7 @@ export default function JaConsultingPage() {
         </div>
       </section>
 
-      <section className="container-k pt-24 sm:pt-32" aria-labelledby="monographs-title">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="monographs-title" className="display display-md lg:col-span-8">
-            <Link href="/ja/monographs" className="hover:text-ink-2">
-              {JA_MONOGRAPHS.title}
-            </Link>
-          </h2>
-          <p className="mono text-ink-2 lg:col-span-4 lg:text-right">{JA_MONOGRAPHS.label}</p>
-        </div>
-        <ol className="mt-10 border-t border-hairline-strong">
-          {MONOGRAPHS.map((m) => (
-            <li key={m.slug} className="border-b border-hairline-strong">
-              <Link href={`/ja/monographs/${m.slug}`} className="group grid gap-x-6 gap-y-3 py-8 md:grid-cols-12 md:items-baseline">
-                <span className="mono text-ink-2 md:col-span-2">
-                  {m.number} / {JA_MONOGRAPHS.m01.field}
-                </span>
-                <span className="text-[clamp(1.4rem,2.4vw,2.1rem)] leading-[1.2] font-medium md:col-span-6">
-                  {JA_MONOGRAPHS.m01.titleJa}
-                  <span className="mt-1 block text-base font-normal text-ink-2" lang="en">
-                    {m.title}
-                  </span>
-                </span>
-                <span className="leading-relaxed text-ink-2 md:col-span-3">{JA_MONOGRAPHS.m01.subtitle}</span>
-                <Arrow className="h-4 w-4 md:col-span-1 md:justify-self-end" />
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Examples lang="ja" />
 
       <section className="container-k pt-24 pb-28 sm:pt-32 sm:pb-40" aria-labelledby="begin-title">
         <div data-dark="" className="flex flex-col gap-8 rounded-[var(--radius-stage)] bg-sumi px-6 py-14 text-washi sm:px-12 sm:py-20 lg:flex-row lg:items-end lg:justify-between">

@@ -4,35 +4,10 @@ import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { HOME } from "@/data/home";
 import { JA_CONSULTING, JA_ENGINEERING, JA_SITE } from "@/data/ja";
-import { NEWS, newsDate } from "@/data/news";
 import { CONSULTING, ENGINEERING, SITE } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 
 // The institutional home sections (3 Dec 2026), after hitachi.com, global.toyota, kkaa.co.jp and masouken.com.
-
-/** The newest entry as one quiet line under the opening (global.toyota's notice row). */
-export function NewsBar({ lang = "en" }: { lang?: Lang }) {
-  const t = HOME[lang];
-  const latest = NEWS[0];
-  const item = latest[lang];
-  return (
-    <div className="border-b border-hairline-strong">
-      <div className="container-k flex flex-wrap items-center gap-x-6 gap-y-2 py-4 text-[15px]">
-        <span className="mono text-vermilion">{t.news}</span>
-        <time dateTime={latest.date} className="text-ink-2 tabular-nums">
-          {newsDate(latest.date, lang)}
-        </time>
-        <Link href={item.href} className="min-w-0 flex-1 underline-offset-4 hover:underline">
-          {item.title}
-        </Link>
-        <Link href="#news" className="hidden items-center gap-2 text-ink-2 hover:text-ink sm:inline-flex">
-          {t.allNews}
-          <Arrow className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 /** Four facts, each already stated and backed elsewhere on the site (masouken.com's figures band). */
 export function KeyFigures({ lang = "en" }: { lang?: Lang }) {

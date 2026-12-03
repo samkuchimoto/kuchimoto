@@ -12,8 +12,6 @@ export const HOME = {
     sub: "We deal with companies who want to grow ethically.",
     meet: "Book a meeting",
     inquire: "Inquire",
-    news: "News",
-    allNews: "All news",
     figuresLabel: "Kuchimoto in figures",
     figures: [
       { value: "2", label: "Practices: consulting and design" },
@@ -54,8 +52,6 @@ export const HOME = {
     sub: "倫理的な成長を目指す企業とお取引しています。",
     meet: "面談を予約する",
     inquire: "お問い合わせ",
-    news: "お知らせ",
-    allNews: "一覧",
     figuresLabel: "数字で見る Kuchimoto",
     figures: [
       { value: "2", label: "部門：コンサルティングとデザイン" },

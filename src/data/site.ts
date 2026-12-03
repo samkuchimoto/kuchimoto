@@ -15,7 +15,7 @@ export const SITE = {
   headline: "Independent strategic research, custom software and digital architecture.",
   description:
     "Operations bottlenecked by manual work, duct-taped tools, and hiring limits: solved by one custom-engineered system you own outright. Research first, 100% custom code, one fixed price from $5,000, 100% of the source code. Kuchimoto LLC.",
-  metadataLine: "KUCHIMOTO LLC · WYOMING / GLOBAL · RESEARCH, STRATEGY, DESIGN & CUSTOM SYSTEMS",
+  metadataLine: "KUCHIMOTO LLC · RESEARCH, STRATEGY, DESIGN & CUSTOM SYSTEMS",
 } as const;
 
 export const NAV = [

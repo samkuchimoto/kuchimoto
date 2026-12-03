@@ -1,0 +1,53 @@
+// Three examples on the Consulting page (3 Dec 2026). Samuel: "I advised as well during interview the head of digital
+// of ile de france mobilite, in terms of vision, i say tokyo as example for them where train station are like activity
+// social ecosystem ... I also work with non profit where I operationally organised art event, for fontenay aux roses".
+// The Île-de-France Mobilités line says "shared with", not "advised", because it happened in an interview, not under
+// a contract. The non-profit is not named. The Japanese is AI-written and is in the review workbook.
+
+import { JA_MONOGRAPHS } from "./ja";
+import { MONOGRAPHS } from "./site";
+
+const m01 = MONOGRAPHS[0];
+
+export const EXAMPLES = {
+  en: {
+    title: "Examples.",
+    label: "Research, vision, operations",
+    read: "Read",
+    items: [
+      { number: "01", field: "Ecology", title: m01.title, body: m01.subtitle, href: `/monographs/${m01.slug}` },
+      {
+        number: "02",
+        field: "Mobility",
+        title: "Stations as social ecosystems",
+        body: "A vision shared with the head of digital at Île-de-France Mobilités: Tokyo, where train stations are places of activity and social life.",
+      },
+      {
+        number: "03",
+        field: "Culture",
+        title: "Art event operations",
+        body: "Operations for a non-profit art event in Fontenay-aux-Roses, Greater Paris.",
+      },
+    ],
+  },
+  ja: {
+    title: "事例",
+    label: "調査・ビジョン・運営",
+    read: JA_MONOGRAPHS.read,
+    items: [
+      { number: "01", field: JA_MONOGRAPHS.m01.field, title: JA_MONOGRAPHS.m01.titleJa, en: m01.title, body: JA_MONOGRAPHS.m01.subtitle, href: `/ja/monographs/${m01.slug}` },
+      {
+        number: "02",
+        field: "モビリティ",
+        title: "活動と交流の場としての駅",
+        body: "イル・ド・フランス・モビリテのデジタル部門責任者に共有したビジョン。駅が活動と人の交流の場になっている東京を例にしました。",
+      },
+      {
+        number: "03",
+        field: "文化",
+        title: "アートイベントの運営",
+        body: "非営利団体によるアートイベントの運営（フォントネー＝オー＝ローズ、グラン・パリ）。",
+      },
+    ],
+  },
+} as const;

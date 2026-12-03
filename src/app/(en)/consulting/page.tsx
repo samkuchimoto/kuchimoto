@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
-import { CONSULTING, MONOGRAPHS } from "@/data/site";
+import { Examples } from "@/components/consulting/Examples";
+import { CONSULTING } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Strategic consulting",
@@ -87,35 +86,7 @@ export default function ConsultingPage() {
         </div>
       </section>
 
-      <section className="container-k pt-28 sm:pt-40" aria-labelledby="monographs-title">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="monographs-title" className="display display-lg lg:col-span-8">
-            <Link href="/monographs" className="underline-offset-8 hover:underline">
-              Monographs.
-            </Link>
-          </h2>
-          <p className="mono max-w-[40ch] text-ink-2 lg:col-span-4 lg:text-right">Independent Investigations</p>
-        </div>
-        <ol className="mt-14 border-t border-hairline-strong">
-          {MONOGRAPHS.map((m) => (
-            <li key={m.slug} className="border-b border-hairline-strong">
-              <Link href={`/monographs/${m.slug}`} className="group grid gap-x-6 gap-y-3 py-10 md:grid-cols-12 md:items-baseline">
-                <span className="mono text-ink-2 md:col-span-2">
-                  {m.number} / {m.field}
-                </span>
-                <span className="text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.05] font-medium tracking-[-0.035em] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-2 md:col-span-5">
-                  {m.title}
-                </span>
-                <span className="leading-relaxed text-ink-2 md:col-span-3">{m.subtitle}</span>
-                <span className="mono-12 inline-flex items-center gap-2 md:col-span-2 md:justify-self-end">
-                  Read
-                  <Arrow className="h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1.5" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Examples />
 
       <section className="container-k pt-28 pb-24 sm:pt-40 sm:pb-36" aria-labelledby="begin-title">
         <div className="grid gap-8 border-t border-hairline-strong pt-12 lg:grid-cols-12">
