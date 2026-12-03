@@ -27,7 +27,7 @@ const OPERATIONS = [
   {
     system: "Manakael",
     href: "/work/manakael",
-    body: "A claim checker that reads a claim's text or URL and returns a physics verdict: violation, marginal or plausible.",
+    body: "After every release: the tests, then a check of every live page, then search engines are told what changed.",
   },
   {
     system: "Halo Happy Homes",
@@ -68,11 +68,11 @@ export default function LabPage() {
           <Reveal className="lg:col-span-5">
             <p className="mono text-washi/50">Exp. 01 · In production</p>
             <h2 id="exp-01" className="display display-md mt-5">
-              SWaP-C physics engine
+              A model that learns the law
             </h2>
             <p className="mt-6 max-w-[48ch] leading-relaxed text-washi/70">
-              Manakael sizes orbital AI clusters, lunar and Mars bases from size, weight, power and cooling. Radiators
-              follow the Stefan–Boltzmann law; every configuration gets a reproducible Spec ID.
+              From 60 days of watching Mars, Manakael finds gravity&apos;s inverse-square law, then predicts what it has
+              never seen: Neptune from Uranus alone, Jupiter ten years ahead.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <PillLink href="https://manakael.com" tone="ghost" external>
@@ -84,10 +84,10 @@ export default function LabPage() {
             </div>
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.08}>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-stage)] bg-[#212329]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-stage)] bg-black">
               <Image
                 src="/images/projects/manakael.jpg"
-                alt="A satellite radiator array in orbit above the curve of the Earth"
+                alt="Neptune, photographed by Voyager 2 in 1989"
                 fill
                 quality={80}
                 sizes="(min-width: 1024px) 55vw, 100vw"

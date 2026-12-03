@@ -20,4 +20,10 @@ export const PHOTO_CREDITS: { en: string; ja: string; credit: string; url: strin
     credit: "Photo: Dick Thomas Johnson, CC BY 2.0, via Wikimedia Commons (cropped)",
     url: "https://commons.wikimedia.org/wiki/File:Tokyo_Station_at_night,_Chiyoda,_Tokyo;_April_2021_(04).jpg",
   },
+  {
+    en: "Neptune, seen by Voyager 2 in 1989 (Work, Manakael)",
+    ja: "1989年にボイジャー2号が撮影した海王星（実績、Manakael）",
+    credit: "Photo: NASA/JPL (PIA01492), public domain",
+    url: "https://images.nasa.gov/details/PIA01492",
+  },
 ];

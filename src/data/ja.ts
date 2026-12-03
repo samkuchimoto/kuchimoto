@@ -140,10 +140,10 @@ export const JA_WORK = {
 /** Japanese summaries of the live systems (hidden ones kept); facts are the English ones, translated. */
 export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string }> = {
   manakael: {
-    category: ["航空宇宙", "SWaP-C 物理エンジン", "インタラクティブな計算ツール"],
-    short: "軌道上の AI クラスターや月・火星基地のための、稼働中の SWaP-C 物理エンジン。構成は Spec ID で共有できます。",
+    category: ["科学 AI", "宇宙科学", "稼働中のモデル"],
+    short: "データではなく、法則を学ぶモデル。天王星の観測だけから、海王星を見つけました。",
     summary:
-      "軌道上でのサイズ・重量・電力・冷却（SWaP-C）を算出する、稼働中のベースライン設計エンジンです。軌道上の AI クラスター、月・火星基地、放射による排熱、Starship の打ち上げ搭載計画をモデル化します。物理的な前提条件は編集でき、各構成は共有可能な Spec ID で再現できます。",
+      "データではなく、法則を学ぶモデルです。わずかな観測から背後にある物理法則を導き、まだ観測されていないものを予測します。天王星の観測だけから海王星を、60日間の火星の観測から重力の逆二乗則を導き、恒星間天体の進路を読み解きます。",
   },
   "halo-happy-homes": {
     category: ["グローバルプラットフォーム", "複数部門の運営", "AI インテリジェンス"],
