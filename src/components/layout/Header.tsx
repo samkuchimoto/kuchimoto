@@ -155,9 +155,9 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
               </li>
             ))}
             <li className="border-t border-hairline">
-              <Link href="/lab" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-[19px]">
-                Kuchimoto Lab
-                <Arrow dir="ne" className="h-4 w-4 text-ink-2" />
+              <Link href={ja ? "/ja/partners" : "/partners"} onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-[19px]">
+                {ja ? "パートナー" : "Partners"}
+                <Arrow className="h-4 w-4 text-ink-2" />
               </Link>
             </li>
           </ul>

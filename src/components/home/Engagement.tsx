@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n";
 
 
 /**
- * Commissions & Systems: the three ways to commission the studio, set as
+ * Engineering engagements (4 Dec 2026: models, complex systems, AI; no websites): the three kinds of engagement, set as
  * an architectural index (hairline rows, wide margins) rather than a
  * pricing table. No prices: each commission is scoped by written proposal (the note underneath).
  */
@@ -18,7 +18,7 @@ export function Engagement({ lang = "en" }: { lang?: Lang }) {
       <Reveal>
         <p className="mono text-ink-2">{ja ? JA_ENGINEERING.practice : ENGINEERING.practice}</p>
         <h2 id="commissions-title" className="display display-lg mt-6">
-          {ja ? JA_ENGAGEMENT.title : "Commissions & Systems."}
+          {ja ? JA_ENGAGEMENT.title : "Engineering engagements."}
         </h2>
       </Reveal>
 

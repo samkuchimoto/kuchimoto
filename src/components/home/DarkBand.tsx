@@ -25,8 +25,8 @@ export function DarkBand({ lang = "en" }: { lang?: Lang }) {
         <p className="mono flex items-center justify-center gap-3 text-washi/70">
           {ja ? JA_DARKBAND.next : "What comes next"}
           <TapLink
-            href="/lab"
-            aria-label={ja ? JA_DARKBAND.enterLab : "What comes next? Enter the Kuchimoto Lab"}
+            href={ja ? "/ja/research" : "/research"}
+            aria-label={ja ? JA_DARKBAND.enterLab : "What comes next? Our research"}
             className="group inline-grid h-7 w-7 -rotate-6 place-items-center rounded-[2px] bg-vermilion text-[17px] leading-none font-semibold tracking-normal text-washi normal-case transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-0 hover:scale-110"
           >
             ?

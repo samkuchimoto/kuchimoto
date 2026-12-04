@@ -1,5 +1,6 @@
 import { createOpportunityAction } from "@/app/admin/actions";
 import { AdminShell, button, input } from "@/components/admin/AdminShell";
+import { TRACK_OPTIONS } from "@/data/site";
 import { requireAdmin } from "@/lib/server/admin-auth";
 import { listPartners } from "@/lib/server/crm";
 
@@ -42,11 +43,11 @@ export default async function NewOpportunity() {
         <label className="flex flex-col gap-2">
           <span className="mono text-ink-2">Kind of work</span>
           <select name="track" className={input} defaultValue="consulting">
-            <option value="consulting">Consulting & research</option>
-            <option value="flagship">Digital world / website</option>
-            <option value="application">Platform / application</option>
-            <option value="ai">AI & infrastructure</option>
-            <option value="unsure">Not sure yet</option>
+            {TRACK_OPTIONS.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.label}
+              </option>
+            ))}
           </select>
         </label>
         <label className="flex flex-col gap-2 sm:col-span-2">

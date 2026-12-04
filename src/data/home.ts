@@ -5,6 +5,11 @@
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
 import { WORK_COUNT } from "./projects";
+import { RESEARCH } from "./research";
+import { ENGINEERING_LEAD } from "./site";
+
+/** Tests on Kuchimoto's public research record, failures included (the rows on /research). */
+const RECORD_N = String(RESEARCH.en.rows.length);
 
 export const HOME = {
   en: {
@@ -17,18 +22,17 @@ export const HOME = {
       { value: "3", label: "Practices: research, engineering, consulting" },
       { value: WORK_COUNT, label: "Live systems we built and run" },
       { value: "2.9°", label: "Neptune, recovered by our model from Uranus alone" },
-      { value: "100%", label: "Of the source code is yours" },
+      { value: RECORD_N, label: "Tests on our public research record, failures included" },
     ],
     whatLabel: "What we do",
     whatTitle: "Research, engineering and consulting.",
     more: "Learn more",
     researchTitle: "Computational discovery",
     researchLine: "Our first program, Manakael: a model that learns the law, not the data.",
-    studioTitle: "Systems you own",
+    studioTitle: "Advanced engineering",
     consultingTitle: "Diagnosis and capital",
     consultingLine: "Independent diagnosis of hard problems, and capital origination for established companies in emerging markets.",
-    studioLine:
-      "We design and engineer computational models, web applications, AI systems and websites from first principles, then hand you every line of the source.",
+    studioLine: ENGINEERING_LEAD,
     howLabel: "Responsibility",
     howTitle: "How we work.",
     plateAlt: "Moss covering black lava in Iceland, white with frost.",
@@ -63,18 +67,17 @@ export const HOME = {
       { value: "3", label: "部門：研究、エンジニアリング、コンサルティング" },
       { value: WORK_COUNT, label: "自社で構築・運用する稼働中のシステム" },
       { value: "2.9°", label: "天王星の観測だけから自社モデルが推定した、海王星の位置の誤差" },
-      { value: "100%", label: "ソースコードはすべてお客様のもの" },
+      { value: RECORD_N, label: "失敗も含めて公開している、研究記録のテスト" },
     ],
     whatLabel: "事業内容",
     whatTitle: "研究、エンジニアリング、コンサルティング。",
     more: "詳しく見る",
     researchTitle: "計算による発見",
     researchLine: "最初のプログラム Manakael。データではなく、法則を学ぶモデルです。",
-    studioTitle: "お客様が所有するシステム",
+    studioTitle: "先端エンジニアリング",
     consultingTitle: "診断と資金調達",
     consultingLine: "難しい課題を独立した立場から診断し、新興国の確立した企業の資金調達をつなぎます。",
-    studioLine:
-      "計算モデル、ウェブアプリケーション、AI システム、ウェブサイトを第一原理から設計・構築し、ソースコードはすべてお渡しします。",
+    studioLine: "物理、規模、あるいは重大性ゆえに難しい課題のために、計算モデル、複雑なシステム、AI を設計・構築します。ソースコードはすべてお客様のものです。",
     howLabel: "責任",
     howTitle: "仕事の進め方。",
     plateAlt: "霜の降りた、黒い溶岩を覆うアイスランドのコケ。",

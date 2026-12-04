@@ -8,20 +8,18 @@ import { RELATIONSHIPS } from "@/lib/partner";
 export const metadata: Metadata = {
   title: "Partnerships",
   description:
-    "Kuchimoto works with consulting firms, research firms, design studios, software agencies, independent consultants and market-entry specialists as an independent research, design and engineering partner.",
+    "Kuchimoto works with research institutions, scientists and engineers, consulting firms and capital providers on original research, advanced engineering and specialised consulting.",
   alternates: alternates("/partners", "en"),
 };
 
+// 4 Dec 2026: no agencies, subcontracting or resale (Samuel: not "competition with ordinary digital agencies").
 const AUDIENCE = [
-  "Consulting firms",
-  "Research firms",
-  "Design studios",
-  "Software engineering agencies",
-  "Independent consultants",
-  "Business development specialists",
-  "Market-entry specialists",
-  "Independent resellers",
-  "Local project coordinators",
+  "Research institutions and universities",
+  "Scientists and engineers",
+  "Consulting and advisory firms",
+  "Capital providers",
+  "Industrial and engineering companies",
+  "Independent specialists",
 ];
 
 const PRINCIPLES = [
@@ -38,7 +36,7 @@ const STEPS = [
   ["A partner code", "For referrals, an approved partner receives a code and registers referred companies on this page."],
 ];
 
-/** Partnerships (29 Nov 2026), the English counterpart of /ja/partners: who, the rules, how it works, the forms. */
+/** Partnerships (29 Nov 2026; repositioned 4 Dec), the English counterpart of /ja/partners: who, the rules, how it works, the forms. */
 export default function PartnersPage() {
   return (
     <>
@@ -48,8 +46,8 @@ export default function PartnersPage() {
           Work with us.
         </h1>
         <p className="mt-10 max-w-[60ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.6]">
-          Kuchimoto works alongside specialists as an independent research, design and engineering partner. Bring us in when
-          a client problem calls for strategic research or software engineering, or refer work that fits what we do.
+          Kuchimoto works with institutions and specialists on problems that need original research, advanced engineering or
+          specialised advice. We do not take on, or hand out, subcontracted development work.
         </p>
         <MeetLink className="mt-6" />
         <ul className="mt-10 flex flex-wrap gap-2">
@@ -112,7 +110,7 @@ export default function PartnersPage() {
             <h2 id="apply-title" className="display display-md">
               Propose a partnership
             </h2>
-            <p className="mt-6 leading-relaxed text-ink-2">Agencies, subcontracting, research collaboration, referrals or resale: tell us what you have in mind.</p>
+            <p className="mt-6 leading-relaxed text-ink-2">Research, a joint project, capital or referrals: tell us what you have in mind.</p>
           </div>
           <div id="apply" className="lg:col-span-7 lg:col-start-6">
             <PartnerApplicationForm lang="en" />

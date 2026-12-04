@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BLOCKERS, BUDGETS, MARKETS, SECTORS, TIMELINES, TRACK_OPTIONS } from "@/data/site";
+import { ALL_TRACK_OPTIONS, BLOCKERS, BUDGETS, MARKETS, SECTORS, TIMELINES } from "@/data/site";
 
 /** Free text that may land in a spreadsheet: a leading = + - @ would run as a formula. */
 const safeText = (max: number) =>
@@ -9,7 +9,7 @@ const safeText = (max: number) =>
     .max(max)
     .transform((v) => v.replace(/^[=+@-]+/, "").trim());
 
-const trackIds = TRACK_OPTIONS.map((t) => t.id) as [string, ...string[]];
+const trackIds = ALL_TRACK_OPTIONS.map((t) => t.id) as [string, ...string[]];
 const ids = (list: readonly { id: string }[]) => list.map((o) => o.id) as [string, ...string[]];
 /** Several choices from a fixed list, each at most once. */
 const picks = (list: readonly { id: string }[]) =>

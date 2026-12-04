@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
-import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS } from "@/data/ja";
+import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS, JA_STUDIO } from "@/data/ja";
 import { RESEARCH } from "@/data/research";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
@@ -12,7 +12,7 @@ import { WORK_WORD } from "@/data/projects";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "Kuchimoto LLC の会社概要。米国ワイオミング州の独立系ファームとして、戦略コンサルティング・リサーチとソフトウェアエンジニアリング・デジタルデザインを提供しています。",
+    "Kuchimoto LLC の会社概要。米国ワイオミング州の独立系ファームとして、研究、先端エンジニアリング、戦略コンサルティング（資金調達・取引アドバイザリーを含む）を提供しています。",
   alternates: { canonical: "/ja/company" },
 };
 
@@ -26,7 +26,7 @@ const FACTS: [string, React.ReactNode][] = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
   ["所在地", SITE.addressLine],
-  ["事業内容", "研究、エンジニアリング・デザイン、戦略コンサルティング（資金調達・取引アドバイザリーを含む）"],
+  ["事業内容", "研究、先端エンジニアリング、戦略コンサルティング（資金調達・取引アドバイザリーを含む）"],
   [
     "稼働中のシステム",
     <Link key="w" href="/ja/work" className="underline underline-offset-4">
@@ -53,7 +53,7 @@ export default function JaCompanyPage() {
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <p className="text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.75] lg:col-span-7">
-            Kuchimoto は、戦略リサーチ、デザイン、ソフトウェアエンジニアリングを手がける米国の独立系ファームです。課題の理解から始め、必要と判断した場合にのみシステムを設計・構築します。
+            Kuchimoto は、独自の研究、先端エンジニアリング、戦略コンサルティングを手がける米国の独立系ファームです。課題の理解から始め、必要と判断した場合にのみシステムを設計・構築します。
           </p>
           <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9 lg:items-end">
             <PillLink href={PROFILE_PDF} tone="dark" external>
@@ -94,7 +94,7 @@ export default function JaCompanyPage() {
           <Reveal delay={0.06} className="flex flex-col rounded-[var(--radius-card)] bg-surface p-7 shadow-[0_0_0_1px_var(--color-hairline)] sm:p-9">
             <p className="mono text-ink-2">{JA_ENGINEERING.practice}</p>
             <p className="mt-6 leading-relaxed">
-              オーダーメイドのウェブサイト、プラットフォーム、AI システムを第一原理から設計・構築し、すべてのソースコードをお渡しします。
+              {JA_STUDIO.lead}
             </p>
             <p className="mt-4 leading-relaxed text-ink-2">いずれのご依頼も、書面でのご提案により範囲を確定します。時間単位での請求は行いません。</p>
             <Link href="/ja/studio" className="mono-12 mt-auto inline-flex items-center gap-2 pt-8">

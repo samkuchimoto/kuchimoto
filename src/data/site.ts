@@ -27,7 +27,12 @@ export const NAV = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export type TrackId = "flagship" | "application" | "ai";
+/**
+ * Practice II's three kinds of engagement (4 Dec 2026, Samuel: "differentiate ourselves through the significance and
+ * complexity of the problems we solve, not merely our ability to code"). Websites and digital worlds ("flagship") are no
+ * longer offered; the id stays valid in LEGACY_TRACK_OPTIONS so earlier inquiries still read correctly.
+ */
+export type TrackId = "model" | "application" | "ai";
 
 export const TRACKS: {
   id: TrackId;
@@ -37,56 +42,60 @@ export const TRACKS: {
   includes: string[];
 }[] = [
   {
-    id: "flagship",
+    id: "model",
     index: "01",
-    title: "Flagship Digital Worlds & Websites",
-    body: "Bespoke design, visual direction, WebGL craft and custom architecture.",
+    title: "Computational models from physical law",
+    body: "Feasibility, reach and limits, computed where data is missing, with the uncertainty stated.",
     includes: [
-      "Art direction, typography and a motion system of your own",
-      "Custom Next.js build, with WebGL where it earns its place",
-      "Lead intake wired to your inbox and your database",
-      "A performance budget agreed in writing before the build",
+      "The governing physics written down before the code",
+      "Validation against published or measured numbers",
+      "Uncertainty quantified; where the model stops, said",
+      "Tests frozen before they run; every result kept",
     ],
   },
   {
     id: "application",
     index: "02",
-    title: "Production Platforms & Applications",
-    body: "Full-stack web/mobile systems, real-time engines, end-to-end engineering.",
+    title: "Systems for complex operations",
+    body: "Platforms that carry real operations across countries, languages and payments.",
     includes: [
-      "Product scope and data model, written before the first line of code",
-      "Sign-in, roles, admin and audit trail",
-      "Stripe billing, subscriptions and webhooks",
-      "Custom APIs and integrations with the tools you already run",
+      "Scope and data model written before the first line of code",
+      "Roles, payments and an audit trail",
+      "Integration with the systems you already run",
+      "Operated in production, then handed over",
     ],
   },
   {
     id: "ai",
     index: "03",
-    title: "AI & Custom Technical Infrastructure",
-    body: "Autonomous workflows, computational tools, sovereign architecture.",
+    title: "AI and decision systems",
+    body: "AI where it earns its place, measured against a baseline.",
     includes: [
-      "Agents and automations around your real operations",
-      "Interactive calculators and engineering engines",
-      "Scheduled jobs, feed imports, inbox and outreach pipelines",
-      "A fixed price for a written scope before work starts",
+      "A baseline first, so the gain is measured",
+      "Engines that compute, check and explain",
+      "People decide where decisions matter",
+      "A fixed price for a written scope",
     ],
   },
 ];
 
 /** The one quiet line under the commissions index. */
-export const COMMISSION_NOTE = "Each commission scoped by written proposal · Engineered when justified · 100% source code ownership";
+export const COMMISSION_NOTE = "Each engagement scoped by written proposal · Engineered only when justified · You own the code";
 
 /** Budget ranges of earlier inquiries. The form no longer asks (27 November 2026: less friction); kept so old leads validate. */
 export const BUDGETS = ["$2,000 – $5,000", "$5,000 – $10,000", "$10,000 – $25,000", "$25,000 – $50,000", "$50,000+"] as const;
 export const TIMELINES = ["As soon as possible", "Within 1–3 months", "Within 3–6 months", "Exploring for now"] as const;
 export const TRACK_OPTIONS = [
-  { id: "consulting", label: "Consulting & research" },
-  { id: "flagship", label: "Digital world / website" },
-  { id: "application", label: "Platform / application" },
-  { id: "ai", label: "AI & infrastructure" },
+  { id: "research", label: "Research collaboration" },
+  { id: "model", label: "Computational model" },
+  { id: "application", label: "Complex system" },
+  { id: "ai", label: "AI & decision systems" },
+  { id: "consulting", label: "Consulting & capital" },
   { id: "unsure", label: "Not sure yet" },
 ] as const;
+/** Kinds of work no longer offered (4 Dec 2026), still accepted and labelled so earlier inquiries read correctly. */
+export const LEGACY_TRACK_OPTIONS = [{ id: "flagship", label: "Digital world / website" }] as const;
+export const ALL_TRACK_OPTIONS = [...TRACK_OPTIONS, ...LEGACY_TRACK_OPTIONS];
 
 /* The inquiry form's detail questions (26 November 2026): what a written scope or a consultation needs, asked once, so no
    discovery call is needed before the answer. All optional; several can be chosen. */
@@ -120,8 +129,8 @@ export const BLOCKERS = [
 ] as const;
 
 /**
- * The two practices (27 November 2026, approved by Samuel): Strategic Consulting & Research, and Software Engineering &
- * Digital Design. Independent, complementary: a diagnosis may end in a decision not to build software. No public prices,
+ * The practices (27 November 2026, approved by Samuel; three since 3 Dec: Research, Advanced Engineering, Strategic
+ * Consulting). Independent, complementary: a diagnosis may end in a decision not to build software. No public prices,
  * durations or response times: each engagement is defined by its own written proposal. Only claims that can be shown.
  */
 export const CONSULTING = {
@@ -129,7 +138,7 @@ export const CONSULTING = {
   title: "Strategic consulting",
   lead: "Independent diagnosis of hard operational and technical problems: international benchmarking, constraint analysis and a prioritised roadmap. Depth in ecology, agriculture, science and complex operations.",
   outcome:
-    "The recommendation may be an operational change, a field trial, a partnership, or a decision not to build software. When software is needed, our engineering and design studio can build it.",
+    "The recommendation may be an operational change, a field trial, a partnership, or a decision not to build software. When software is needed, our engineering practice can build it.",
   fields: ["Ecology & agriculture", "Soil & water", "Carbon removal", "Food systems", "Science", "Complex operations"],
   method: [
     {
@@ -152,17 +161,20 @@ export const CONSULTING = {
   adds: [
     "Independent judgment: software is recommended only when it is the answer",
     "Hands-on ecological farming experience in Japan, South Korea, France, Spain and Colombia",
-    `${WORK_WORD.en} live production systems designed, built and operated by the studio`,
-    "Design and engineering in-house, when the plan needs to be built",
+    `${WORK_WORD.en} live production systems designed, built and operated by Kuchimoto`,
+    "Engineering in-house, when the plan needs to be built",
   ],
   engagements:
-    "A first conversation, then a written proposal: a fixed-scope diagnostic, an advisory engagement, or a scoped engineering and design commission.",
+    "A first conversation, then a written proposal: a fixed-scope diagnostic, an advisory engagement, or a scoped engineering engagement.",
   cta: "Discuss a problem",
 } as const;
 
 export const ENGINEERING = {
-  practice: "Practice II · Engineering & Design",
+  practice: "Practice II · Advanced Engineering",
 } as const;
+/** Practice II in one sentence (4 Dec 2026): the problems, not the code. Home and /studio. */
+export const ENGINEERING_LEAD =
+  "We engineer computational models, complex systems and AI for problems that are hard because of the physics, the scale or what is at stake. You own every line.";
 
 /**
  * Monographs: independent investigations from public sources, published under the studio's name. A company is never named
@@ -181,20 +193,20 @@ export const MONOGRAPHS = [
 
 export const PRINCIPLES = [
   {
-    name: "Negative space",
-    body: "Space is a material. Calm pacing between bold moments lets the one thing that matters on a screen be seen.",
+    name: "Law before data",
+    body: "The physics and the rules are written first. Data checks the model; it never replaces it.",
+  },
+  {
+    name: "Checked against reality",
+    body: "Every model is validated against published or measured numbers before anyone relies on it.",
+  },
+  {
+    name: "Limits stated",
+    body: "Each result says how sure it is, and where it stops being right.",
   },
   {
     name: "Joinery",
     body: "No glue, no nails, no bloat. Every module is cut to fit the next, so the whole system holds on its own.",
-  },
-  {
-    name: "Restraint",
-    body: "Restraint over noise. Tactile materials and exact type say more than gradients and stock effects.",
-  },
-  {
-    name: "Real proof",
-    body: "Every project we show is a live production system on its own domain, documented by its real architecture.",
   },
 ] as const;
 

@@ -17,7 +17,7 @@ const SITEMAP: Record<Lang, Column[]> = {
       title: "Practices",
       links: [
         { href: "/research", label: "Research" },
-        { href: "/studio", label: "Engineering & design" },
+        { href: "/studio", label: "Advanced engineering" },
         { href: "/consulting", label: "Strategic consulting" },
         { href: "/consulting#capital", label: "Capital advisory" },
         { href: "/monographs", label: "Monographs" },
@@ -29,7 +29,6 @@ const SITEMAP: Record<Lang, Column[]> = {
       title: "Company",
       links: [
         { href: "/partners", label: "Partners" },
-        { href: "/lab", label: "Lab" },
         { href: "/legal", label: "Legal & Privacy" },
       ],
     },
@@ -46,7 +45,7 @@ const SITEMAP: Record<Lang, Column[]> = {
       title: "事業内容",
       links: [
         { href: "/ja/research", label: "研究" },
-        { href: "/ja/studio", label: "エンジニアリング・デザイン" },
+        { href: "/ja/studio", label: "先端エンジニアリング" },
         { href: "/ja/consulting", label: "戦略コンサルティング" },
         { href: "/ja/consulting#capital", label: "資金調達アドバイザリー" },
         { href: "/ja/monographs", label: "モノグラフ" },
@@ -133,10 +132,7 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
             <p className="mono text-white/55">© 2026 KUCHIMOTO LLC. All rights reserved.</p>
           </div>
           <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-white/55">
-            <Link href="/lab" className="hover:text-white">
-              Lab: kuchimoto.com/lab
-            </Link>
-            <span>{ja ? JA_UI.customCode : "100% Custom Code"}</span>
+            <span>{ja ? JA_UI.firmLine : "Research · Engineering · Consulting"}</span>
             <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-white">
               {ja ? JA_UI.legal : "Legal & Privacy"}
             </Link>

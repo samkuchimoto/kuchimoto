@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Engagement } from "@/components/home/Engagement";
-import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
-import { Wedge } from "@/components/home/Wedge";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
@@ -46,8 +44,6 @@ export default function JaStudioPage() {
           <Registration count={5} className="absolute right-0 -bottom-[18px] left-0" />
         </div>
       </section>
-
-      <Wedge lang="ja" />
 
       <section className="container-k pt-28 sm:pt-40" aria-labelledby="principles-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -113,7 +109,6 @@ export default function JaStudioPage() {
         </div>
       </section>
 
-      <Philosophy lang="ja" cta={false} />
       <Reel />
       <Engagement lang="ja" />
     </>

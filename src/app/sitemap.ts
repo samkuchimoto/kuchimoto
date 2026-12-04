@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const work = PROJECTS.flatMap((p) => pair(`/work/${p.slug}`, 0.7));
   const single = [
-    { url: `${SITE.url}/lab`, lastModified: now, priority: 0.6 },
     { url: `${SITE.url}/ja/company`, lastModified: now, priority: 0.8 },
   ];
   return [...both, ...work, ...single];

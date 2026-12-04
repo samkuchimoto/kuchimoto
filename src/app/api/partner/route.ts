@@ -4,7 +4,7 @@
 //             saved as an opportunity attributed to that partner, emailed to Samuel
 // Same guards as the inquiry: same origin, rate limit, honeypot, minimum fill time, Zod.
 
-import { MIN_FILL_MS, ORG_TYPES, PartnerApplication, RELATIONSHIPS, ReferralRegistration } from "@/lib/partner";
+import { MIN_FILL_MS, ORG_TYPES_ALL, PartnerApplication, RELATIONSHIPS_ALL, ReferralRegistration } from "@/lib/partner";
 import { createOpportunity, createPartner, findPartner } from "@/lib/server/crm";
 import { rateLimited, sameOrigin } from "@/lib/server/guard";
 import { EmailNotConfiguredError, escapeHtml, sendEmail, sendSubmission } from "@/lib/server/mail";
@@ -91,8 +91,8 @@ export async function POST(request: Request) {
       ["Email", data.email],
       ["Country", data.country],
       ["Website", data.website],
-      ["Type", ORG_TYPES.find((o) => o.id === data.orgType)?.en ?? data.orgType],
-      ["Relationships", data.relationships.map((r) => RELATIONSHIPS.find((o) => o.id === r)?.en ?? r).join(", ")],
+      ["Type", ORG_TYPES_ALL.find((o) => o.id === data.orgType)?.en ?? data.orgType],
+      ["Relationships", data.relationships.map((r) => RELATIONSHIPS_ALL.find((o) => o.id === r)?.en ?? r).join(", ")],
       ["Message", data.message],
       ["Language", ja ? "Japanese" : "English"],
       ["Partner id", id],

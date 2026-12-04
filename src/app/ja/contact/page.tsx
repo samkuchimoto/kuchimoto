@@ -10,7 +10,7 @@ import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "お問い合わせ",
-  description: "技術的な仕様の有無にかかわらず、課題をお聞かせください。戦略コンサルティング・リサーチ、またはソフトウェアエンジニアリング・デジタルデザインのご依頼。各案件の範囲は書面のご提案で定めます。",
+  description: "技術的な仕様の有無にかかわらず、課題をお聞かせください。研究での協働、先端エンジニアリング、戦略コンサルティング・資金調達アドバイザリー。各案件の範囲は書面のご提案で定めます。",
   alternates: alternates("/contact", "ja"),
 };
 

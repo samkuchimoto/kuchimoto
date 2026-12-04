@@ -13,12 +13,12 @@ import { createOpportunity } from "@/lib/server/crm";
 import { JA_FORM } from "@/data/ja";
 import { rateLimited, sameOrigin } from "@/lib/server/guard";
 import { EmailNotConfiguredError, escapeHtml, sendEmail, sendSubmission } from "@/lib/server/mail";
-import { BLOCKERS, MARKETS, SECTORS, TRACK_OPTIONS } from "@/data/site";
+import { ALL_TRACK_OPTIONS, BLOCKERS, MARKETS, SECTORS } from "@/data/site";
 
 const fail = (error: string, status: number, fields?: Record<string, string>) =>
   Response.json({ ok: false, error, fields }, { status });
 
-const trackLabel = (id: string) => TRACK_OPTIONS.find((t) => t.id === id)?.label ?? id;
+const trackLabel = (id: string) => ALL_TRACK_OPTIONS.find((t) => t.id === id)?.label ?? id;
 /** The labels of several choices, for the email: "Africa, Japan". */
 const labels = (list: readonly { id: string; label: string }[], chosen: string[]) =>
   chosen.map((id) => list.find((o) => o.id === id)?.label ?? id).join(", ");
@@ -95,7 +95,7 @@ async function autoReply(inquiry: Inquiry): Promise<string> {
     first ? `Hi ${first},` : "Hello,",
     inquiry.track === "consulting"
       ? "Thanks for your request for a strategic consultation. I'll write back personally with what I'd look at first and how I'd scope it."
-      : inquiry.track === "unsure" || !TRACK_OPTIONS.some((t) => t.id === inquiry.track)
+      : inquiry.track === "unsure" || !ALL_TRACK_OPTIONS.some((t) => t.id === inquiry.track)
         ? "Thanks for your request. I'll write back personally with how I'd scope it."
         : `Thanks for your request about ${trackLabel(inquiry.track).toLowerCase()}. I'll write back personally with how I'd scope it.`,
     "If you have a document, screenshot or example, reply to this email with it.",

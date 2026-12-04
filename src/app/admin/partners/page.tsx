@@ -2,7 +2,7 @@ import { partnerStatusAction } from "@/app/admin/actions";
 import { AdminShell, button, ghost } from "@/components/admin/AdminShell";
 import { requireAdmin } from "@/lib/server/admin-auth";
 import { listPartners } from "@/lib/server/crm";
-import { ORG_TYPES, RELATIONSHIPS } from "@/lib/partner";
+import { ORG_TYPES_ALL, RELATIONSHIPS_ALL } from "@/lib/partner";
 import { storageConfigured } from "@/lib/server/sql";
 
 /** Partner applications. Approving issues a code the partner uses to register referrals; send it yourself. */
@@ -27,11 +27,11 @@ export default async function PartnersPage() {
                   {p.company} <span className="text-ink-2">· {p.name}{p.title ? `, ${p.title}` : ""}</span>
                 </p>
                 <p className="mono text-ink-2">
-                  {p.email} · {p.country} · {ORG_TYPES.find((o) => o.id === p.org_type)?.en ?? p.org_type} · {p.lang} · {p.status}
+                  {p.email} · {p.country} · {ORG_TYPES_ALL.find((o) => o.id === p.org_type)?.en ?? p.org_type} · {p.lang} · {p.status}
                   {p.code ? ` · code ${p.code}` : ""}
                 </p>
                 <p className="mt-2 text-[14px] text-ink-2">
-                  {((p.relationships ?? []) as string[]).map((r) => RELATIONSHIPS.find((o) => o.id === r)?.en ?? r).join(", ")}
+                  {((p.relationships ?? []) as string[]).map((r) => RELATIONSHIPS_ALL.find((o) => o.id === r)?.en ?? r).join(", ")}
                 </p>
                 <p className="mt-3 max-w-[80ch] whitespace-pre-line">{p.message}</p>
               </div>

@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Engagement } from "@/components/home/Engagement";
-import { Philosophy } from "@/components/home/Philosophy";
 import { Reel } from "@/components/home/Reel";
-import { Wedge } from "@/components/home/Wedge";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoLoop } from "@/components/ui/VideoLoop";
-import { ENGINEERING, PRINCIPLES, PROCESS, SITE, TRACKS } from "@/data/site";
+import { ENGINEERING, ENGINEERING_LEAD, PRINCIPLES, PROCESS, SITE, TRACKS } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Engineering",
   description:
-    "Kuchimoto Engineering, Practice II: software engineering and digital design. Custom websites, platforms and AI systems engineered from first principles when they are justified, each scoped by written proposal. You own 100% of the code.",
+    "Kuchimoto Engineering, Practice II: computational models, complex systems and AI, for problems that are hard because of the physics, the scale or what is at stake. Each engagement scoped by written proposal; you own the code.",
   alternates: { canonical: "/studio", languages: { en: "/studio", ja: "/ja/studio", "x-default": "/studio" } },
-  openGraph: { url: "/studio", title: "Engineering · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/studio", title: "Engineering · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 export default function StudioPage() {
@@ -27,10 +25,7 @@ export default function StudioPage() {
           Engineering
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <p className="text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.35] tracking-[-0.02em] lg:col-span-7">
-            We design and engineer computational models, web applications, AI systems and websites from first principles, then hand
-            you every line of the source.
-          </p>
+          <p className="text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.35] tracking-[-0.02em] lg:col-span-7">{ENGINEERING_LEAD}</p>
           <div className="flex flex-col gap-5 lg:col-span-4 lg:col-start-9 lg:items-end">
             <p className="mono text-ink-2 lg:text-right">{SITE.metadataLine}</p>
             <PillLink href="/contact#inquiry" tone="dark">
@@ -51,8 +46,6 @@ export default function StudioPage() {
           <Registration count={5} className="absolute right-0 -bottom-[18px] left-0" />
         </div>
       </section>
-
-      <Wedge />
 
       <section className="container-k pt-28 sm:pt-40" aria-labelledby="principles-title">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -136,7 +129,6 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <Philosophy cta={false} />
       <Reel />
       <Engagement />
     </>

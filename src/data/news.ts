@@ -11,6 +11,11 @@ export type NewsItem = {
 export const NEWS: NewsItem[] = [
   {
     date: "2026-12-04",
+    en: { category: "Firm", title: "Practice II is now Advanced Engineering: computational models, complex systems and AI.", href: "/studio" },
+    ja: { category: "会社", title: "Practice II は先端エンジニアリングになりました。計算モデル、複雑なシステム、AI に取り組みます。", href: "/ja/studio" },
+  },
+  {
+    date: "2026-12-04",
     en: { category: "Research", title: "Research notes 1 to 3: star sizes to 2.1%, not yet 1%; and which Sun-like stars the Sun's gravitational lens could map.", href: "/research" },
     ja: { category: "研究", title: "研究ノート 1〜3：恒星の大きさは 2.1%（1% には未達）。太陽の重力レンズで、どの太陽型星の惑星を描けるか。", href: "/ja/research" },
   },
