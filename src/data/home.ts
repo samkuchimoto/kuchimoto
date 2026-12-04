@@ -16,7 +16,7 @@ export const HOME = {
     figures: [
       { value: "3", label: "Practices: research, engineering, consulting" },
       { value: WORK_COUNT, label: "Live systems we built and run" },
-      { value: "2.9°", label: "Neptune, found by our model from Uranus alone" },
+      { value: "2.9°", label: "Neptune, recovered by our model from Uranus alone" },
       { value: "100%", label: "Of the source code is yours" },
     ],
     whatLabel: "What we do",

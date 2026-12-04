@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { RESEARCH, type Status } from "@/data/research";
@@ -11,10 +12,14 @@ const TONE: Record<Status, string> = {
   retesting: "text-vermilion",
   first: "text-ink",
   failed: "text-vermilion",
+  mixed: "text-ink",
   open: "text-ink-2",
 };
 
-/** Practice I, Research (4 Dec 2026): the program, how it tests, the whole record (failures included), what scientists said. */
+/**
+ * Practice I, Research (4 Dec 2026): the program, how it tests, the whole record (failures included), what is shown and
+ * what is not, what scientists said, and the research notes that answer them.
+ */
 export function Research({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
   const t = RESEARCH[lang];
@@ -79,6 +84,22 @@ export function Research({ lang = "en" }: { lang?: Lang }) {
         <p className="mt-6 max-w-[70ch] text-ink-2">{t.note}</p>
       </section>
 
+      <section className="container-k pt-24 sm:pt-32" aria-labelledby="shown-title">
+        <Reveal>
+          <h2 id="shown-title" className="display display-lg">
+            {t.shownTitle}
+          </h2>
+        </Reveal>
+        <dl className="mt-12 grid border-t border-hairline-strong md:grid-cols-3">
+          {t.shown.map(([title, body], i) => (
+            <Reveal key={title} delay={i * 0.05} className={`border-b border-hairline-strong py-8 md:px-6 ${i === 0 ? "md:pl-0" : "md:border-l"}`}>
+              <dt className={`mono ${i === 1 ? "text-vermilion" : "text-ink-2"}`}>{title}</dt>
+              <dd className="mt-3 leading-relaxed">{body}</dd>
+            </Reveal>
+          ))}
+        </dl>
+      </section>
+
       <section className="container-k pt-24 sm:pt-32" aria-labelledby="ask-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
@@ -88,21 +109,32 @@ export function Research({ lang = "en" }: { lang?: Lang }) {
           </Reveal>
           <Reveal className="lg:col-span-7" delay={0.05}>
             <p className="text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.5]">{t.ask}</p>
-            <p className="mt-6 text-ink-2">{t.next}</p>
-            <div className="mt-6">
-              <PillLink href={t.noteHref} external>
-                {t.note1}
-              </PillLink>
-            </div>
+            <ul className="mt-10 border-t border-hairline-strong">
+              {t.notes.map((n) => (
+                <li key={n.href} className="border-b border-hairline-strong">
+                  <a href={n.href} target="_blank" rel="noopener" className="group flex items-start justify-between gap-6 py-5">
+                    <span>
+                      <span className="block font-medium group-hover:underline">{n.title}</span>
+                      <span className="mt-1 block text-ink-2">{n.line}</span>
+                    </span>
+                    <Arrow className="mt-1.5 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mono mt-5 text-ink-2">{t.notesFoot}</p>
           </Reveal>
         </div>
       </section>
 
       <section className="container-k pt-24 pb-8 sm:pt-32" aria-labelledby="research-contact">
         <div className="flex flex-wrap items-center justify-between gap-6 border-t border-hairline-strong pt-10">
-          <h2 id="research-contact" className="display display-md">
-            {t.contactTitle}
-          </h2>
+          <div>
+            <h2 id="research-contact" className="display display-md">
+              {t.contactTitle}
+            </h2>
+            <p className="mt-3 max-w-[52ch] text-ink-2">{t.recruit}</p>
+          </div>
           <div className="flex flex-wrap gap-3">
             <PillLink href={`mailto:${SITE.email}?subject=${encodeURIComponent(ja ? "研究について" : "Research")}`} tone="dark">
               {t.contact}

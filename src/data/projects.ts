@@ -37,7 +37,7 @@ const ALL_PROJECTS: Project[] = [
     category: ["Scientific AI", "Space Science", "Live Model"],
     summary:
       "A model that learns the law, not the data. From a few observations it infers the physical law behind them, then predicts what has not been observed: Neptune from Uranus alone, gravity's inverse-square law from 60 days of Mars, the paths of visitors from other stars.",
-    short: "A model that learns the law, not the data. It found Neptune from Uranus alone.",
+    short: "A model that learns the law, not the data. It recovered Neptune from Uranus alone.",
     filters: ["Engineering"],
     image: {
       src: "/images/projects/manakael.jpg",
@@ -53,11 +53,13 @@ const ALL_PROJECTS: Project[] = [
       "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs.",
       "Tested on known physics first: Neptune found from Uranus alone, 2.9° from where it was the night it was found; Jupiter, never seen, predicted 10 years ahead to 0.062 AU. These test the method; they are not discoveries.",
       "Visitors from other stars: from their first ten nights of sightings, the arrival speed and direction of 'Oumuamua, Borisov and 3I/ATLAS, within 1.9% to 7.3% of JPL's orbits. The first version failed on Borisov, and the failure stays on the record.",
+      "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
+      "Star sizes from light and law: 2.1% on 153 stars, with nothing fitted to measured sizes. Interferometry needs 1%; not reached, and on the record.",
       "Runs on any computer: Python with NumPy and SciPy for the model, plain JavaScript in the browser for the site. No GPU, no paid service.",
     ],
     stack: ["Python", "NumPy & SciPy", "JPL Horizons data", "Vanilla JS modules", "Custom bundler & pre-renderer", "node:test"],
     facts: [
-      { label: "Neptune, found from Uranus alone", value: "2.9°" },
+      { label: "Neptune, recovered from Uranus alone", value: "2.9°" },
       { label: "Gravity's law, from 60 days of Mars", value: "−1.995" },
       { label: "Jupiter, never seen, 10 years ahead", value: "0.062 AU" },
       { label: "Visitors from other stars, read", value: "3" },

@@ -11,8 +11,8 @@ export type NewsItem = {
 export const NEWS: NewsItem[] = [
   {
     date: "2026-12-04",
-    en: { category: "Research", title: "Research note 1: two pre-registered tests of star sizes at 1%. Both failed, and both are public.", href: "/research" },
-    ja: { category: "研究", title: "研究ノート 1：恒星の大きさを 1% の精度で求める、事前登録した2つのテスト。どちらも不合格で、どちらも公開しています。", href: "/ja/research" },
+    en: { category: "Research", title: "Research notes 1 to 3: star sizes to 2.1%, not yet 1%; and which Sun-like stars the Sun's gravitational lens could map.", href: "/research" },
+    ja: { category: "研究", title: "研究ノート 1〜3：恒星の大きさは 2.1%（1% には未達）。太陽の重力レンズで、どの太陽型星の惑星を描けるか。", href: "/ja/research" },
   },
   {
     date: "2026-12-04",

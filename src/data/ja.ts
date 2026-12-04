@@ -141,7 +141,7 @@ export const JA_WORK = {
 export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string }> = {
   manakael: {
     category: ["科学 AI", "宇宙科学", "稼働中のモデル"],
-    short: "データではなく、法則を学ぶモデル。天王星の観測だけから、海王星を見つけました。",
+    short: "データではなく、法則を学ぶモデル。天王星の観測だけから、海王星の位置を導きました。",
     summary:
       "データではなく、法則を学ぶモデルです。わずかな観測から背後にある物理法則を導き、まだ観測されていないものを予測します。天王星の観測だけから海王星を、60日間の火星の観測から重力の逆二乗則を導き、恒星間天体の進路を読み解きます。",
   },

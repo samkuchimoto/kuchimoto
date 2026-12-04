@@ -1,10 +1,14 @@
 // Practice I, Research (4 Dec 2026). Samuel: "an independent, internationally oriented scientific, technical and
 // engineering firm ... with original research". Every line is taken from the Manakael record (model/README.md and
 // model/HYPOTHESES.md in the manakael repository) and manakael.com. Tests on known physics are said to be tests, not
-// discoveries; failures stay listed; a scientist's reply is engagement, never endorsement, and nobody is named.
+// discoveries; failures stay listed; a scientist's reply is engagement, never endorsement, and nobody is named (the
+// research notes on manakael.com follow the same rule). Updated later on 4 Dec for H4, H9, H11, H12 and research notes
+// 1 (v2) to 3: what is shown is kept apart from what is not yet shown and from what comes next.
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
-export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "failed" | "open";
+export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "failed" | "mixed" | "open";
+
+export type ResearchNote = { href: string; title: string; line: string };
 
 export const RESEARCH = {
   en: {
@@ -26,25 +30,38 @@ export const RESEARCH = {
       retesting: "Failed, retesting",
       first: "First result",
       failed: "Failed",
+      mixed: "Partly passed",
       open: "Open",
     } as Record<Status, string>,
     rows: [
       ["Mars, 60 days: find the law, predict 10 years ahead", "Inverse-square law recovered; 0.0023 AU off after 10 years", "passed"],
       ["Jupiter, never observed, from the law learned on Mars", "0.062 AU off after 10 years", "passed"],
       ["Neptune, from Uranus alone (1781 to 1846)", "Found 2.9° from Neptune, the night it was discovered", "passed"],
+      ["Mercury: a missing planet, or a law to correct?", "A law: 42.71″ a century, against Einstein's 42.98″. The data already contain relativity", "passed"],
       ["Three visitors from other stars, from ten days", "Borisov 44% off; the next version passed, not blind for Borisov", "failed-then-passed"],
       ["Planets around other stars, from their wobble", "Failed on 55 Cancri; new tests written before new data", "retesting"],
       ["The size of 12 stars, from their light alone", "Median 3% off; Betelgeuse 51% off", "first"],
-      ["A star's size to 1%, from its light alone", "Two tests frozen before they ran. Scatter 2.6% to 6.5%; the error grows with colour", "failed"],
-      ["Mercury: a missing planet, or a law to correct?", "Written before the model ran", "open"],
+      ["A star's size to 1%, from its light alone", "Three tests frozen before they ran. Best: 2.1% on 153 stars, nothing fitted. Not 1%", "failed"],
+      ["The Sun's gravitational lens: 126 known rocky planets", "Published model matched within 0.7%. For the nearest, the image's motion limits, not light. One prediction failed", "mixed"],
+      ["The Sun's lens: Earth twins of 164 Sun-like stars, 200 to 10 km", "100 km: all 164, one spacecraft. 10 km: only the nearest few, with many spacecraft", "passed"],
     ] as [string, string, Status][],
-    note: "The first three use known physics (Newton, Le Verrier). They test the method; they are not discoveries.",
+    note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
+    shownTitle: "What is shown, and what is not.",
+    shown: [
+      ["Shown", "Laws recovered from a few observations of known physics. Published models reproduced within 0.7%, then applied star by star. Star sizes to 2.1%, with nothing fitted."],
+      ["Not yet", "Star sizes to 1%. Planets found from their star's wobble. Any new discovery. Any peer-reviewed paper."],
+      ["Next", "Test whether a planet's rotation and lasting surface make sharp maps through the Sun's lens cheaper. Then 1%, on stars never used before."],
+    ],
     askTitle: "What scientists told us.",
-    ask: "We write to working scientists and ask what would make the model useful to them. The first answer, from an astronomer who images the surfaces of stars, set the next bar: star sizes to 1% or better, against the methods already in use. That is engagement, not endorsement. We tested it in public: the model did not reach it.",
-    next: "Research note 1: two pre-registered tests at the 1% level, with downloadable results.",
-    noteHref: "https://manakael.com/papers/stellar-angular-diameters/v1",
-    note1: "Read research note 1",
+    ask: "We ask working scientists what would make the model useful to them. Two have answered. An astronomer who images the surfaces of stars set a bar: star sizes to 1% or better. A scientist who works on imaging planets of other stars named the targets: Earth-like planets of Sun-like stars within 100 light years, mapped at 100 to 200 km, ideally 10 to 25 km. We tested both in public. That is engagement, not endorsement.",
+    notes: [
+      { href: "https://manakael.com/papers/stellar-angular-diameters/v2", title: "Note 1 · Star sizes from light and law", line: "2.1% on 153 stars. Not 1%." },
+      { href: "https://manakael.com/papers/sgl-targets/v1", title: "Note 2 · The Sun's lens, planet by planet", line: "For the nearest planets, the image's motion limits, not light." },
+      { href: "https://manakael.com/papers/sgl-resolution/v1", title: "Note 3 · The Sun's lens, from 200 to 10 km", line: "100 km reaches all 164 stars; 10 km, only the nearest few." },
+    ] as ResearchNote[],
+    notesFoot: "Versioned and public, with downloadable results; code on request. Not peer reviewed.",
     contactTitle: "Institutions, researchers and investors",
+    recruit: "We want to work with researchers in image reconstruction and stellar atmospheres.",
     contact: "Write to us",
     open: "Open manakael.com",
   },
@@ -67,25 +84,38 @@ export const RESEARCH = {
       retesting: "不合格、再検証中",
       first: "最初の結果",
       failed: "不合格",
+      mixed: "一部合格",
       open: "未実施",
     } as Record<Status, string>,
     rows: [
       ["火星の60日間の観測から法則を見つけ、10年先を予測", "逆二乗則を再発見。10年後の誤差は 0.0023 AU", "passed"],
       ["火星で学んだ法則で、観測していない木星を予測", "10年後の誤差は 0.062 AU", "passed"],
       ["天王星の観測だけ（1781〜1846年）から海王星を推定", "発見された夜の海王星から 2.9° の位置", "passed"],
+      ["水星：見えない惑星か、それとも法則の修正か", "法則の修正。1世紀あたり 42.71″（アインシュタインの値は 42.98″）。入力データにはすでに相対論が含まれています", "passed"],
       ["恒星間天体3つを、最初の10日間から読み解く", "ボリソフで 44% の誤差。次の版は合格（ボリソフについては事後の検証）", "failed-then-passed"],
       ["恒星のふらつきから、ほかの恒星の惑星を見つける", "かに座55番星で不合格。新しいデータの前に新しいテストを記述", "retesting"],
       ["12個の恒星の大きさを、光だけから求める", "誤差の中央値 3%。ベテルギウスは 51%", "first"],
-      ["恒星の大きさを、光だけから 1% の精度で", "実行前に固定した2つのテスト。ばらつき 2.6〜6.5%、誤差は色とともに拡大", "failed"],
-      ["水星：見えない惑星か、それとも法則の修正か", "モデルの実行前に記述", "open"],
+      ["恒星の大きさを、光だけから 1% の精度で", "実行前に固定した3つのテスト。最良で 153 個の恒星に 2.1%（測定値への当てはめなし）。1% には未達", "failed"],
+      ["太陽の重力レンズ：既知の岩石惑星 126 個", "公表モデルを 0.7% 以内で再現。最も近い惑星では、光ではなく像の動きが制約に。予測の1つは不合格", "mixed"],
+      ["太陽のレンズ：太陽型星 164 個の地球型惑星を 200〜10 km で", "100 km：探査機1機で 164 個すべて。10 km：多数の探査機で、最も近い数個のみ", "passed"],
     ] as [string, string, Status][],
-    note: "最初の3つは既知の物理（ニュートン、ルヴェリエ）を使ったものです。方法の検証であり、発見ではありません。",
+    note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
+    shownTitle: "示されたこと、まだのこと。",
+    shown: [
+      ["示されたこと", "既知の物理について、わずかな観測から法則を再発見。公表モデルを 0.7% 以内で再現し、恒星ごとに適用。恒星の大きさを 2.1% で（測定値への当てはめなし）。"],
+      ["まだのこと", "恒星の大きさの 1%。恒星のふらつきからの惑星の発見。新しい発見。査読を経た論文。"],
+      ["次に", "惑星の自転と変わらない地表を使えば、太陽のレンズによる精細な地図の費用を下げられるかを検証します。その後、使ったことのない恒星で 1% を目指します。"],
+    ],
     askTitle: "科学者から聞いたこと。",
-    ask: "私たちは現役の科学者に、このモデルが役に立つには何が必要かを尋ねています。恒星の表面を撮像する天文学者からの最初の回答が、次の基準を定めました。すでに使われている方法と比べて、恒星の大きさを 1% 以下の誤差で求めること。これは対話であり、推薦ではありません。私たちはそれを公開で検証し、モデルはその基準に届きませんでした。",
-    next: "研究ノート 1：1% の水準での、事前登録した2つのテスト。結果のデータもダウンロードできます。",
-    noteHref: "https://manakael.com/papers/stellar-angular-diameters/v1",
-    note1: "研究ノート 1 を読む（英語）",
+    ask: "私たちは現役の科学者に、このモデルが役に立つには何が必要かを尋ねています。二人から回答がありました。恒星の表面を撮像する天文学者は、基準を示しました。恒星の大きさを 1% 以下の誤差で求めること。ほかの恒星の惑星の撮像に取り組む科学者は、対象を示しました。100 光年以内の太陽型星をめぐる地球型惑星を、100〜200 km、理想的には 10〜25 km の解像度で描くこと。私たちはどちらも公開で検証しました。これは対話であり、推薦ではありません。",
+    notes: [
+      { href: "https://manakael.com/papers/stellar-angular-diameters/v2", title: "ノート 1 · 光と法則から求める恒星の大きさ", line: "153 個の恒星で 2.1%。1% には未達。" },
+      { href: "https://manakael.com/papers/sgl-targets/v1", title: "ノート 2 · 太陽のレンズ、惑星ごとに", line: "最も近い惑星では、光ではなく像の動きが制約に。" },
+      { href: "https://manakael.com/papers/sgl-resolution/v1", title: "ノート 3 · 太陽のレンズ、200 km から 10 km へ", line: "100 km なら 164 個すべてに届き、10 km は最も近い数個のみ。" },
+    ] as ResearchNote[],
+    notesFoot: "研究ノートは英語です。版を重ねて公開し、結果のデータはダウンロードでき、コードはご依頼に応じて提供します。査読は経ていません。",
     contactTitle: "研究機関、研究者、投資家の方へ",
+    recruit: "画像再構成と恒星大気の研究者との協働を求めています。",
     contact: "ご連絡はこちら",
     open: "manakael.com を開く（英語）",
   },
