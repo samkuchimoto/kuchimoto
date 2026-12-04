@@ -54,6 +54,9 @@ export default async function JaContactPage({ searchParams }: PageProps<"/ja/con
                 <Link href="/ja/consulting" className="underline-offset-4 hover:underline">
                   {JA_CONTACT.practiceI}
                 </Link>
+                <Link href="/ja/consulting#capital" className="mt-1 block underline-offset-4 hover:underline">
+                  資金調達・取引アドバイザリー
+                </Link>
               </dd>
             </div>
             <div className="border-b border-hairline-strong py-4">

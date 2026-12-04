@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
+import { Capital } from "@/components/consulting/Capital";
 import { Examples } from "@/components/consulting/Examples";
 import { JA_CONSULTING } from "@/data/ja";
 import { alternates } from "@/lib/i18n";
@@ -80,6 +81,8 @@ export default function JaConsultingPage() {
           </ul>
         </div>
       </section>
+
+      <Capital lang="ja" />
 
       <Examples lang="ja" />
 

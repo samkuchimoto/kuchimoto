@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description:
     "Tell Kuchimoto the problem, with or without a technical specification: strategic consulting and research, or a software engineering and digital design commission. Each engagement is scoped by written proposal.",
   alternates: { canonical: "/contact", languages: { en: "/contact", ja: "/ja/contact", "x-default": "/contact" } },
-  openGraph: { url: "/contact", title: "Inquire · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/contact", title: "Inquire · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -61,6 +61,9 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <dd className="mt-2 text-[15px]">
                 <Link href="/consulting" className="underline-offset-4 hover:underline">
                   Diagnosis, benchmarking and roadmaps
+                </Link>
+                <Link href="/consulting#capital" className="mt-1 block underline-offset-4 hover:underline">
+                  Capital origination & transaction advisory
                 </Link>
               </dd>
             </div>
