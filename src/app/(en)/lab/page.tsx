@@ -34,11 +34,6 @@ const OPERATIONS = [
     href: "/work/halo-happy-homes",
     body: "Four scheduled jobs, with regional runs for Asia-Oceania, Europe-Gulf and the Americas.",
   },
-  {
-    system: "Ittsui",
-    href: "/work/ittsui-app",
-    body: "A weekly proposal engine with a three-tier fallback: retrieval service, then Firestore rules, then a static catalogue.",
-  },
 ];
 
 export default function LabPage() {
@@ -47,7 +42,7 @@ export default function LabPage() {
       <section className="relative isolate overflow-hidden" aria-labelledby="lab-title">
         <MistField />
         <div className="container-k relative pt-32 pb-24 sm:pt-44 sm:pb-36">
-          <p className="mono text-washi/60">Kuchimoto Lab · Research &amp; development</p>
+          <p className="mono text-washi/60">Kuchimoto Lab · Engineering experiments</p>
           <h1 id="lab-title" className="display display-page mt-6 text-washi">
             Lab
           </h1>

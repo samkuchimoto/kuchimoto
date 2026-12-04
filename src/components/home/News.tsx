@@ -24,8 +24,8 @@ function NewsGrid() {
         <p className="mono max-w-[46ch] text-ink-2">What changed at Kuchimoto, by date.</p>
       </Reveal>
       <ul className="mt-12 grid gap-x-6 md:grid-cols-2 lg:grid-cols-3">
-        {NEWS.map((n, i) => (
-          <Reveal as="li" key={n.en.href} delay={(i % 3) * 0.05}>
+        {NEWS.slice(0, 6).map((n, i) => (
+          <Reveal as="li" key={n.date + n.en.title} delay={(i % 3) * 0.05}>
             <Link href={n.en.href} className="group flex h-full flex-col border-t border-hairline-strong pt-4 pb-9">
               <span className="mono flex items-center justify-between gap-4 text-ink-2">
                 <span>{n.en.category}</span>
@@ -53,8 +53,8 @@ function NewsBand() {
           お知らせ
         </h2>
         <ul className="md:col-span-9 md:border-l md:border-hairline-strong md:pl-10">
-          {NEWS.map((n) => (
-            <li key={n.ja.href}>
+          {NEWS.slice(0, 6).map((n) => (
+            <li key={n.date + n.ja.title}>
               <Link href={n.ja.href} className="group flex flex-col gap-1 py-2.5 sm:flex-row sm:items-baseline sm:gap-6">
                 <time dateTime={n.date} className="shrink-0 text-[14px] text-ink-2 tabular-nums sm:w-[9em]">
                   {newsDate(n.date, "ja")}

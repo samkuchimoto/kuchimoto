@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Book a meeting",
   description: "Book a 30-minute video call with Kuchimoto at a time that suits you, shown in your own time zone, or ask to meet in person.",
   alternates: alternates("/meet", "en"),
-  openGraph: { url: "/meet", title: "Book a meeting · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/meet", title: "Book a meeting · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 const t = MEET.en;

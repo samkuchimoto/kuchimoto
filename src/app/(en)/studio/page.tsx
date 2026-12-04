@@ -28,7 +28,7 @@ export default function StudioPage() {
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <p className="text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.35] tracking-[-0.02em] lg:col-span-7">
-            We design and engineer custom websites, web applications and AI systems from first principles, then hand
+            We design and engineer computational models, web applications, AI systems and websites from first principles, then hand
             you every line of the source.
           </p>
           <div className="flex flex-col gap-5 lg:col-span-4 lg:col-start-9 lg:items-end">

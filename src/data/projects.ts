@@ -71,8 +71,8 @@ const ALL_PROJECTS: Project[] = [
     url: "https://halohappyhomes.com",
     category: ["Global Platform", "Multi-Division Ops", "AI Intelligence"],
     summary:
-      "International property and infrastructure services platform operating across 30+ cities in Asia, the US, Europe, and the Gulf, unifying five divisions: Care, Infrastructure, Intelligence, Halo, and Space.",
-    short: "One platform, five divisions: property and infrastructure services across 30+ cities on four continents.",
+      "International property and infrastructure services platform for Asia, the US, Europe and the Gulf, unifying five divisions: Care, Infrastructure, Intelligence, Halo and Space.",
+    short: "One platform, five divisions: property and infrastructure services, in six languages.",
     filters: ["Platforms"],
     image: {
       src: "/images/projects/halo-happy-homes.jpg",
@@ -81,7 +81,7 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/halo-happy-homes.jpg",
     challenge:
-      "One relationship for every kind of place: care and turnovers, commercial HVAC and electrical, property intelligence, interior styling and backup power, delivered directly and through qualified independent partners in 32 cities across 16 countries.",
+      "One relationship for every kind of place: care and turnovers, commercial HVAC and electrical, property intelligence, interior styling and backup power, delivered directly and through qualified independent partners.",
     architecture: [
       "One price function shared by the booking form, the server and the payment step, so a quote can never drift from what is charged.",
       "Stripe Connect partner payouts tied to each client charge, with Wise for international transfers.",
@@ -91,8 +91,8 @@ const ALL_PROJECTS: Project[] = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Neon Postgres", "Stripe Connect", "Resend", "Vercel Cron"],
     facts: [
-      { label: "Cities", value: "32 in 16 countries" },
       { label: "Divisions", value: "5" },
+      { label: "Scheduled jobs", value: "4" },
       { label: "Languages", value: "6" },
       { label: "Pages / API routes", value: "31 / 15" },
     ],
@@ -103,10 +103,10 @@ const ALL_PROJECTS: Project[] = [
     name: "Ittsui Works",
     domain: "ittsuiworks.com",
     url: "https://ittsuiworks.com",
-    category: ["B2B Recruiting", "Critical Infrastructure", "US Operations"],
+    category: ["Physical AI", "Technicians & Trade Partners", "US & Japan"],
     summary:
-      "Specialized direct-hire technical recruiting and licensed commercial subcontractor sourcing platform serving US commercial HVAC, electrical, data center, and marine infrastructure.",
-    short: "Finds technical staff and licensed subcontractors for US critical infrastructure.",
+      "The human response to physical AI: commercial electricians, HVAC and liquid-cooling technicians, robotics technicians and licensed trade partners for data centers, robots and industrial facilities, in the US and Japan. Paid on results.",
+    short: "The human response to physical AI: technicians and trade partners for data centers and robots, in the US and Japan.",
     filters: ["B2B"],
     image: {
       src: "/images/projects/ittsui-works.jpg",
@@ -115,7 +115,7 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/ittsui-works.jpg",
     challenge:
-      "The AI age is built by hand. Data centers, commercial HVAC and marine systems need technicians and licensed trade partners that generic job boards never surface.",
+      "Physical AI is here, and it is built by hand. Data centers, robots and industrial facilities need technicians and licensed trade partners that generic job boards never surface.",
     architecture: [
       "Daily import of public openings from Greenhouse, Lever, Ashby and SmartRecruiters feeds across 44 employer sources, normalized into one index.",
       "JobPosting structured data on every opening for Google for Jobs, plus a jobs.xml feed and llms.txt.",
@@ -171,10 +171,10 @@ const ALL_PROJECTS: Project[] = [
     name: "Goren Harvest",
     domain: "gorenharvest.com",
     url: "https://gorenharvest.com",
-    category: ["Civic Commerce", "Interactive Calculator", "Global Network"],
+    category: ["Food Affordability", "Plain-Language Search", "Privacy by Design"],
     summary:
-      "Neighborhood surplus food sharing platform connecting local grocers, bakeries, and farms with street-level communities, featuring an interactive Harvest Box Explorer, recipe ideas for every box, and a real-time Merchant Profit & Impact Calculator.",
-    short: "Surplus food from local stores, reserved by neighbors, with one box in every ten given free.",
+      "A food platform built around one question: what can I get at the price I can pay? Anyone types a food and a price, such as \"bread under ¥300\", and sees what sellers nearby have; sellers see what people nearby can pay.",
+    short: "Type a food and the price you can pay; see what fits nearby.",
     filters: ["Platforms", "Commerce"],
     image: {
       src: "/images/projects/goren-harvest.jpg",
@@ -183,20 +183,20 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/goren-harvest.jpg",
     challenge:
-      "Good food is thrown away at closing time while neighbors a street away go without. Stores list their end-of-day surplus as boxes, neighbors reserve them, and one box in every ten is free: the corner of the field, shared.",
+      "Many people cannot afford good food, while good food is thrown away nearby. One box answers at once: say the food and the price you can pay, see what fits, and let the sellers nearby see that price.",
     architecture: [
-      "A reservation split in code: the neighbor pays a 15% share online and the store collects the rest at the counter; every tenth box is free by rule.",
-      "Location from edge IP headers plus OpenStreetMap geocoding, to show the nearest stores first.",
-      "Printable A4 QR posters generated per store, so any counter can join the network.",
+      "Plain matching, not an AI wrapper: a food is found by its words in English and Japanese, longest match first, with the same code on the server and in the page, so it runs offline.",
+      "A price read from the sentence in either order and in local currency (\"¥300\", \"THB 100\", \"50 THB\").",
+      "Each ask kept as anonymous research: the food, the price, the place rounded to about a kilometre and the time; no name, email or IP address.",
+      "Products nearby on a local map, filtered by distance, category and collection time, and reserved online with Stripe.",
       "A single-page Vite build with its JavaScript and CSS inlined into one HTML file, installable as a phone app.",
-      "A dotted world map generated at build time from TopoJSON with d3-geo.",
     ],
-    stack: ["Vite 7", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Neon serverless", "Stripe API", "Resend"],
+    stack: ["Vite 7", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Neon serverless", "Stripe API", "Nodemailer"],
     facts: [
-      { label: "Free boxes", value: "1 in 10" },
-      { label: "Online share", value: "15%" },
+      { label: "Languages", value: "2" },
+      { label: "Place kept", value: "~1 km" },
+      { label: "Name, email, IP kept", value: "None" },
       { label: "API functions", value: "6" },
-      { label: "Install", value: "Web app manifest" },
     ],
   },
   {
@@ -273,7 +273,9 @@ const ALL_PROJECTS: Project[] = [
 // Hidden on the founder's call, 1 Dec 2026: Seal & Staff repeated Ittsui Works (both supply people to US firms).
 // Its data, images and sealstaff.com stay; take its slug out of HIDDEN to show it again. The numbers (01, 02...)
 // follow the order of what is shown, so there is never a gap.
-const HIDDEN = new Set(["seal-and-staff"]);
+// 4 Dec 2026 (Samuel: "If we have to hide BambooTails, Ittsui.fr or even Ittsui Works for now, so be it"): the two
+// consumer products are hidden so the work shows what a scientific, technical and engineering firm stands on.
+const HIDDEN = new Set(["seal-and-staff", "bambootails", "ittsui-app"]);
 
 export const HIDDEN_SLUGS = [...HIDDEN];
 
@@ -282,10 +284,17 @@ export const PROJECTS: Project[] = ALL_PROJECTS.filter((p) => !HIDDEN.has(p.slug
   index: String(i + 1).padStart(2, "0"),
 }));
 
-/** How many systems the site shows ("06"), for the counts beside Work. */
+/** How many systems the site shows ("04"), for the counts beside Work. */
 export const WORK_COUNT = String(PROJECTS.length).padStart(2, "0");
 
-export const FILTERS: ProjectFilter[] = ["Engineering", "Platforms", "B2B", "Commerce", "Mobile"];
+/** The same count in words, for sentences ("Four live systems", "4つのシステム"). */
+const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+export const WORK_WORD = { en: WORDS[PROJECTS.length] ?? String(PROJECTS.length), ja: `${PROJECTS.length}つ` };
+
+/** Only the filters that match a shown system. */
+export const FILTERS: ProjectFilter[] = (["Engineering", "Platforms", "B2B", "Commerce", "Mobile"] as ProjectFilter[]).filter((f) =>
+  PROJECTS.some((p) => p.filters.includes(f)),
+);
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 

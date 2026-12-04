@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import { Engagement } from "@/components/home/Engagement";
 import { Arrow } from "@/components/ui/Icons";
 import { WorkIndex } from "@/components/work/WorkIndex";
-import { PROJECTS } from "@/data/projects";
+import { PROJECTS, WORK_WORD } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Six live production platforms engineered and operated by Kuchimoto LLC: physics engines, global service platforms, B2B recruiting, civic commerce, luxury commerce and a mobile app.",
+    `${WORK_WORD.en} live systems engineered and operated by Kuchimoto LLC, from a scientific model that learns physical law to production platforms.`,
   alternates: { canonical: "/work", languages: { en: "/work", ja: "/ja/work", "x-default": "/work" } },
-  openGraph: { url: "/work", title: "Work · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/work", title: "Work · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 export default function WorkPage() {
@@ -28,7 +28,7 @@ export default function WorkPage() {
           </div>
         </div>
         <p className="mono mt-10 max-w-[56ch] text-ink-2">
-          Six live production platforms engineered and operated by Kuchimoto LLC. Every one runs on its own domain,
+          {WORK_WORD.en} live systems engineered and operated by Kuchimoto LLC. Every one runs on its own domain,
           on code we wrote.
         </p>
       </section>

@@ -15,7 +15,7 @@ const SECURITY_HEADERS = [
 // closest page today, so shared links and search results keep working.
 // A hidden case study (src/data/projects.ts, HIDDEN) sends its address to the work index. Temporary, so it can
 // come back. Kept as a literal here so the config does not load the project data.
-const HIDDEN_WORK = ["seal-and-staff"];
+const HIDDEN_WORK = ["seal-and-staff", "bambootails", "ittsui-app"];
 const HIDDEN_REDIRECTS = HIDDEN_WORK.flatMap((slug) => [
   { source: `/work/${slug}`, destination: "/work", permanent: false },
   { source: `/ja/work/${slug}`, destination: "/ja/work", permanent: false },

@@ -7,6 +7,7 @@ import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS } from "@/data/ja";
 import { RESEARCH } from "@/data/research";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
+import { WORK_WORD } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "会社概要",
@@ -25,11 +26,11 @@ const FACTS: [string, React.ReactNode][] = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
   ["所在地", SITE.addressLine],
-  ["事業内容", "戦略コンサルティング・リサーチ、ソフトウェアエンジニアリング・デジタルデザイン"],
+  ["事業内容", "研究、エンジニアリング・デザイン、戦略コンサルティング（資金調達・取引アドバイザリーを含む）"],
   [
     "稼働中のシステム",
     <Link key="w" href="/ja/work" className="underline underline-offset-4">
-      自社で設計・構築・運営する、本番稼働中の6つのシステム
+      自社で設計・構築・運営する、本番稼働中の{WORK_WORD.ja}のシステム
     </Link>,
   ],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],

@@ -18,17 +18,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Kuchimoto",
-    title: "Kuchimoto · Crafted in Code. Built to Endure.",
+    title: "Kuchimoto · Research, engineering and consulting",
     description: SITE.description,
     url: "/",
     locale: "en_US",
-    images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630, alt: "Kuchimoto: crafted in code, built to endure. Interlocking joinery in black lacquer, basalt and titanium" }],
+    images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630, alt: "Kuchimoto: an independent scientific, technical and engineering firm" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kuchimoto · Crafted in Code. Built to Endure.",
+    title: "Kuchimoto · Research, engineering and consulting",
     description: SITE.description,
-    images: ["/og/kuchimoto-crafted.jpg"],
+    images: ["/og/kuchimoto-firm.jpg"],
   },
 };
 

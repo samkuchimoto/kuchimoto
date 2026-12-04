@@ -3,7 +3,7 @@
 // client or partner is implied; prices, deadlines and compliance claims are never added. No em dash (check-copy).
 // Items marked REVIEW need a native or professional check before launch (see the hand-over notes).
 
-import { WORK_COUNT } from "./projects";
+import { WORK_COUNT, WORK_WORD } from "./projects";
 import type { TrackId } from "./site";
 
 export const JA_SITE = {
@@ -63,7 +63,7 @@ export const JA_CONSULTING = {
   adds: [
     "独立した判断：ソフトウェアは、それが解決策となる場合にのみ提案します",
     "日本、韓国、フランス、スペイン、コロンビアでの、生態系に配慮した農業の実地経験",
-    "当社スタジオが設計・構築・運営する、本番稼働中の6つのシステム",
+    `当社スタジオが設計・構築・運営する、本番稼働中の${WORK_WORD.ja}のシステム`,
     "計画を実装する必要がある場合は、デザインとエンジニアリングを社内で担当",
   ],
   engagements:
@@ -126,14 +126,14 @@ export const JA_PHILOSOPHY = {
 
 export const JA_WORK = {
   title: "実績",
-  note: "Kuchimoto LLC が自ら構築・運用する、本番稼働中の6つのシステム。",
+  note: `Kuchimoto LLC が自ら構築・運用する、本番稼働中の${WORK_WORD.ja}のシステム。`,
   all: "実績一覧",
   view: "詳しく見る",
   opens: "（公開サイトを開きます）",
   caseStudy: "詳細なケーススタディ（英語）",
   live: "公開サイト",
   pageLead:
-    "Kuchimoto LLC が設計・構築・運営する、本番稼働中の6つのプラットフォームです。いずれも独自のドメインで公開しており、技術的な詳細は各ケーススタディ（英語）でご覧いただけます。",
+    `Kuchimoto LLC が設計・構築・運営する、本番稼働中の${WORK_WORD.ja}のシステムです。いずれも独自のドメインで公開しており、技術的な詳細は各ケーススタディ（英語）でご覧いただけます。`,
   back: "実績一覧へ戻る",
 } as const;
 
@@ -147,15 +147,15 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
   },
   "halo-happy-homes": {
     category: ["グローバルプラットフォーム", "複数部門の運営", "AI インテリジェンス"],
-    short: "1つのプラットフォーム、5つの部門。4大陸の30都市以上で、不動産とインフラのサービスを提供。",
+    short: "1つのプラットフォーム、5つの部門。不動産とインフラのサービスを、6つの言語で。",
     summary:
-      "アジア、米国、欧州、湾岸地域の30都市以上で展開する、国際的な不動産・インフラサービスのプラットフォーム。Care、Infrastructure、Intelligence、Halo、Space の5部門を統合しています。",
+      "アジア、米国、欧州、湾岸地域に向けた、国際的な不動産・インフラサービスのプラットフォーム。Care、Infrastructure、Intelligence、Halo、Space の5部門を統合しています。",
   },
   "ittsui-works": {
-    category: ["B2B 人材紹介", "重要インフラ", "米国事業"],
-    short: "米国の重要インフラ向けに、技術職の人材とライセンスを持つ協力会社を見つけます。",
+    category: ["フィジカル AI", "技術者・協力会社", "米国・日本"],
+    short: "フィジカル AI への、人の側からの答え。データセンターとロボットのための技術者と協力会社を、米国と日本で。",
     summary:
-      "米国の商業用空調（HVAC）、電気、データセンター、船舶インフラの分野で、技術職の直接雇用の人材紹介と、ライセンスを持つ商業系協力会社の調達を行う専門プラットフォーム（米国での事業）。",
+      "フィジカル AI への、人の側からの答えです。データセンター、ロボット、産業施設のための電気工事士、空調・液冷の技術者、ロボット技術者、許可を持つ協力会社を、米国と日本で。報酬は成果に応じて。",
   },
   "seal-and-staff": {
     category: ["B2B スタッフィング", "フィンテック・ヘルスケア業務", "範囲を書面で定めたリテイナー契約"],
@@ -164,10 +164,10 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
       "米国の会計事務所・歯科医院が使うソフトウェア上で、米国の営業時間内に業務を行う、選考を経た記帳・税務・歯科保険資格確認の専任リモートチームを提供するプラットフォーム。",
   },
   "goren-harvest": {
-    category: ["地域密着型コマース", "インタラクティブな計算ツール", "グローバルネットワーク"],
-    short: "地域の店舗の余剰食品を、近隣の住民が予約。10箱に1箱は無料で提供されます。",
+    category: ["食の手頃さ", "ふだんの言葉で検索", "プライバシー・バイ・デザイン"],
+    short: "食べものと、払える金額を入力。近くで手に入るものが見つかります。",
     summary:
-      "地域の食料品店、ベーカリー、農家と近隣のコミュニティをつなぐ、余剰食品のシェアリングプラットフォーム。インタラクティブな Harvest Box Explorer、各ボックスのレシピ案、リアルタイムの店舗向け利益・インパクト計算機を備えています。",
+      "「払える金額で、何が手に入るか」という一つの問いのための食のプラットフォーム。「パン 300円以下」のように入力すると、近くの売り手の食品が見つかり、売り手には近くの人が払える金額が伝わります。",
   },
   bambootails: {
     category: ["ラグジュアリーコマース", "オリジナル IP", "インストール可能な PWA"],
@@ -185,7 +185,7 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
 
 export const JA_STUDIO = {
   title: "エンジニアリング",
-  lead: "オーダーメイドのウェブサイト、ウェブアプリケーション、AI システムを第一原理から設計・構築し、ソースコードはすべてお渡しします。",
+  lead: "計算モデル、ウェブアプリケーション、AI システム、ウェブサイトを第一原理から設計・構築し、ソースコードはすべてお渡しします。",
   film: "2つの部材、1つの継手、接着剤なし",
   principlesTitle: "すべての制作に通底する、4つの原則。",
   principlesNote: "抑制と精度",

@@ -1,7 +1,7 @@
 // Company facts and the commercial offer, in one place. Every page reads
 // from here, so a price or an address changes once.
 
-import { WORK_COUNT } from "./projects";
+import { WORK_COUNT, WORK_WORD } from "./projects";
 
 export const SITE = {
   name: "Kuchimoto",
@@ -152,7 +152,7 @@ export const CONSULTING = {
   adds: [
     "Independent judgment: software is recommended only when it is the answer",
     "Hands-on ecological farming experience in Japan, South Korea, France, Spain and Colombia",
-    "Six live production systems designed, built and operated by the studio",
+    `${WORK_WORD.en} live production systems designed, built and operated by the studio`,
     "Design and engineering in-house, when the plan needs to be built",
   ],
   engagements:

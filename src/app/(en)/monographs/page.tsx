@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Monographs",
   description: "Independent investigations by Kuchimoto: research on hard problems, from public sources.",
   alternates: { canonical: "/monographs", languages: { en: "/monographs", ja: "/ja/monographs", "x-default": "/monographs" } },
-  openGraph: { url: "/monographs", title: "Monographs · Kuchimoto", images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: "/monographs", title: "Monographs · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 /** The index of monographs, set like the commissions index: hairline rows, wide margins. Linked from /consulting and the footer only. */

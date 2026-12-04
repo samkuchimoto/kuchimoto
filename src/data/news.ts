@@ -10,6 +10,21 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-04",
+    en: { category: "Research", title: "Research note 1: two pre-registered tests of star sizes at 1%. Both failed, and both are public.", href: "/research" },
+    ja: { category: "研究", title: "研究ノート 1：恒星の大きさを 1% の精度で求める、事前登録した2つのテスト。どちらも不合格で、どちらも公開しています。", href: "/ja/research" },
+  },
+  {
+    date: "2026-12-04",
+    en: { category: "Consulting", title: "Capital origination and transaction advisory, for established companies in emerging markets.", href: "/consulting#capital" },
+    ja: { category: "コンサルティング", title: "新興国の確立した企業のための、資金調達・取引アドバイザリーを始めました。", href: "/ja/consulting#capital" },
+  },
+  {
+    date: "2026-12-04",
+    en: { category: "Firm", title: "Kuchimoto is now an independent scientific, technical and engineering firm, in three practices.", href: "/research" },
+    ja: { category: "会社", title: "Kuchimoto は、3つの部門をもつ、独立した科学・技術・エンジニアリングの会社になりました。", href: "/ja/company" },
+  },
+  {
     date: "2026-11-30",
     en: { category: "Payments", title: "Accept a quotation and pay an invoice online, by card or bank transfer.", href: "/contact#payment" },
     ja: { category: "お支払い", title: "お見積もりのご承諾と、請求書のお支払い（カード・銀行振込）がオンラインでできるようになりました。", href: "/ja/contact#payment" },

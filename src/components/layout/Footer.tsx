@@ -19,6 +19,7 @@ const SITEMAP: Record<Lang, Column[]> = {
         { href: "/research", label: "Research" },
         { href: "/studio", label: "Engineering & design" },
         { href: "/consulting", label: "Strategic consulting" },
+        { href: "/consulting#capital", label: "Capital advisory" },
         { href: "/monographs", label: "Monographs" },
         { href: "/#news", label: "News" },
       ],
@@ -47,6 +48,7 @@ const SITEMAP: Record<Lang, Column[]> = {
         { href: "/ja/research", label: "研究" },
         { href: "/ja/studio", label: "エンジニアリング・デザイン" },
         { href: "/ja/consulting", label: "戦略コンサルティング" },
+        { href: "/ja/consulting#capital", label: "資金調達アドバイザリー" },
         { href: "/ja/monographs", label: "モノグラフ" },
         { href: "/ja#news", label: "お知らせ" },
       ],
@@ -132,7 +134,7 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
           </div>
           <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-white/55">
             <Link href="/lab" className="hover:text-white">
-              R&amp;D: kuchimoto.com/lab
+              Lab: kuchimoto.com/lab
             </Link>
             <span>{ja ? JA_UI.customCode : "100% Custom Code"}</span>
             <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-white">

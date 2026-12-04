@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: `${M.title} · Monograph ${M.number}`,
   description: `Monograph ${M.number} / ${M.field}: ${M.title}. ${M.subtitle} Independent research from public sources.`,
   alternates: { canonical: `/monographs/${M.slug}` },
-  openGraph: { url: `/monographs/${M.slug}`, title: `${M.title} · Kuchimoto`, images: [{ url: "/og/kuchimoto-crafted.jpg", width: 1200, height: 630 }] },
+  openGraph: { url: `/monographs/${M.slug}`, title: `${M.title} · Kuchimoto`, images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
 /** What the monograph investigates. Each statement rests on a public source listed below; nothing from any company. */

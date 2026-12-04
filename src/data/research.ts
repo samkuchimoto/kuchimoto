@@ -4,7 +4,7 @@
 // discoveries; failures stay listed; a scientist's reply is engagement, never endorsement, and nobody is named.
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
-export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "open";
+export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "failed" | "open";
 
 export const RESEARCH = {
   en: {
@@ -25,6 +25,7 @@ export const RESEARCH = {
       "failed-then-passed": "Failed, then passed",
       retesting: "Failed, retesting",
       first: "First result",
+      failed: "Failed",
       open: "Open",
     } as Record<Status, string>,
     rows: [
@@ -34,13 +35,15 @@ export const RESEARCH = {
       ["Three visitors from other stars, from ten days", "Borisov 44% off; the next version passed, not blind for Borisov", "failed-then-passed"],
       ["Planets around other stars, from their wobble", "Failed on 55 Cancri; new tests written before new data", "retesting"],
       ["The size of 12 stars, from their light alone", "Median 3% off; Betelgeuse 51% off", "first"],
-      ["A star's size to 1%, from its light alone", "Written before any prediction", "open"],
+      ["A star's size to 1%, from its light alone", "Two tests frozen before they ran. Scatter 2.6% to 6.5%; the error grows with colour", "failed"],
       ["Mercury: a missing planet, or a law to correct?", "Written before the model ran", "open"],
     ] as [string, string, Status][],
     note: "The first three use known physics (Newton, Le Verrier). They test the method; they are not discoveries.",
     askTitle: "What scientists told us.",
-    ask: "We write to working scientists and ask what would make the model useful to them. The first answer, from an astronomer who images the surfaces of stars, set the next bar: star sizes to 1% or better, against the methods already in use. That is engagement, not endorsement.",
-    next: "Public scientific documentation is in preparation.",
+    ask: "We write to working scientists and ask what would make the model useful to them. The first answer, from an astronomer who images the surfaces of stars, set the next bar: star sizes to 1% or better, against the methods already in use. That is engagement, not endorsement. We tested it in public: the model did not reach it.",
+    next: "Research note 1: two pre-registered tests at the 1% level, with downloadable results.",
+    noteHref: "https://manakael.com/papers/stellar-angular-diameters/v1",
+    note1: "Read research note 1",
     contactTitle: "Institutions, researchers and investors",
     contact: "Write to us",
     open: "Open manakael.com",
@@ -63,6 +66,7 @@ export const RESEARCH = {
       "failed-then-passed": "不合格の後、合格",
       retesting: "不合格、再検証中",
       first: "最初の結果",
+      failed: "不合格",
       open: "未実施",
     } as Record<Status, string>,
     rows: [
@@ -72,13 +76,15 @@ export const RESEARCH = {
       ["恒星間天体3つを、最初の10日間から読み解く", "ボリソフで 44% の誤差。次の版は合格（ボリソフについては事後の検証）", "failed-then-passed"],
       ["恒星のふらつきから、ほかの恒星の惑星を見つける", "かに座55番星で不合格。新しいデータの前に新しいテストを記述", "retesting"],
       ["12個の恒星の大きさを、光だけから求める", "誤差の中央値 3%。ベテルギウスは 51%", "first"],
-      ["恒星の大きさを、光だけから 1% の精度で", "予測を計算する前に記述", "open"],
+      ["恒星の大きさを、光だけから 1% の精度で", "実行前に固定した2つのテスト。ばらつき 2.6〜6.5%、誤差は色とともに拡大", "failed"],
       ["水星：見えない惑星か、それとも法則の修正か", "モデルの実行前に記述", "open"],
     ] as [string, string, Status][],
     note: "最初の3つは既知の物理（ニュートン、ルヴェリエ）を使ったものです。方法の検証であり、発見ではありません。",
     askTitle: "科学者から聞いたこと。",
-    ask: "私たちは現役の科学者に、このモデルが役に立つには何が必要かを尋ねています。恒星の表面を撮像する天文学者からの最初の回答が、次の基準を定めました。すでに使われている方法と比べて、恒星の大きさを 1% 以下の誤差で求めること。これは対話であり、推薦ではありません。",
-    next: "科学的な文書の公開を準備しています。",
+    ask: "私たちは現役の科学者に、このモデルが役に立つには何が必要かを尋ねています。恒星の表面を撮像する天文学者からの最初の回答が、次の基準を定めました。すでに使われている方法と比べて、恒星の大きさを 1% 以下の誤差で求めること。これは対話であり、推薦ではありません。私たちはそれを公開で検証し、モデルはその基準に届きませんでした。",
+    next: "研究ノート 1：1% の水準での、事前登録した2つのテスト。結果のデータもダウンロードできます。",
+    noteHref: "https://manakael.com/papers/stellar-angular-diameters/v1",
+    note1: "研究ノート 1 を読む（英語）",
     contactTitle: "研究機関、研究者、投資家の方へ",
     contact: "ご連絡はこちら",
     open: "manakael.com を開く（英語）",

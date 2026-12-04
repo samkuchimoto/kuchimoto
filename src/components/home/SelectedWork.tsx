@@ -3,7 +3,7 @@ import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { JA_WORK } from "@/data/ja";
-import { PROJECTS, WORK_COUNT } from "@/data/projects";
+import { PROJECTS, WORK_COUNT, WORK_WORD } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 
@@ -18,7 +18,7 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
         </h2>
         <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end lg:text-right">
           <p className="mono max-w-[38ch] text-ink-2">
-            {ja ? JA_WORK.note : "Six live systems, built and run by Kuchimoto LLC."}
+            {ja ? JA_WORK.note : `${WORK_WORD.en} live systems, built and run by Kuchimoto LLC.`}
           </p>
           <Link href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-2 text-2xl font-medium tracking-[-0.03em]">
             {ja ? JA_WORK.all : "WORK"} <span className="text-ink-2">{WORK_COUNT}</span>

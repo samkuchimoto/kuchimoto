@@ -10,6 +10,7 @@ const TONE: Record<Status, string> = {
   "failed-then-passed": "text-ink",
   retesting: "text-vermilion",
   first: "text-ink",
+  failed: "text-vermilion",
   open: "text-ink-2",
 };
 
@@ -88,6 +89,11 @@ export function Research({ lang = "en" }: { lang?: Lang }) {
           <Reveal className="lg:col-span-7" delay={0.05}>
             <p className="text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.5]">{t.ask}</p>
             <p className="mt-6 text-ink-2">{t.next}</p>
+            <div className="mt-6">
+              <PillLink href={t.noteHref} external>
+                {t.note1}
+              </PillLink>
+            </div>
           </Reveal>
         </div>
       </section>
