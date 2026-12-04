@@ -21,6 +21,12 @@ export const PHOTO_CREDITS: { en: string; ja: string; credit: string; url: strin
     url: "https://commons.wikimedia.org/wiki/File:Tokyo_Station_at_night,_Chiyoda,_Tokyo;_April_2021_(04).jpg",
   },
   {
+    en: "A meadow near Fontenay-aux-Roses, painting (Consulting, example 03)",
+    ja: "フォントネー＝オー＝ローズ近郊の牧草地、絵画（コンサルティング、事例 03）",
+    credit: "Painting: Antoine Vollon, The road from Bourg-la-Reine near Fontenay-aux-Roses (1874), Museum Gouda, public domain, via Wikimedia Commons (cropped)",
+    url: "https://commons.wikimedia.org/wiki/File:Antoine_Vollon_-_De_weg_van_Bourg-la-Reine_nabij_Fontenay_aux_Roses._-_55444_-_Museum_Gouda.jpg",
+  },
+  {
     en: "Neptune, seen by Voyager 2 in 1989 (Work, Manakael)",
     ja: "1989年にボイジャー2号が撮影した海王星（実績、Manakael）",
     credit: "Photo: NASA/JPL (PIA01492), public domain",

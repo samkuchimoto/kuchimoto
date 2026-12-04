@@ -7,8 +7,8 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * Three examples of the consulting practice: research, vision, operations (3 Dec 2026). Each has the one picture that
- * says what it is: the material, the place the vision comes from. Without a real photo of the work, a plain plate with
- * the place name, never a stock picture pretending to be the work. Only the research has its own page.
+ * says what it is: the material, the place the vision comes from, the theme of the event (4 Dec: a painting of the
+ * place, never a stock picture pretending to be the work). Only the research has its own page.
  */
 export function Examples({ lang = "en" }: { lang?: Lang }) {
   const t = EXAMPLES[lang];
@@ -25,19 +25,13 @@ export function Examples({ lang = "en" }: { lang?: Lang }) {
           const row = (
             <>
               <div className="relative aspect-[4/3] overflow-hidden bg-surface md:col-span-4">
-                {"picture" in m ? (
-                  <Image
-                    src={m.picture.src}
-                    alt={m.picture.alt}
-                    fill
-                    sizes="(min-width: 768px) 30vw, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <span className="display absolute inset-0 flex items-end p-6 text-[clamp(1.2rem,1.8vw,1.6rem)] text-ink-2" aria-hidden="true">
-                    {m.plate}
-                  </span>
-                )}
+                <Image
+                  src={m.picture.src}
+                  alt={m.picture.alt}
+                  fill
+                  sizes="(min-width: 768px) 30vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                />
               </div>
               <div className="flex flex-col md:col-span-7 md:col-start-6 md:pt-1">
                 <span className="mono text-ink-2">
@@ -52,7 +46,7 @@ export function Examples({ lang = "en" }: { lang?: Lang }) {
                   )}
                 </span>
                 <span className="mt-4 max-w-[52ch] leading-relaxed text-ink-2">{m.body}</span>
-                {"picture" in m && "credit" in m.picture && <span className="mt-4 text-[13px] text-ink-2/80">{m.picture.credit}</span>}
+                {"credit" in m.picture && <span className="mt-4 text-[13px] text-ink-2">{m.picture.credit}</span>}
                 {"href" in m && (
                   <span className="mono-12 mt-6 inline-flex items-center gap-2">
                     {t.read}

@@ -2,7 +2,8 @@
 // of ile de france mobilite, in terms of vision, i say tokyo as example for them where train station are like activity
 // social ecosystem ... I also work with non profit where I operationally organised art event, for fontenay aux roses".
 // The Île-de-France Mobilités line says "shared with", not "advised", because it happened in an interview, not under
-// a contract. The non-profit is not named. The Japanese is AI-written and is in the review workbook.
+// a contract. The non-profit is not named. 4 Dec, Samuel: "the event them was rurality and ecology": the picture is
+// Antoine Vollon's 1874 painting of a meadow near Fontenay-aux-Roses (public domain), art and rurality in the same place. The Japanese is AI-written and is in the review workbook.
 
 import { JA_MONOGRAPHS } from "./ja";
 import { MONOGRAPHS } from "./site";
@@ -34,8 +35,8 @@ export const EXAMPLES = {
         number: "03",
         field: "Culture",
         title: "Art event operations",
-        body: "Operations for a non-profit art event in Fontenay-aux-Roses, Greater Paris.",
-        plate: "Fontenay-aux-Roses",
+        body: "Operations for a non-profit art event on rurality and ecology in Fontenay-aux-Roses, Greater Paris.",
+        picture: { src: "/images/consulting/fontenay-vollon.jpg", credit: "Painting: Antoine Vollon, The road from Bourg-la-Reine near Fontenay-aux-Roses (1874), Museum Gouda, public domain, via Wikimedia Commons (cropped)", alt: "Antoine Vollon's 1874 painting of cows in a meadow near Fontenay-aux-Roses, under a tall tree." },
       },
     ],
   },
@@ -64,8 +65,8 @@ export const EXAMPLES = {
         number: "03",
         field: "文化",
         title: "アートイベントの運営",
-        body: "非営利団体によるアートイベントの運営（フォントネー＝オー＝ローズ、グラン・パリ）。",
-        plate: "フォントネー＝オー＝ローズ",
+        body: "非営利団体による、田園とエコロジーをテーマにしたアートイベントの運営（フォントネー＝オー＝ローズ、グラン・パリ）。",
+        picture: { src: "/images/consulting/fontenay-vollon.jpg", credit: "Painting: Antoine Vollon, The road from Bourg-la-Reine near Fontenay-aux-Roses (1874), Museum Gouda, public domain, via Wikimedia Commons (cropped)", alt: "フォントネー＝オー＝ローズ近郊の牧草地と牛、大きな木を描いたアントワーヌ・ヴォロンの1874年の絵画。" },
       },
     ],
   },
