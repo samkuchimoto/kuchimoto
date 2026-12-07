@@ -109,7 +109,7 @@ export function Investors({ lang = "en" }: { lang?: Lang }) {
 
             <Reveal className="lg:col-span-7" delay={0.05}>
               <dl className="border-t border-hairline-strong">
-                {t.parts.map((part) => (
+                {t.parts.filter((part) => v[part.key].length > 0).map((part) => (
                   <div key={part.key} className="grid gap-2 border-b border-hairline-strong py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
                     <dt className={`mono pt-0.5 ${part.key === "limits" ? "text-vermilion" : "text-ink-2"}`}>{part.label}</dt>
                     <dd>

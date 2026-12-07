@@ -6,10 +6,11 @@
 // Every figure below was checked on 7 Dec 2026 against the venture's own published record (origin/main and the live site):
 //   Manakael      manakael.com (ledger model/ledger, /challenges, /papers), origin/main 4ec6a90
 //   Halo          halohappyhomes.com/technology/record (src/lib/estimator/record.ts, public/record/R6c-run.json, X1-run.json), fa65185
-//   Goren Harvest gorenharvest.com/research (research/ledger.jsonl, src/research/content.ts, GOREN-CHAR.md), 220351e
+//   Goren Harvest gorenharvest.com/research (research/ledger.jsonl, src/research/content.ts, GOREN-CHAR.md, GOREN-SPMO.md), 20ea807 (8 Dec)
 //   Ittsui Works  ittsuiworks.com (src/content/hdph-site.ts, src/lib/hdph/day0.json, /tests), ff1e9f8
 // Ittsui Works: never name the kernel's private mechanisms; say "energy-bounded", never "certified".
-// Goren Harvest: no Torah wording, no readiness claim; Goren-SPAC has no result yet, so it is "in testing" only.
+// Goren Harvest: no Torah wording, no readiness claim; Goren-SPAC's G19 (Goren-SPMO v1) failed on 7 Dec and no Goren test is open,
+// so "testing" is empty and G19 sits under limits, lesson first (8 Dec, Abarbanel on I Kings 5:9: integrity of heart, clean hands).
 // All four are operated by Kuchimoto LLC, a Wyoming LLC (each site's legal page). The Japanese is AI-written: native review.
 
 export type DoorKind = "tool" | "api" | "record" | "note" | "data" | "room";
@@ -69,7 +70,7 @@ const en = {
       shown: [
         "Gravity's inverse-square law from 12 noisy positions of Mars over 60 days: found in 10 of 10 tries choosing among up to three families of laws, against 5 for an expert's wider library and 0 for weak-form SINDy. Mars predicted 10 years ahead to 0.0023 AU.",
         "Neptune inferred from Uranus alone (1781 to 1846): 29.1 AU against 30.0, 2.9° from where it was found.",
-        "Visitors from other stars, from their first 10 days of sightings: arrival speed within 1.9% to 7.3% for 'Oumuamua, Borisov and 3I/ATLAS.",
+        "Visitors from other stars, from 10 days of positions taken from JPL's orbits with noise added: arrival speed within 1.9% to 7.3% for 'Oumuamua, Borisov and 3I/ATLAS.",
         "The Sun's gravitational lens, checked against exact wave optics: a sharp map of a planet takes 116 times the published time, the scaling Willems found in 2018.",
       ],
       testing: [
@@ -136,19 +137,21 @@ const en = {
         "Biochar and water, in 55 studies an earlier synthesis never saw: about +47% plant-available water in coarse soils, +30% in medium, +15% in fine.",
         "A published equation with lignin, ash and kiln temperature cut the feedstock error from 17% to 11% on 26 feedstocks held out.",
       ],
-      testing: ["Goren-SPAC, water's path from soil through the plant to the air: its first test is frozen; no result yet."],
+      testing: [],
       limits: [
+        "Goren-SPMO, a soil law that remembers its wet and dry path. Taught: following a path closely is not knowing the next one. It tracked spring and summer five times better than the plain curve, then missed the autumn (error 0.047 against 0.044).",
         "Reading soil carbon by its light outside the USA: 0.69 and 0.70 agreement where 0.80 was needed. Taught: it needs local samples, and 50 are not yet enough.",
         "Goren-Char is checked on laboratory series only; its 100-year value cannot be checked yet.",
       ],
-      next: ["Goren-Char on new incubations, frozen before the data. The Goren-SPAC result, published whatever it shows."],
+      next: ["Goren-Char on new incubations, frozen before the data."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "15 tests run · 4 passed · 11 failed, all kept", href: `${G}/research` },
+      record: { line: "16 tests run · 4 passed · 12 failed · 1 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
         { kind: "tool", label: "Food at your price", line: "Type a food and the price you can pay", href: G },
         { kind: "record", label: "Research record", line: "Check the ledger in your browser", href: `${G}/research` },
         { kind: "note", label: "Goren-Char technical note", line: "Method, result and limits", href: `${G}/research/data/GOREN-CHAR.md` },
+        { kind: "note", label: "Goren-SPMO technical note", line: "A failed test: method, result, lesson", href: `${G}/research/data/GOREN-SPMO.md` },
         { kind: "data", label: "Ledger", line: "Every frozen method and result, hashed", href: `${G}/research/data/ledger.jsonl` },
         { kind: "data", label: "Goren-Char results", line: "The 75 held-out series, as JSON", href: `${G}/research/data/results/g17.json` },
       ],
@@ -256,7 +259,7 @@ const ja: typeof en = {
       shown: [
         "火星の60日間・12点のノイズを含む位置から重力の逆二乗則を発見：最大3つの法則の族から選び10回中10回（より広いライブラリを使う専門家の方法は5回、弱形式 SINDy は0回）。10年先の火星を 0.0023 AU の誤差で予測。",
         "天王星の観測だけ（1781〜1846年）から海王星を推定。29.1 AU（実際は 30.0）、発見時の位置から 2.9°。",
-        "恒星間天体を、最初の10日間の観測から読む：オウムアムア、ボリソフ、3I/ATLAS の到来速度を 1.9〜7.3% の誤差で。",
+        "恒星間天体を、JPL の軌道から取りノイズを加えた10日間の位置から読む：オウムアムア、ボリソフ、3I/ATLAS の到来速度を 1.9〜7.3% の誤差で。",
         "太陽の重力レンズを厳密な波動光学で検証：惑星の精細な地図には公表値の116倍の時間がかかる。Willems が2018年に示したスケーリングです。",
       ],
       testing: [
@@ -323,19 +326,21 @@ const ja: typeof en = {
         "バイオ炭と水：以前の統合研究が含まなかった55本の研究で、植物が使える水は粗い土で約 +47%、中間の土で +30%、細かい土で +15%。",
         "リグニン・灰分・炭化温度を使う公開の式で、除外した26種の原料の誤差が 17% から 11% に。",
       ],
-      testing: ["Goren-SPAC（土から植物を通って大気へ向かう水の経路）：最初のテストを固定済み、結果はまだありません。"],
+      testing: [],
       limits: [
+        "Goren-SPMO（乾湿の履歴を記憶する土の法則）。学んだこと：たどった道を正確に覚えても、次の道がわかるわけではない。春と夏は標準的な曲線の5倍正確でしたが、秋は外れました（誤差 0.047、標準的な曲線は 0.044）。",
         "米国外で光から土壌炭素を読む：一致度 0.69 と 0.70（基準は 0.80）。学んだこと：現地の試料が必要で、50点ではまだ足りない。",
         "Goren-Char の検証は実験室の系列のみ。100年後の値はまだ確かめられません。",
       ],
-      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。Goren-SPAC の結果は、内容にかかわらず公開します。"],
+      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト15件 · 合格 4 · 不合格 11、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト16件 · 合格 4 · 不合格 12 · 未実行 1、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
         { kind: "tool", label: "払える価格で食を探す", line: "食べ物と払える価格を入力", href: `${G}/ja` },
         { kind: "record", label: "研究の記録", line: "記録簿をブラウザで検証", href: `${G}/ja/research` },
         { kind: "note", label: "Goren-Char 技術ノート（英語）", line: "方法、結果、限界", href: `${G}/research/data/GOREN-CHAR.md` },
+        { kind: "note", label: "Goren-SPMO 技術ノート（英語）", line: "不合格のテスト：方法、結果、学んだこと", href: `${G}/research/data/GOREN-SPMO.md` },
         { kind: "data", label: "記録簿", line: "固定した方法と結果、すべてハッシュ付き", href: `${G}/research/data/ledger.jsonl` },
         { kind: "data", label: "Goren-Char の結果", line: "除外した75系列（JSON）", href: `${G}/research/data/results/g17.json` },
       ],

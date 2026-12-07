@@ -97,11 +97,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             {project.facts.map((f) => (
               <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-hairline-strong py-4">
                 <dt className="mono text-ink-2">{f.label}</dt>
-                <dd className="text-right text-lg font-medium tracking-[-0.01em] tabular-nums">{f.value}</dd>
+                <dd className="shrink-0 whitespace-nowrap text-right text-lg font-medium tracking-[-0.01em] tabular-nums">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mono mt-4 text-ink-2/80">Counted from the production source code.</p>
+          <p className="mono mt-4 text-ink-2/80">From the production code and each system's public test record.</p>
         </Reveal>
       </section>
 

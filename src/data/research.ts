@@ -36,7 +36,7 @@ export const RESEARCH = {
     rows: [
       ["Mars, 12 noisy positions over 60 days: find the law, predict 10 years ahead", "Inverse-square law recovered; 0.0023 AU off after 10 years", "passed"],
       ["Jupiter, never observed, from the law learned on Mars", "0.062 AU off after 10 years", "passed"],
-      ["Neptune, from Uranus alone (1781 to 1846)", "Found 2.9° from Neptune, the night it was discovered", "passed"],
+      ["Neptune, from Uranus alone (1781 to 1846)", "Recovered 2.9° from Neptune, the night it was discovered", "passed"],
       ["Mercury: a missing planet, or a law to correct?", "A law: 42.71″ a century, against Einstein's 42.98″. The data already contain relativity", "passed"],
       ["Three visitors from other stars, from ten days", "Borisov 44% off; the next version passed, not blind for Borisov", "failed-then-passed"],
       ["Planets around other stars, from their wobble", "Failed on 55 Cancri; new tests written before new data", "retesting"],
@@ -94,9 +94,9 @@ export const RESEARCH = {
       open: "未実施",
     } as Record<Status, string>,
     rows: [
-      ["火星の60日間・12点のノイズを含む観測から法則を見つけ、10年先を予測", "逆二乗則を再発見。10年後の誤差は 0.0023 AU", "passed"],
+      ["火星の60日間・ノイズを加えた12点の位置から法則を見つけ、10年先を予測", "逆二乗則を再発見。10年後の誤差は 0.0023 AU", "passed"],
       ["火星で学んだ法則で、観測していない木星を予測", "10年後の誤差は 0.062 AU", "passed"],
-      ["天王星の観測だけ（1781〜1846年）から海王星を推定", "発見された夜の海王星から 2.9° の位置", "passed"],
+      ["天王星の位置だけ（1781〜1846年）から海王星を推定", "発見された夜の海王星から 2.9° の位置", "passed"],
       ["水星：見えない惑星か、それとも法則の修正か", "法則の修正。1世紀あたり 42.71″（アインシュタインの値は 42.98″）。入力データにはすでに相対論が含まれています", "passed"],
       ["恒星間天体3つを、最初の10日間から読み解く", "ボリソフで 44% の誤差。次の版は合格（ボリソフについては事後の検証）", "failed-then-passed"],
       ["恒星のふらつきから、ほかの恒星の惑星を見つける", "かに座55番星で不合格。新しいデータの前に新しいテストを記述", "retesting"],

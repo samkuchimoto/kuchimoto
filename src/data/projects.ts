@@ -51,8 +51,8 @@ const ALL_PROJECTS: Project[] = [
     architecture: [
       "People state the principles: conservation, symmetry, simplicity. From a few observations, the model infers the law those principles allow, with its uncertainty.",
       "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs.",
-      "Tested on known physics first: Neptune found from Uranus alone, 2.9° from where it was the night it was found; Jupiter, never seen, predicted 10 years ahead to 0.062 AU. These test the method; they are not discoveries.",
-      "Visitors from other stars: from their first ten nights of sightings, the arrival speed and direction of 'Oumuamua, Borisov and 3I/ATLAS, within 1.9% to 7.3% of JPL's orbits. The first version failed on Borisov, and the failure stays on the record.",
+      "Tested on known physics first: Neptune recovered from Uranus alone, 2.9° from where it was the night it was found; Jupiter, never seen, predicted 10 years ahead to 0.062 AU. These test the method; they are not discoveries.",
+      "Visitors from other stars: from ten days of positions taken from JPL's orbits, one a day with noise added, the arrival speed of 'Oumuamua, Borisov and 3I/ATLAS within 1.9% to 7.3%. Real nights at a telescope are sparser; not yet tested. The first version failed on Borisov, and the failure stays on the record.",
       "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
       "Star sizes from light and law: 2.1% on 153 stars, with nothing fitted to measured sizes. Interferometry needs 1%; not reached, and on the record.",
       "Runs on any computer: Python with NumPy and SciPy for the model, plain JavaScript in the browser for the site. No GPU, no paid service.",
@@ -96,7 +96,7 @@ const ALL_PROJECTS: Project[] = [
     facts: [
       { label: "Jobs at a loss, engine vs best price list (simulated)", value: "6.1% vs 13.2%" },
       { label: "Driving a weekday, planner vs dispatcher (seeded)", value: "129 vs 232 km" },
-      { label: "Tests run, failures kept", value: "12" },
+      { label: "Tests run, failures kept", value: "14" },
       { label: "Real jobs measured", value: "0" },
     ],
   },
@@ -106,10 +106,10 @@ const ALL_PROJECTS: Project[] = [
     name: "Ittsui Works",
     domain: "ittsuiworks.com",
     url: "https://ittsuiworks.com",
-    category: ["Physical AI", "Trade-Work Models", "US & Japan"],
+    category: ["Physical AI", "Robot Control", "Energy-Bounded"],
     summary:
-      "Computational models of physical trade work: electrical, HVAC, data centers, marine and robot support. Describe a job and get its duration, cost, risk and the hours that stay human, as distributions, from a model tested in public, failures included.",
-    short: "Physical AI is here. This is the human response: models of trade work, tested in public.",
+      "HDPH-SE3 sits between a robot's AI and its motors. Its job: whatever the AI asks, the robot never releases energy it has not stored. Every mark is frozen before the run, and failures are shown.",
+    short: "Energy-bounded control for robots in contact: whatever the AI asks, no energy it has not stored.",
     filters: ["B2B"],
     image: {
       src: "/images/projects/ittsui-works.jpg",
@@ -118,21 +118,21 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/ittsui-works.jpg",
     challenge:
-      "Physical AI is here. This is the human response. Data centers, robots and industrial facilities are built and kept running by hand, and nobody can say in advance how long that work takes, what it costs, or which hours stay human.",
+      "Physical AI is here. This is the human response. Robots now work in contact with parts and people, in assembly, insertion and the upkeep of plants and data centres, under an AI that can be wrong.",
     architecture: [
-      "Task models: a job becomes tasks with durations as distributions, crews, access and risk, and the hours that stay human by capability.",
-      "Tested first on 151 real projects (a public research library): 0 of 5 marks passed. A simpler calibrated index won. Lesson: most activities finish exactly on time and short tasks overrun most.",
-      "Simulated worlds, pre-registered before the run: 6 of 12 passed; two marks sit below the noise floor and cannot pass.",
-      "A protocol for real jobs fixed before any data, and an API with its schema.",
-      "A capability map of 45 trade tasks, each with its source and confidence.",
+      "HDPH-SE3 sits between a robot's AI and its motors: whatever the AI asks, the robot never releases energy it has not stored.",
+      "Day 0, every mark frozen before any run: 6 of 8 pass marks met in recorded simulation of a Franka FR3 arm.",
+      "Energy balance held in 50 of 50 runs through a sudden loss of contact; top speed after it 0.15 m/s, against a mark of 0.5. Unknown load and sensor bias: final error 0.54 mm against 7.19 mm.",
+      "Failed and shown: a stricter energy check found a tiny excess in 4 of 50 runs, each at a joint torque limit; step time 3.13 ms against a 0.30 ms mark. No hardware test yet.",
+      "Earlier work, kept: models of trade work, tested on 151 real projects: 0 of 5 marks passed. Lesson: most activities finish exactly on time and short tasks overrun most.",
       "English and Japanese from one content model.",
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Neon Postgres", "node:test"],
     facts: [
-      { label: "Real projects tested", value: "151" },
-      { label: "Marks passed on them", value: "0 of 5" },
-      { label: "Tests passed overall", value: "6 of 17" },
-      { label: "Trade tasks mapped, with sources", value: "45" },
+      { label: "Day 0 marks met, frozen before the run (simulation)", value: "6 of 8" },
+      { label: "Final error with an unknown load (7.19 mm before)", value: "0.54 mm" },
+      { label: "Hardware tests so far", value: "0" },
+      { label: "Earlier trade-work model, marks passed on 151 real projects", value: "0 of 5" },
     ],
   },
   {
@@ -175,10 +175,10 @@ const ALL_PROJECTS: Project[] = [
     name: "Goren Harvest",
     domain: "gorenharvest.com",
     url: "https://gorenharvest.com",
-    category: ["Food Affordability", "Plain-Language Search", "Privacy by Design"],
+    category: ["Soil & Carbon Models", "Food Affordability", "Privacy by Design"],
     summary:
-      "A food platform built around one question: what can I get at the price I can pay? Anyone types a food and a price, such as \"bread under ¥300\", and sees what sellers nearby have; sellers see what people nearby can pay.",
-    short: "Type a food and the price you can pay; see what fits nearby.",
+      "Models of soil, carbon and water built from published trials, beside a food platform built on one question: what can I get at the price I can pay? Anyone types a food and a price, such as \"bread under ¥300\", and sees what sellers nearby have.",
+    short: "Models of soil, carbon and water from published trials, and food at the price you can pay.",
     filters: ["Platforms", "Commerce"],
     image: {
       src: "/images/projects/goren-harvest.jpg",
@@ -189,6 +189,9 @@ const ALL_PROJECTS: Project[] = [
     challenge:
       "Many people cannot afford good food, while good food is thrown away nearby. One box answers at once: say the food and the price you can pay, see what fits, and let the sellers nearby see that price.",
     architecture: [
+      "Goren-Char v1, frozen before the run: on 75 laboratory series it never saw, a typical miss of 18% on biochar carbon loss, against 24% for the best published law, with no bias. All 3 marks passed.",
+      "Goren-SPMO, a soil law that remembers its wet and dry path, failed: error 0.047 against 0.044 for the plain curve. Taught: following a path closely is not knowing the next one.",
+      "Every test frozen and hashed in a public ledger before its data: 16 run, 4 passed, 12 failed, 1 blocked, all kept.",
       "Plain matching, not an AI wrapper: a food is found by its words in English and Japanese, longest match first, with the same code on the server and in the page, so it runs offline.",
       "A price read from the sentence in either order and in local currency (\"¥300\", \"THB 100\", \"50 THB\").",
       "Each ask kept as anonymous research: the food, the price, the place rounded to about a kilometre and the time; no name, email or IP address.",
@@ -197,10 +200,10 @@ const ALL_PROJECTS: Project[] = [
     ],
     stack: ["Vite 7", "React 19", "TypeScript", "Tailwind CSS 4", "Framer Motion", "Neon serverless", "Stripe API", "Nodemailer"],
     facts: [
-      { label: "Languages", value: "2" },
-      { label: "Place kept", value: "~1 km" },
-      { label: "Name, email, IP kept", value: "None" },
-      { label: "API functions", value: "6" },
+      { label: "Goren-Char's typical miss, 75 held-out series (best published law 24%)", value: "18%" },
+      { label: "Place kept per search", value: "~1 km" },
+      { label: "Name, email, IP per search", value: "None" },
+      { label: "Research tests run, failures kept", value: "16" },
     ],
   },
   {
