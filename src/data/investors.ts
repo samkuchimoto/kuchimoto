@@ -5,7 +5,7 @@
 //
 // Every figure below was checked on 7 Dec 2026 against the venture's own published record (origin/main and the live site):
 //   Manakael      manakael.com (ledger model/ledger, /challenges, /papers), origin/main 4ec6a90
-//   Halo          halohappyhomes.com/technology/record (src/lib/estimator/record.ts, public/record/R6b-run.json), 094d27a
+//   Halo          halohappyhomes.com/technology/record (src/lib/estimator/record.ts, public/record/R6c-run.json, X1-run.json), fa65185
 //   Goren Harvest gorenharvest.com/research (research/ledger.jsonl, src/research/content.ts, GOREN-CHAR.md), 220351e
 //   Ittsui Works  ittsuiworks.com (src/content/hdph-site.ts, src/lib/hdph/day0.json, /tests), ff1e9f8
 // Ittsui Works: never name the kernel's private mechanisms; say "energy-bounded", never "certified".
@@ -103,19 +103,20 @@ const en = {
       shown: [
         "Learning from 60 finished jobs: work done within the planned time rose from 39% to 80%; the median time error fell from 24% to 13% (simulated).",
         "Day plans against a dispatcher: 232 to 129 km of driving and 243 to 11 minutes late, a weekday (simulated).",
+        "Test R6c, frozen and hashed before it ran: 3 of 3 marks. Engine 1.2's size term cut sites priced at a loss to 2.2% to 2.6%, against 3.0% learning nothing and 3.1% to 3.3% for engine 1.1 (simulated).",
         "In production: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
       testing: ["Every real job stores the engine's frozen prediction beside what happened. Real jobs measured so far: 0."],
       limits: [
-        "Test R6b, frozen and hashed before it ran: 3 of 4 marks. With 20 to 50 past sites, learning priced more jobs at a loss than learning nothing (3.3% to 3.4% against 2.8%). Taught: the error grows with the size of the job.",
+        "Test X1, frozen with R6c: engine 1.2, unchanged, on 151 real projects from another field. It beat 1.1, but once it learned from a project's first activities it priced 76% to 85% of the rest at a loss, against 15% to 16% for the plan as it stands. 1.2 is not live.",
         "Against production rates fitted on 1,000 sites: a tie, 3.0% against 3.1% of jobs at a loss.",
       ],
-      next: ["Engine 1.2 with a size term, pre-registered as R6c before it runs; then the first company running real jobs on Halo."],
+      next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1)."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "12 tests run · 4 passed · 1 tie · 4 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "14 tests run · 5 passed · 1 tie · 5 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
-        { kind: "tool", label: "Latest test, rerun", line: "R6b, recomputed in your browser", href: `${H}/technology#latest` },
+        { kind: "tool", label: "Latest tests, rerun", line: "R6c recomputed in your browser, beside X1", href: `${H}/technology#latest` },
         { kind: "tool", label: "Tender intelligence", line: "Open EU tenders, read lot by lot and costed", href: `${H}/tenders` },
         { kind: "api", label: "API v1", line: "7 endpoints, OpenAPI 3.1, free preview", href: `${H}/developers` },
         { kind: "record", label: "Test record", line: "Every test, its mark and its result", href: `${H}/technology/record` },
@@ -191,8 +192,8 @@ const en = {
       body: "Each venture writes its main tests and pass marks before the data is seen, freezes them with a hash and keeps every failure on the record. A test not fixed in advance is labelled as such.",
     },
     {
-      title: "Lessons that travel",
-      body: "Halo's pricing engine and Ittsui Works' earlier task model failed on the same thing: errors that grow with the size of the task. That finding now shapes the next version of both.",
+      title: "Transfer, tested once",
+      body: "Halo's engine 1.2 ran once, unchanged, on the 151 real projects of Ittsui Works' benchmark (OR&S DSLIB, Ghent University; test X1, fixed and hashed before it ran). It beat Halo's earlier engine at every point, and the plan as it stands only before a project began. No method has yet carried from one venture to another.",
     },
     {
       title: "Separate engines",
@@ -289,19 +290,20 @@ const ja: typeof en = {
       shown: [
         "完了した60件の仕事から学習：予定時間内に終わる仕事が 39% から 80% に、所要時間の誤差の中央値が 24% から 13% に（シミュレーション）。",
         "配車担当者との比較：平日の移動 232 km → 129 km、遅れ 243 分 → 11 分（シミュレーション）。",
+        "実行前に固定しハッシュで記録したテスト R6c：3つの基準すべてに合格。エンジン 1.2 の大きさの項で、赤字の現場は 2.2〜2.6% に。学習しない場合は 3.0%、エンジン 1.1 は 3.1〜3.3%（シミュレーション）。",
         "本番稼働中：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
       testing: ["実際の仕事ごとに、固定した予測と実績を並べて保存します。これまでに測定した実際の仕事：0件。"],
       limits: [
-        "実行前に固定しハッシュで記録したテスト R6b：4つの基準のうち3つに合格。過去の現場が20〜50件では、学習した方が学習しない場合より赤字の仕事が多かった（3.3〜3.4% 対 2.8%）。学んだこと：誤差は仕事の大きさとともに増える。",
+        "R6c と同時に固定したテスト X1：エンジン 1.2 を設定を変えずに、別の分野の実プロジェクト151件で実行。1.1 には勝ったものの、プロジェクトの最初の作業から学ぶと、残りの作業の 76〜85% が赤字に（計画そのままでは 15〜16%）。1.2 は本番では使っていません。",
         "1,000現場で当てはめた標準作業量との比較：引き分け（赤字の仕事 3.0% 対 3.1%）。",
       ],
-      next: ["大きさの項を加えたエンジン 1.2 を、R6c として実行前に事前登録。その後、実際の仕事を Halo で回す最初の会社。"],
+      next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト12件 · 合格 4 · 引き分け 1 · 不合格 4（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト14件 · 合格 5 · 引き分け 1 · 不合格 5（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
-        { kind: "tool", label: "最新のテストを再実行（英語）", line: "R6b をブラウザで再計算", href: `${H}/technology#latest` },
+        { kind: "tool", label: "最新のテストを再実行（英語）", line: "R6c をブラウザで再計算、X1 も併記", href: `${H}/technology#latest` },
         { kind: "tool", label: "入札情報（英語）", line: "EUの公共入札をロットごとに読み、費用を算定", href: `${H}/tenders` },
         { kind: "api", label: "API v1（英語）", line: "7つのエンドポイント、OpenAPI 3.1、無料プレビュー", href: `${H}/developers` },
         { kind: "record", label: "テスト記録（英語）", line: "各テストの基準と結果", href: `${H}/technology/record` },
@@ -377,8 +379,8 @@ const ja: typeof en = {
       body: "各事業は、データを見る前に主要なテストと合格基準を書き、ハッシュで固定し、失敗もすべて記録に残します。事前に固定しなかったテストは、その旨を明記します。",
     },
     {
-      title: "教訓は事業を越える",
-      body: "Halo の価格エンジンと Ittsui Works の以前のタスクモデルは、同じ点で失敗しました。仕事の大きさとともに増える誤差です。その発見が、両方の次の版を形づくっています。",
+      title: "事業間の移転、一度だけ検証",
+      body: "Halo のエンジン 1.2 を、設定を変えずに、Ittsui Works のベンチマークで使った実プロジェクト151件（ゲント大学 OR&S DSLIB）で一度だけ実行しました（テスト X1、実行前に固定しハッシュで記録）。Halo の以前のエンジンにはすべての時点で勝ち、計画そのままには着手前にだけ勝ちました。事業から事業へ移転した方法は、まだありません。",
     },
     {
       title: "エンジンは別々",
