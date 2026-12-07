@@ -46,6 +46,12 @@ export const RESEARCH = {
       ["The Sun's lens: Earth twins of 164 Sun-like stars, 200 to 10 km", "In the published model, 100 km for all 164 with one spacecraft. Corrected for a continuous surface (as Willems found in 2018): 3 of 164. With the Sun's own light from 650 AU: none", "mixed"],
     ] as [string, string, Status][],
     note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
+    physicalTitle: "The same method, on physical work.",
+    physical: [
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · the pricing engine", line: "Version 1.1, frozen and hashed before it ran: 3 of 4 marks passed. Learning from 20 to 50 jobs still lost money on more jobs than not learning." },
+      { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · models of trade work", line: "151 real projects: 0 of 5 marks passed. A simpler calibrated index won." },
+    ] as ResearchNote[],
+    physicalFoot: "Both failures point to the same next step: errors that depend on the size of the task.",
     shownTitle: "What is shown, and what is not.",
     shown: [
       ["Shown", "Laws recovered from a few observations of known physics. Published models reproduced within 0.7%, then applied star by star. Star sizes to 2.1%, with nothing fitted."],
@@ -100,6 +106,12 @@ export const RESEARCH = {
       ["太陽のレンズ：太陽型星 164 個の地球型惑星を 200〜10 km で", "公表モデルでは、探査機1機で 100 km を 164 個すべてに。連続した地表として補正すると（Willems 2018 と同じ結果）164 個中 3 個。650 AU から太陽自身の光を含めると 0 個", "mixed"],
     ] as [string, string, Status][],
     note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
+    physicalTitle: "同じ方法を、現場の仕事に。",
+    physical: [
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · 価格エンジン", line: "バージョン 1.1 を実行前に固定し、ハッシュで記録。4つの基準のうち3つに合格。20〜50件の実績から学ぶと、学ばない場合より赤字の仕事がまだ多い結果に。" },
+      { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · 現場作業のモデル", line: "実在する 151 件のプロジェクト：5つの基準はすべて不合格。より単純な補正済みの指標が勝ちました。" },
+    ] as ResearchNote[],
+    physicalFoot: "どちらの失敗も、同じ次の一歩を示しています。作業の大きさによって変わる誤差です。",
     shownTitle: "示されたこと、まだのこと。",
     shown: [
       ["示されたこと", "既知の物理について、わずかな観測から法則を再発見。公表モデルを 0.7% 以内で再現し、恒星ごとに適用。恒星の大きさを 2.1% で（測定値への当てはめなし）。"],

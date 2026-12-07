@@ -84,6 +84,33 @@ export function Research({ lang = "en" }: { lang?: Lang }) {
         <p className="mt-6 max-w-[70ch] text-ink-2">{t.note}</p>
       </section>
 
+      {/* Halo and Ittsui Works, tested the same way (outside review, 7 Dec 2026: one computational portfolio). */}
+      <section className="container-k pt-24 sm:pt-32" aria-labelledby="physical-title">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h2 id="physical-title" className="display display-lg">
+              {t.physicalTitle}
+            </h2>
+          </Reveal>
+          <Reveal className="lg:col-span-7" delay={0.05}>
+            <ul className="border-t border-hairline-strong">
+              {t.physical.map((n) => (
+                <li key={n.href} className="border-b border-hairline-strong">
+                  <a href={n.href} target="_blank" rel="noopener" className="group flex items-start justify-between gap-6 py-5">
+                    <span>
+                      <span className="block font-medium group-hover:underline">{n.title}</span>
+                      <span className="mt-1 block text-ink-2">{n.line}</span>
+                    </span>
+                    <Arrow className="mt-1.5 h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mono mt-5 text-ink-2">{t.physicalFoot}</p>
+          </Reveal>
+        </div>
+      </section>
+
       <section className="container-k pt-24 sm:pt-32" aria-labelledby="shown-title">
         <Reveal>
           <h2 id="shown-title" className="display display-lg">
