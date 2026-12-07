@@ -60,7 +60,7 @@ const ALL_PROJECTS: Project[] = [
     stack: ["Python", "NumPy & SciPy", "JPL Horizons data", "Vanilla JS modules", "Custom bundler & pre-renderer", "node:test"],
     facts: [
       { label: "Neptune, recovered from Uranus alone", value: "2.9°" },
-      { label: "Gravity's law, from 60 days of Mars", value: "−1.995" },
+      { label: "Gravity's law, from 12 noisy positions of Mars over 60 days", value: "−1.995" },
       { label: "Jupiter, never seen, 10 years ahead", value: "0.062 AU" },
       { label: "Visitors from other stars, read", value: "3" },
     ],
