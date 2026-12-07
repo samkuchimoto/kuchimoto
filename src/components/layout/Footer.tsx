@@ -28,6 +28,7 @@ const SITEMAP: Record<Lang, Column[]> = {
     {
       title: "Company",
       links: [
+        { href: "/investors", label: "Investors" },
         { href: "/partners", label: "Partners" },
         { href: "/legal", label: "Legal & Privacy" },
       ],
@@ -60,6 +61,7 @@ const SITEMAP: Record<Lang, Column[]> = {
       title: "企業情報",
       links: [
         { href: "/ja/company", label: "会社概要" },
+        { href: "/ja/investors", label: "投資家情報" },
         { href: "/ja/partners", label: "パートナー" },
         { href: "/ja/legal", label: JA_UI.legal },
       ],

@@ -23,6 +23,7 @@ export const JA_NAV = [
   { href: "/ja/studio", label: "エンジニアリング" },
   { href: "/ja/consulting", label: "コンサルティング" },
   { href: "/ja/work", label: "実績", count: WORK_COUNT },
+  { href: "/ja/investors", label: "投資家情報" },
   { href: "/ja/contact", label: "お問い合わせ" },
 ] as const;
 

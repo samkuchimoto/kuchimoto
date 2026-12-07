@@ -10,6 +10,11 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-07",
+    en: { category: "Investors", title: "Investors: the four ventures, their live tools, APIs and public test records, in one place.", href: "/investors" },
+    ja: { category: "投資家情報", title: "投資家情報：4つの事業の公開ツール、API、検証記録をひとつのページに。", href: "/ja/investors" },
+  },
+  {
     date: "2026-12-04",
     en: { category: "Firm", title: "Practice II is now Advanced Engineering: computational models, complex systems and AI.", href: "/studio" },
     ja: { category: "会社", title: "Practice II は先端エンジニアリングになりました。計算モデル、複雑なシステム、AI に取り組みます。", href: "/ja/studio" },
