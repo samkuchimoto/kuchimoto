@@ -89,7 +89,7 @@ const ALL_PROJECTS: Project[] = [
       "Price and risk: the price that keeps a chosen margin unless the job runs past its 80th-percentile time, the exact chance of a loss at any price, the expected cost of return visits, and a year of a contract by simulation.",
       "Learning: each company's finished jobs correct the engine, only where jobs left out show the correction helps (empirical Bayes with a leave-one-out gate).",
       "Day plans: people, skills, time windows and travel in one search. Against a dispatcher on 30 seeded days: 232 to 129 km of driving and 243 to 11 minutes late a weekday.",
-      "Every test on a public record with its mark, ties and failures included. Test R6b, frozen and hashed before it ran, failed one of four marks; what it taught is the next version.",
+      "Every test on a public record with its mark, ties and failures included. Version 1.2, frozen and hashed before it ran, passed 3 of 3 marks in simulation (R6c) and 1 of 2 on 151 real projects (X1), so pricing stays on 1.1.",
       "An API (OpenAPI 3.1) for estimates, contract risk, day plans and public tenders, read and costed.",
     ],
     stack: ["TypeScript", "Next.js 16", "Neon Postgres", "OpenAPI 3.1", "node:test", "Vercel Cron"],

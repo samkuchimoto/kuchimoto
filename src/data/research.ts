@@ -48,10 +48,10 @@ export const RESEARCH = {
     note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
     physicalTitle: "The same method, on physical work.",
     physical: [
-      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · the pricing engine", line: "Version 1.1, frozen and hashed before it ran: 3 of 4 marks passed. Learning from 20 to 50 jobs still lost money on more jobs than not learning." },
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · the pricing engine", line: "Version 1.2, frozen and hashed before it ran: 3 of 3 marks passed in simulation. Run unchanged on the 151 real projects below: 1 of 2 marks." },
       { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · models of trade work", line: "151 real projects: 0 of 5 marks passed. A simpler calibrated index won." },
     ] as ResearchNote[],
-    physicalFoot: "Both failures point to the same next step: errors that depend on the size of the task.",
+    physicalFoot: "One method crossed from one to the other once, as a test fixed in advance. It beat Halo's earlier engine at every point, and the plan as it stands only before a project began. Nothing has carried across yet.",
     shownTitle: "What is shown, and what is not.",
     shown: [
       ["Shown", "Laws recovered from a few observations of known physics. Published models reproduced within 0.7%, then applied star by star. Star sizes to 2.1%, with nothing fitted."],
@@ -108,10 +108,10 @@ export const RESEARCH = {
     note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
     physicalTitle: "同じ方法を、現場の仕事に。",
     physical: [
-      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · 価格エンジン", line: "バージョン 1.1 を実行前に固定し、ハッシュで記録。4つの基準のうち3つに合格。20〜50件の実績から学ぶと、学ばない場合より赤字の仕事がまだ多い結果に。" },
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · 価格エンジン", line: "バージョン 1.2 を実行前に固定し、ハッシュで記録。シミュレーションで3つの基準すべてに合格。下の実在する 151 件のプロジェクトで設定を変えずに実行：2つのうち1つに合格。" },
       { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · 現場作業のモデル", line: "実在する 151 件のプロジェクト：5つの基準はすべて不合格。より単純な補正済みの指標が勝ちました。" },
     ] as ResearchNote[],
-    physicalFoot: "どちらの失敗も、同じ次の一歩を示しています。作業の大きさによって変わる誤差です。",
+    physicalFoot: "一方の方法を、事前に固定したテストとして一度だけもう一方に適用しました。Halo の以前のエンジンにはすべての時点で勝ち、計画そのままには着手前にだけ勝ちました。事業を越えて受け継がれたものは、まだありません。",
     shownTitle: "示されたこと、まだのこと。",
     shown: [
       ["示されたこと", "既知の物理について、わずかな観測から法則を再発見。公表モデルを 0.7% 以内で再現し、恒星ごとに適用。恒星の大きさを 2.1% で（測定値への当てはめなし）。"],
