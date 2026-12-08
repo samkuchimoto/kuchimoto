@@ -36,7 +36,8 @@ correspondence without his explicit authorization.
 - **Claims are earned by evidence.** No leadership claim about Kuchimoto or a venture, in any language (the check lists
   the phrases), and a "better than" claim only beside the record test that shows it. No competitive claim about a
   venture until its own record shows it. Halo's B1 (8 Dec 2026) trails PyVRP (4.13% longer on average) and is ahead of
-  OR-Tools (1.4% shorter in total), on standard instances: never round it to "beats" or "matches". X2 has no result yet.
+  OR-Tools (1.4% shorter in total), on standard instances: never round it to "beats" or "matches". X2 (8 Dec 2026, 14,638 real
+  repairs) failed all four marks: shown as a published failure, never softened.
 - **Enforced:** `npm run check:directive` (scripts/check-directive.mjs) scans every tracked text file; the founder's
   pre-push hook runs it and refuses the push if it fails. Loosening a rule needs his explicit authorization; adding one
   needs none. Run it with `--built` after a build to scan the rendered pages too.

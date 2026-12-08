@@ -1,7 +1,7 @@
 // The portfolio (8 Dec 2026, the founder's institutional directive; see CLAUDE.md). Each shown venture carries its own
 // founder-approved mission, from that venture's repository CLAUDE.md, in public wording (no internal level), never shown
 // as a result. "facts" and "architecture" hold only what the venture's public record shows (checked 8 Dec 2026:
-// manakael b5f8a01, peah 8362c29, ittsuiworks 61b5c32, Halo 4712811 and its /api/record, B1 added 8 Dec). The ones in HIDDEN are kept, not shown.
+// manakael b5f8a01, peah 8362c29, ittsuiworks 61b5c32, Halo 17f97bb and its /api/record, B1 and X2 added 8 Dec). The ones in HIDDEN are kept, not shown.
 // Images and videos live at the paths given, so a new asset replaces the old one by keeping its file name.
 
 export type ProjectFilter = "Engineering" | "Platforms" | "B2B" | "Commerce" | "Mobile";
@@ -67,7 +67,7 @@ const ALL_PROJECTS: Project[] = [
       "Visitors from other stars: from ten days of positions taken from JPL's orbits, one a day with noise added, the arrival speed of 'Oumuamua, Borisov and 3I/ATLAS within 1.9% to 7.3%. Real nights at a telescope are sparser; not yet tested. The first version failed on Borisov, and the failure stays on the record.",
       "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
       "Star sizes from light and law: 2.1% on 153 stars, with nothing fitted to measured sizes. Interferometry needs 1%; not reached, and on the record.",
-      "Unseen or law, live with an API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
+      "Unseen or law, live with a public API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
     ],
     stack: ["Python", "NumPy & SciPy", "JPL Horizons data", "Vanilla JS modules", "Custom bundler & pre-renderer", "node:test"],
     facts: [
@@ -105,15 +105,16 @@ const ALL_PROJECTS: Project[] = [
       "Day plans: people, skills, time windows and travel in one search. Against a dispatcher on 30 seeded days: 232 to 129 km of driving and 243 to 11 minutes late a weekday.",
       "Benchmark B1, frozen before it ran: the day planner against PyVRP and Google OR-Tools on the 56 Solomon routing instances. Feasible on 56 of 56; routes 4.13% longer than PyVRP on average, never shorter on any instance; 1.4% shorter than OR-Tools in total, shorter on 31 of 56. Standard instances, not working days.",
       "Engines 1.2 and 1.3, each frozen and hashed before it ran, passed every mark in simulation (R6c, R6d) and failed against the plan on 151 real projects (X1, X1b). Taught: a project's overrun looks like a chance of a large overrun, not one factor for every activity. Pricing stays on 1.1.",
+      "Test X2, frozen before it ran: the live engine 1.1 on 70,356 real work orders it had never seen (City of Cincinnati fleet shop, 2008 to 2023); 14,638 repairs judged. At a loss: the shop's own estimates 11.0%, Halo 11.2%, LightGBM 9.5%. All four marks failed. Taught: more than half the repairs ended exactly on the estimate, so one factor for every job hurts; the next engine prices an overrun as a chance and a size.",
       "Infrastructure: an API (OpenAPI 3.1) for estimates, contract risk, day plans and public tenders, read and costed.",
-      "Where it runs: the marketplace, Halo Business and Halo Operations. Real jobs measured so far: 0.",
+      "Where it runs: the marketplace, Halo Business and Halo Operations. Jobs run on Halo and measured so far: 0.",
     ],
     stack: ["TypeScript", "Next.js 16", "Neon Postgres", "OpenAPI 3.1", "node:test", "Vercel Cron"],
     facts: [
       { label: "Jobs at a loss, engine vs best price list (simulated)", value: "6.1% vs 13.2%" },
       { label: "Driving a weekday, planner vs dispatcher (seeded)", value: "129 vs 232 km" },
-      { label: "Tests run, failures kept", value: "17" },
-      { label: "Real jobs measured", value: "0" },
+      { label: "Tests run, failures kept", value: "18" },
+      { label: "Jobs run on Halo, measured", value: "0" },
     ],
   },
   {
@@ -212,7 +213,7 @@ const ALL_PROJECTS: Project[] = [
     architecture: [
       "Goren-Char v1, Goren's first own model, frozen before the run: on 75 laboratory incubations it never saw, a typical miss of 18% on biochar carbon loss, against 24% for the best published law, with no bias. One test so far.",
       "Goren-SPMO v1, a soil law that remembers its wet and dry path, failed: error 0.047 against 0.044 for the plain curve. Taught: following a path closely is not knowing the next one.",
-      "Every test frozen and hashed in a public ledger before its data: 17 run, 4 passed, 13 failed, 1 blocked, all kept.",
+      "Every test frozen and hashed in a public ledger before its data: 17 run, 4 passed, 13 failed, 2 blocked, all kept.",
       "The field check reads grain, money and carbon against published trials.",
       "A food pilot, listings and reservations, stays live at gorenharvest.com/food. It does not define the company.",
     ],

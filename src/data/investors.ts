@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael b5f8a01 (ledger 37 results, 15 passed, 22 failed; H23 and H24 failed, H25 passed), Halo /api/record at
-// 4712811 (17 tests; B1 passed, X1b failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 1 blocked; G20 Goren-Path v1 failed), Ittsui 61b5c32
+// 17f97bb (18 tests; B1 passed, X2 failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 2 blocked: G18, G21; G20 Goren-Path v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -81,7 +81,7 @@ const en = {
       ],
       testing: [
         "Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far.",
-        "Unseen or law, live with an API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
+        "Unseen or law, live with a public API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
       ],
       limits: [
         "Star sizes to 1%, the bar interferometry sets: best 2.1% on 153 stars, with nothing fitted. Not reached.",
@@ -116,14 +116,15 @@ const en = {
         "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
         "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
-      testing: ["Every real job stores the engine's frozen prediction beside what happened. Real jobs measured so far: 0."],
+      testing: ["Every job run on Halo stores the engine's frozen prediction beside what happened. Jobs run on Halo and measured so far: 0."],
       limits: [
+        "Test X2, frozen and hashed before it ran: the live engine 1.1 on 70,356 real work orders it had never seen (City of Cincinnati fleet shop, 2008 to 2023, public domain), walking forward month by month; 14,638 repairs judged. At a loss: the shop's own estimates 11.0%, Halo 11.2%, gradient-boosted quantile regression (LightGBM) 9.5%. Halo's P80 contained 89.9%, too wide (the learner's 79.9%). All four marks failed. Taught: more than half the repairs ended exactly on the estimate, so one correction factor for every job hurts.",
         "Tests X1 and X1b, frozen before they ran: engines 1.2 and 1.3, unchanged, on 151 real projects from another field. Both beat 1.1; neither beat the plan as it stands once learning from a project's first activities (1.3: 21% and 30% of activities at a loss, against 16% and 15%). Taught: a project's overrun looks like a chance of a large overrun, not one factor for every activity. Neither is live.",
         "Against production rates fitted on 1,000 sites: a tie, 3.0% against 3.1% of jobs at a loss.",
       ],
-      next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). A next engine needs real data it has never seen."],
+      next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). The next engine prices an overrun as a chance and a size, tested on real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "17 tests run · 7 passed · 1 tie · 6 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "18 tests run · 7 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
         { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
@@ -154,7 +155,7 @@ const en = {
       ],
       next: ["Goren-Char on new incubations, frozen before the data."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "17 tests run · 4 passed · 13 failed · 1 blocked, all kept", href: `${G}/research` },
+      record: { line: "17 tests run · 4 passed · 13 failed · 2 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
         { kind: "tool", label: "Goren-Char v1, replayed", line: "The model on each of the 75 held-out incubations", href: `${G}/research#demo` },
@@ -276,7 +277,7 @@ const ja: typeof en = {
       ],
       testing: [
         "恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。",
-        "Unseen or law（API 付きで公開）：観測値が法則から外れたとき、見えない源で説明できるのか、法則を変えるべきかを判定し、誰でも確かめられる証明を示します。シミュレーションで検証：H24 は5つの予測のうち1つを僅差で外し、H25 は合格。",
+        "Unseen or law（公開 API 付き）：観測値が法則から外れたとき、見えない源で説明できるのか、法則を変えるべきかを判定し、誰でも確かめられる証明を示します。シミュレーションで検証：H24 は5つの予測のうち1つを僅差で外し、H25 は合格。",
       ],
       limits: [
         "干渉計が求める恒星の大きさ 1%：最良で153個の恒星に 2.1%（当てはめなし）。未達。",
@@ -311,14 +312,15 @@ const ja: typeof en = {
         "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
         "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
-      testing: ["実際の仕事ごとに、固定した予測と実績を並べて保存します。これまでに測定した実際の仕事：0件。"],
+      testing: ["Halo で行う仕事ごとに、固定した予測と実績を並べて保存します。Halo で行い測定した仕事：これまで0件。"],
       limits: [
+        "実行前に固定しハッシュで記録したテスト X2：本番のエンジン 1.1 を、使ったことのない実際の作業指示70,356件（シンシナティ市の車両整備工場、2008〜2023年、パブリックドメイン）で、月ごとに前へ進めて評価。判定した修理は14,638件。赤字の修理：工場自身の見積 11.0%、Halo 11.2%、勾配ブースティングの分位点回帰（LightGBM）9.5%。Halo の P80 に収まったのは 89.9% で、広すぎました（学習器は 79.9%）。4つの基準すべてで不合格。学んだこと：修理の半分以上は見積どおりに終わっていたため、すべての仕事に同じ補正係数をかけると悪くなる。",
         "実行前に固定したテスト X1 と X1b：エンジン 1.2 と 1.3 を設定を変えずに、別の分野の実プロジェクト151件で実行。どちらも 1.1 には勝ちましたが、プロジェクトの最初の作業から学ぶと、計画そのままには勝てませんでした（1.3：赤字の作業 21% と 30%、計画は 16% と 15%）。学んだこと：プロジェクトの超過は、すべての作業に同じ係数がかかるのではなく、大きな超過が起こる確率として現れる。どちらも本番では使っていません。",
         "1,000現場で当てはめた標準作業量との比較：引き分け（赤字の仕事 3.0% 対 3.1%）。",
       ],
-      next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンには、まだ使っていない実データが必要です。"],
+      next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンは、超過を確率と大きさとして値付けし、まだ使っていない実データで検証します。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト17件 · 合格 7 · 引き分け 1 · 不合格 6（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト18件 · 合格 7 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
         { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
@@ -349,7 +351,7 @@ const ja: typeof en = {
       ],
       next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト17件 · 合格 4 · 不合格 13 · 未実行 1、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト17件 · 合格 4 · 不合格 13 · 未実行 2、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
         { kind: "tool", label: "Goren-Char v1 の再生", line: "除外した75の培養試験それぞれでのモデル", href: `${G}/ja/research#demo` },

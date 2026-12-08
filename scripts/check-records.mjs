@@ -39,10 +39,14 @@ const probes = [
       const p = read("src/data/projects.ts").match(/before its data: (\d+) run, \d+ passed, \d+ failed, (\d+) blocked/);
       const i = read("src/data/investors.ts").match(/"(\d+) tests run · \d+ passed · \d+ failed · (\d+) blocked/);
       const r = read("src/data/research.ts").match(/"(\d+) tests run: \d+ passed, \d+ failed, (\d+) blocked/);
+      const ij = read("src/data/investors.ts").match(/"テスト(\d+)件 · 合格 \d+ · 不合格 \d+ · 未実行 (\d+)/);
+      const rj = read("src/data/research.ts").match(/line: "実施したテスト(\d+)件：合格\d+件、不合格\d+件、実行できず(\d+)件/);
       return [
         ["projects.ts", runBlocked(p)],
         ["investors.ts", runBlocked(i)],
         ["research.ts", runBlocked(r)],
+        ["investors.ts (ja)", runBlocked(ij)],
+        ["research.ts (ja)", runBlocked(rj)],
       ];
     },
   },
@@ -69,8 +73,8 @@ const probes = [
         ["projects.ts", totalOnly(read("src/data/projects.ts").match(/"Tests run, failures kept", value: "(\d+)"/))],
         ["investors.ts (en)", tally(inv.match(/"(\d+) tests run · (\d+) passed · \d+ tie · (\d+) failed/))],
         ["investors.ts (ja)", tally(inv.match(/"テスト(\d+)件 · 合格 (\d+) · 引き分け \d+ · 不合格 (\d+)/))],
-        ["research.ts (en)", totalOnly(res.match(/test record", line: "(\d+) tests run\./))],
-        ["research.ts (ja)", totalOnly(res.match(/line: "実施したテスト(\d+)件/))],
+        ["research.ts (en)", totalOnly(res.match(/Halo Happy Homes · test record", line: "(\d+) tests run\./))],
+        ["research.ts (ja)", totalOnly(res.match(/Halo Happy Homes · テストの記録", line: "実施したテスト(\d+)件/))],
       ];
     },
   },
