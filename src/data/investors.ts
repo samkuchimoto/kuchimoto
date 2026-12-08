@@ -99,6 +99,9 @@ const en = {
         { kind: "note", label: "Research notes", line: "Six notes, versioned, with their result files", href: `${M}/papers` },
         { kind: "note", label: "Note 5 · The Sun's lens and its starshade", line: "What a working shade needs, and what failed", href: `${M}/papers/sgl-starshade/v1` },
         { kind: "api", label: "Visitor API", line: "A visitor from other stars, read from 14 days, as JSON", href: `${M}/api/v1/csndo/visitor?id=v0&days=14` },
+        { kind: "tool", label: "Radiator designer", line: "A spacecraft radiator from physics, optimised for mass", href: `${M}/design` },
+        { kind: "tool", label: "Mission baseline", line: "Mass, power, thermal and launch for orbital compute, stations and outposts, computed", href: `${M}/build` },
+        { kind: "tool", label: "Claim check", line: "Power and mass claims against the best-case floor, with a public API", href: `${M}/claim` },
       ],
     },
     {
@@ -295,6 +298,9 @@ const ja: typeof en = {
         { kind: "note", label: "研究ノート（英語）", line: "版を重ねて公開、結果ファイル付きの6本", href: `${M}/papers` },
         { kind: "note", label: "ノート 5 · 太陽のレンズとスターシェード（英語）", line: "機能するシェードの条件と、不合格だったこと", href: `${M}/papers/sgl-starshade/v1` },
         { kind: "api", label: "恒星間天体 API", line: "14日間の観測から読んだ天体（JSON）", href: `${M}/api/v1/csndo/visitor?id=v0&days=14` },
+        { kind: "tool", label: "放熱器の設計（英語）", line: "物理から計算した、質量を抑えた宇宙機の放熱器", href: `${M}/design` },
+        { kind: "tool", label: "ミッションの基準値（英語）", line: "軌道上の計算施設、ステーション、拠点の質量・電力・熱・打ち上げ（計算値）", href: `${M}/build` },
+        { kind: "tool", label: "主張の検証（英語）", line: "電力と質量の主張を、最良の場合の下限と比べる（公開 API）", href: `${M}/claim` },
       ],
     },
     {

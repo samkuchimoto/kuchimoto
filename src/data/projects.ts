@@ -68,6 +68,7 @@ const ALL_PROJECTS: Project[] = [
       "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
       "Star sizes from light and law: 2.1% on 153 stars, with nothing fitted to measured sizes. Interferometry needs 1%; not reached, and on the record.",
       "Unseen or law, live with a public API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
+      "Engineering tools, live: a spacecraft radiator designer, a mission baseline (mass, power, thermal, launch) and a claim check against the best-case floor, with a public API. Computed from physics; no hardware built or tested.",
     ],
     stack: ["Python", "NumPy & SciPy", "JPL Horizons data", "Vanilla JS modules", "Custom bundler & pre-renderer", "node:test"],
     facts: [
