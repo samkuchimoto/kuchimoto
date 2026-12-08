@@ -7,7 +7,7 @@ import { JA_WORK } from "@/data/ja";
 import { PROJECTS, WORK_COUNT } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
-/** The portfolio (8 Dec 2026): the four ventures in the founder's order, each with the level it pursues and its mission. */
+/** The portfolio (8 Dec 2026): the four ventures in the founder's order, each with its mission. */
 
 export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
@@ -21,7 +21,7 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
         <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end lg:text-right">
           <p className="max-w-[42ch] leading-relaxed text-ink-2">{DIRECTION[lang].connected}</p>
           <Link href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-2 text-2xl font-medium tracking-[-0.03em]">
-            {ja ? JA_WORK.all : "PORTFOLIO"} <span className="text-ink-2">{WORK_COUNT}</span>
+            {ja ? JA_WORK.all : "All ventures"} <span className="text-ink-2">{WORK_COUNT}</span>
             <Arrow dir="se" className="h-6 w-6 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1" />
           </Link>
         </div>
@@ -48,7 +48,6 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
           </Reveal>
         ))}
       </div>
-      <p className="mono mt-16 max-w-[80ch] text-ink-2 sm:mt-24">{DIRECTION[lang].transferShown}</p>
     </section>
   );
 }

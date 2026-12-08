@@ -1,20 +1,17 @@
 // The portfolio (8 Dec 2026, the founder's institutional directive; see CLAUDE.md). Each shown venture carries its own
-// founder-approved mission word for word, from that venture's repository CLAUDE.md, and its level as an ambition, never
+// founder-approved mission, from that venture's repository CLAUDE.md, in public wording (no internal level), never shown
 // as a result. "facts" and "architecture" hold only what the venture's public record shows (checked 8 Dec 2026:
 // manakael b7d7bb6, peah 8362c29, ittsuiworks 61b5c32, Halo 8ec5464 and its record.ts). The ones in HIDDEN are kept, not shown.
 // Images and videos live at the paths given, so a new asset replaces the old one by keeping its file name.
 
-export type ProjectFilter = "Level 5" | "Level 4" | "Engineering" | "Platforms" | "B2B" | "Commerce" | "Mobile";
+export type ProjectFilter = "Engineering" | "Platforms" | "B2B" | "Commerce" | "Mobile";
 
-/** A venture's direction, in the founder's words: the level it pursues (an ambition) and its mission. */
+/** A venture's direction in public wording: its mission and the fields it works in. */
 export type Direction = {
-  level: 4 | 5;
-  /** The mission sentence, verbatim. */
+  /** The mission sentence. */
   mission: string;
-  /** What it pursues, verbatim. */
+  /** Its focus, in one line. */
   pursue: string;
-  /** What does not define it, verbatim. */
-  bound: string;
 };
 
 export type Project = {
@@ -48,9 +45,9 @@ const ALL_PROJECTS: Project[] = [
     domain: "manakael.com",
     url: "https://manakael.com",
     category: ["Laws of creation", "Computation", "Intelligence", "Engineering"],
-    summary: "Manakael pursues Level 5 to investigate the possibilities concealed within the laws of creation.",
-    short: "To investigate the possibilities concealed within the laws of creation.",
-    filters: ["Level 5"],
+    summary: "Manakael investigates the possibilities concealed within the laws of creation.",
+    short: "Investigating the possibilities concealed within the laws of creation.",
+    filters: [],
     image: {
       src: "/images/projects/manakael.jpg",
       alt: "Neptune, photographed by Voyager 2 in 1989",
@@ -59,16 +56,13 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/manakael.jpg",
     direction: {
-      level: 5,
-      mission: "Manakael pursues Level 5 to investigate the possibilities concealed within the laws of creation.",
-      pursue:
-        "We seek to investigate forms of computation, intelligence and engineering that humanity has not yet conceived. CSNDO is the mind; CENDO is the action.",
-      bound: "Existing knowledge is our point of departure, not our intellectual boundary.",
+      mission: "Manakael investigates the possibilities concealed within the laws of creation.",
+      pursue: "Forms of computation, intelligence and engineering not yet conceived. The first investigations are in the sky.",
     },
     architecture: [
       "First investigations: the sky. Space and astrophysics are where the work began, not its boundary.",
       "People state the principles: conservation, symmetry, simplicity. From a few observations, the model infers the law those principles allow, with its uncertainty.",
-      "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs: 35 results so far, 14 passed, 21 failed, all kept.",
+      "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs: 36 results so far, 14 passed, 22 failed, all kept.",
       "Tested on known physics first: Neptune recovered from Uranus alone, 2.9° from where it was the night it was found; Jupiter, never seen, predicted 10 years ahead to 0.062 AU. These test the method; they are not discoveries.",
       "Visitors from other stars: from ten days of positions taken from JPL's orbits, one a day with noise added, the arrival speed of 'Oumuamua, Borisov and 3I/ATLAS within 1.9% to 7.3%. Real nights at a telescope are sparser; not yet tested. The first version failed on Borisov, and the failure stays on the record.",
       "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
@@ -79,7 +73,7 @@ const ALL_PROJECTS: Project[] = [
       { label: "Neptune, recovered from Uranus alone", value: "2.9°" },
       { label: "Gravity's law, from 12 noisy positions of Mars over 60 days", value: "−1.995" },
       { label: "Jupiter, never seen, 10 years ahead", value: "0.062 AU" },
-      { label: "Results on the ledger, passed and failed", value: "14 · 21" },
+      { label: "Results on the ledger, passed and failed", value: "14 · 22" },
     ],
   },
   {
@@ -90,9 +84,9 @@ const ALL_PROJECTS: Project[] = [
     url: "https://halohappyhomes.com",
     category: ["Computational engines", "Intelligent infrastructure", "Original engineering methodologies"],
     summary:
-      "Halo Happy Homes pursues Level 4 to advance the execution, organization and economics of physical work through proprietary foundational technology.",
-    short: "To advance the execution, organization and economics of physical work through proprietary foundational technology.",
-    filters: ["Level 4"],
+      "Halo Happy Homes advances the execution, organization and economics of physical work through proprietary foundational technology.",
+    short: "Advancing the execution, organization and economics of physical work through proprietary foundational technology.",
+    filters: [],
     image: {
       src: "/images/projects/halo-happy-homes.jpg",
       alt: "A modern Japanese pavilion at golden hour, reflected in a still pool",
@@ -100,12 +94,9 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/halo-happy-homes.jpg",
     direction: {
-      level: 4,
       mission:
-        "Halo Happy Homes pursues Level 4 to advance the execution, organization and economics of physical work through proprietary foundational technology.",
-      pursue:
-        "Develop computational engines, intelligent infrastructure and original engineering methodologies delivering measurable operational and commercial advantages.",
-      bound: "Marketplace and service operations are application environments, not our technological identity or intellectual boundaries.",
+        "Halo Happy Homes advances the execution, organization and economics of physical work through proprietary foundational technology.",
+      pursue: "Computational engines, intelligent infrastructure and original engineering methods for physical work.",
     },
     architecture: [
       "Engines: a job becomes tasks with standard minutes, in 14 trades and home cleaning. Time is a range; the price keeps a chosen margin unless the job runs past its 80th-percentile time, with the exact chance of a loss at any price.",
@@ -131,9 +122,9 @@ const ALL_PROJECTS: Project[] = [
     url: "https://ittsuiworks.com",
     category: ["Physical intelligence", "Robotics", "Computation", "Engineering"],
     summary:
-      "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention.",
-    short: "To advance humanity's physical capabilities through fundamental scientific and technological invention.",
-    filters: ["Level 5"],
+      "Ittsui Works advances humanity's physical capabilities through fundamental scientific and technological invention.",
+    short: "Advancing humanity's physical capabilities through fundamental scientific and technological invention.",
+    filters: [],
     image: {
       src: "/images/projects/ittsui-works.jpg",
       alt: "A monumental concrete and steel plant hall lit from a skylight",
@@ -141,12 +132,9 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/ittsui-works.jpg",
     direction: {
-      level: 5,
       mission:
-        "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention.",
-      pursue:
-        "Investigate new forms of physical intelligence, robotics, computation and engineering without predetermined technological boundaries.",
-      bound: "We have moved beyond recruitment. Neither labour shortages nor the existing robotic kernel defines our future.",
+        "Ittsui Works advances humanity's physical capabilities through fundamental scientific and technological invention.",
+      pursue: "New forms of physical intelligence, robotics, computation and engineering.",
     },
     architecture: [
       "Robotics, one research line: HDPH-SE3 sits between a robot's AI and its motors. Whatever the AI asks, the robot never releases energy it has not stored.",
@@ -205,9 +193,9 @@ const ALL_PROJECTS: Project[] = [
     url: "https://gorenharvest.com",
     category: ["Agriculture", "Biology", "Chemistry", "Computation", "Natural systems"],
     summary:
-      "Goren Harvest pursues Level 5 to advance food abundance and affordability through fundamental scientific and technological invention.",
-    short: "To advance food abundance and affordability through fundamental scientific and technological invention.",
-    filters: ["Level 5"],
+      "Goren Harvest advances food abundance and affordability through fundamental scientific and technological invention.",
+    short: "Advancing food abundance and affordability through fundamental scientific and technological invention.",
+    filters: [],
     image: {
       src: "/images/projects/goren-harvest.jpg",
       alt: "A wooden crate of figs, tomatoes, lemons and bread on stone",
@@ -215,11 +203,9 @@ const ALL_PROJECTS: Project[] = [
     },
     og: "/og/goren-harvest.jpg",
     direction: {
-      level: 5,
       mission:
-        "Goren Harvest pursues Level 5 to advance food abundance and affordability through fundamental scientific and technological invention.",
-      pursue: "Investigate agriculture, biology, chemistry, computation and natural systems without predetermined technological boundaries.",
-      bound: "We have moved beyond the marketplace. Neither food distribution, biochar nor Goren-Char defines our future.",
+        "Goren Harvest advances food abundance and affordability through fundamental scientific and technological invention.",
+      pursue: "Agriculture, biology, chemistry, computation and natural systems, studied together.",
     },
     architecture: [
       "Goren-Char v1, Goren's first own model, frozen before the run: on 75 laboratory incubations it never saw, a typical miss of 18% on biochar carbon loss, against 24% for the best published law, with no bias. One test so far.",
@@ -334,8 +320,8 @@ export const WORK_COUNT = String(PROJECTS.length).padStart(2, "0");
 const WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 export const WORK_WORD = { en: WORDS[PROJECTS.length] ?? String(PROJECTS.length), ja: `${PROJECTS.length}つ` };
 
-/** Only the filters that match a shown venture: the level each pursues (an ambition, not a result). */
-export const FILTERS: ProjectFilter[] = (["Level 5", "Level 4"] as ProjectFilter[]).filter((f) =>
+/** Only the filters that match a shown venture (none today: the ventures are not ranked or grouped in public). */
+export const FILTERS: ProjectFilter[] = ([] as ProjectFilter[]).filter((f) =>
   PROJECTS.some((p) => p.filters.includes(f)),
 );
 

@@ -9,7 +9,7 @@ import type { TrackId } from "./site";
 
 export const JA_SITE = {
   title: "Kuchimoto｜研究・エンジニアリング・技術",
-  description: `${DIRECTION.ja.mission} Kuchimoto LLC（米国）。`,
+  description: `${DIRECTION.ja.line} Kuchimoto LLC（米国）。`,
   metadataLine: "KUCHIMOTO LLC · 研究・エンジニアリング・技術",
   region: "研究・エンジニアリング・技術",
   skip: "本文へスキップ",
@@ -122,41 +122,38 @@ export const JA_ENGAGEMENT = {
 export const JA_WORK = {
   title: "ポートフォリオ",
   note: `${WORK_WORD.ja}の事業。それぞれが固有の使命を持ちます。`,
-  all: "ポートフォリオ",
+  all: "すべての事業",
   view: "詳しく見る",
   opens: "（公開サイトを開きます）",
   caseStudy: "検証済みの結果と研究の詳細（英語）",
   live: "公開サイト",
-  pageLead: "Manakael、Goren Harvest、Ittsui Works はレベル5を、Halo Happy Homes はレベル4を目指しています。各事業はそれぞれの使命を保ちます。",
+  pageLead: "4つの事業。それぞれが固有の使命と、公開された記録を持ちます。",
   missionLabel: "使命",
   back: "ポートフォリオへ戻る",
 } as const;
 
 /**
  * Japanese lines for each venture (hidden ones kept). Shown ventures (8 Dec 2026): the founder's mission, what it pursues
- * and what does not define it, translated from his English in each venture's CLAUDE.md; the level is an ambition.
+ * and what does not define it, translated from his English in each venture's CLAUDE.md (public wording, no internal level).
  */
-export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string; pursue?: string; bound?: string }> = {
+export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string; pursue?: string }> = {
   manakael: {
     category: ["創造の法則", "計算", "知能", "工学"],
     short: "創造の法則のうちに秘められた可能性を探究する。",
-    summary: "Manakael は、創造の法則のうちに秘められた可能性を探究するため、レベル5を目指します。",
-    pursue: "人類がまだ構想していない計算、知能、工学のかたちを探究します。CSNDO は心、CENDO は行動です。",
-    bound: "既存の知識は私たちの出発点であり、知の境界ではありません。",
+    summary: "Manakael は、創造の法則のうちに秘められた可能性を探究します。",
+    pursue: "人類がまだ構想していない、計算、知能、工学のかたち。最初の探究の場は、空です。",
   },
   "halo-happy-homes": {
     category: ["計算エンジン", "インテリジェントなインフラ", "独自の工学的方法論"],
     short: "独自の基盤技術によって、現場の仕事の実行、組織、経済性を前進させる。",
-    summary: "Halo Happy Homes は、独自の基盤技術によって現場の仕事の実行、組織、経済性を前進させるため、レベル4を目指します。",
-    pursue: "測定できる運用上・商業上の優位をもたらす、計算エンジン、インテリジェントなインフラ、独自の工学的方法論を開発します。",
-    bound: "マーケットプレイスとサービス運営は応用の場であり、私たちの技術的なアイデンティティでも、知の境界でもありません。",
+    summary: "Halo Happy Homes は、独自の基盤技術によって、現場の仕事の実行、組織、経済性を前進させます。",
+    pursue: "現場の仕事のための、計算エンジン、インテリジェントなインフラ、独自の工学的方法。",
   },
   "ittsui-works": {
     category: ["フィジカル・インテリジェンス", "ロボティクス", "計算", "工学"],
     short: "科学と技術の根本的な発明によって、人類の物理的な能力を高める。",
-    summary: "Ittsui Works は、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。",
-    pursue: "あらかじめ技術の境界を定めずに、フィジカル・インテリジェンス、ロボティクス、計算、工学の新しいかたちを探究します。",
-    bound: "私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を定めるものではありません。",
+    summary: "Ittsui Works は、科学と技術の根本的な発明によって、人類の物理的な能力を高めます。",
+    pursue: "フィジカル・インテリジェンス、ロボティクス、計算、工学の新しいかたち。",
   },
   "seal-and-staff": {
     category: ["B2B スタッフィング", "フィンテック・ヘルスケア業務", "範囲を書面で定めたリテイナー契約"],
@@ -167,9 +164,8 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
   "goren-harvest": {
     category: ["農業", "生物学", "化学", "計算", "自然のシステム"],
     short: "科学と技術の根本的な発明によって、食の豊かさと手頃さを前進させる。",
-    summary: "Goren Harvest は、科学と技術の根本的な発明によって食の豊かさと手頃さを前進させるため、レベル5を目指します。",
-    pursue: "あらかじめ技術の境界を定めずに、農業、生物学、化学、計算、自然のシステムを探究します。",
-    bound: "私たちはマーケットプレイスの段階を越えました。食の流通も、バイオ炭も、Goren-Char も、私たちの未来を定めるものではありません。",
+    summary: "Goren Harvest は、科学と技術の根本的な発明によって、食の豊かさと手頃さを前進させます。",
+    pursue: "農業、生物学、化学、計算、自然のシステムを、ひとつながりに。",
   },
   bambootails: {
     category: ["ラグジュアリーコマース", "オリジナル IP", "インストール可能な PWA"],

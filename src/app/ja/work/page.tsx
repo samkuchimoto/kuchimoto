@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: alternates("/work", "ja"),
 };
 
-/** The portfolio in Japanese (8 Dec 2026): one card per venture, its level as an ambition and its mission. */
+/** The portfolio in Japanese (8 Dec 2026): one card per venture and its mission. */
 export default function JaWorkPage() {
   const [flagship, ...rest] = PROJECTS;
   return (
@@ -22,7 +22,6 @@ export default function JaWorkPage() {
         {JA_WORK.title}
       </h1>
       <p className="mt-10 max-w-[60ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.7]">{JA_WORK.pageLead}</p>
-      <p className="mono mt-4 max-w-[70ch] leading-relaxed text-ink-2">{DIRECTION.ja.levelsNote}</p>
       <Reveal className="mt-16 sm:mt-24">
         <ProjectCard project={flagship} feature priority lang="ja" />
       </Reveal>

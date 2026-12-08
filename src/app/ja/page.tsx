@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DarkBand } from "@/components/home/DarkBand";
 import { HomeHero } from "@/components/home/HomeHero";
-import { Commitments, Direction, KeyFigures, Practices } from "@/components/home/Institution";
+import { Commitments, KeyFigures, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { JA_SITE } from "@/data/ja";
@@ -33,7 +33,6 @@ export default function JaHome() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
       <HomeHero lang="ja" />
-      <Direction lang="ja" />
       <SelectedWork lang="ja" />
       <KeyFigures lang="ja" />
       <Practices lang="ja" />

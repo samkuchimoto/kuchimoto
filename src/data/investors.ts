@@ -1,7 +1,7 @@
 // Investors (7 Dec 2026), repositioned 8 Dec 2026 by the founder's institutional directive (CLAUDE.md): each venture shown
-// with its own mission and the level it pursues (an ambition, never a result); "distinct missions, intellectually
+// with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
-// Figures rechecked 8 Dec 2026: Manakael b7d7bb6 (ledger 35 results, 14 passed, 21 failed; H23 failed), Halo record.ts at
+// Figures rechecked 8 Dec 2026: Manakael 6fe141a (ledger 36 results, 14 passed, 22 failed; H23 and H24 failed), Halo record.ts at
 // 8ec5464 (16 tests; R6d passed, X1b failed), Goren peah 8362c29 (16 run, 4 passed, 12 failed, 1 blocked), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
@@ -14,8 +14,9 @@
 //   Goren Harvest gorenharvest.com/research (research/ledger.jsonl, src/research/content.ts, GOREN-CHAR.md, GOREN-SPMO.md), 20ea807 (8 Dec)
 //   Ittsui Works  ittsuiworks.com (src/content/hdph-site.ts, src/lib/hdph/day0.json, /tests), ff1e9f8
 // Ittsui Works: never name the kernel's private mechanisms; say "energy-bounded", never "certified".
-// Goren Harvest: no Torah wording, no readiness claim; Goren-SPAC's G19 (Goren-SPMO v1) failed on 7 Dec and no Goren test is open,
-// so "testing" is empty and G19 sits under limits, lesson first (8 Dec, Abarbanel on I Kings 5:9: integrity of heart, clean hands).
+// Goren Harvest: no readiness claim; Goren-SPAC's G19 (Goren-SPMO v1) failed on 7 Dec and no Goren test is open,
+// so "testing" is empty and G19 sits under limits, lesson first.
+// Public: no religious references, Hebrew or level classifications (founder, 8 Dec 2026; scripts/check-directive.mjs).
 // All four are operated by Kuchimoto LLC, a Wyoming LLC (each site's legal page). The Japanese is AI-written: native review.
 
 export type DoorKind = "tool" | "api" | "record" | "note" | "data" | "room";
@@ -41,17 +42,17 @@ const I = "https://ittsuiworks.com";
 
 const en = {
   kicker: "Investors",
-  title: "Distinct missions.\nIntellectually interconnected.",
+  title: "Four ventures.\nOne standard of evidence.",
   description:
     "Manakael, Goren Harvest, Ittsui Works and Halo Happy Homes: the four ventures of Kuchimoto, each with its own mission, live tools and a public test record. Institutional investors can consider each venture on its own.",
   lead:
-    "Kuchimoto is an independent scientific research, advanced engineering and technology institution. Manakael, Goren Harvest and Ittsui Works pursue Level 5; Halo Happy Homes pursues Level 4. These are ambitions, not claims: below, each venture's verified results stand apart. Institutional investors can consider each venture on its own.",
+    "Each venture has its own mission, its own public record and its own tools. Below, what each has verified, kept apart from what it aims at. Each can be considered on its own.",
   dataRoom: "Request a data room",
   dataRoomSubject: "Investors: data room request",
   meet: "Book a meeting",
   venturesLabel: "The four ventures",
   scaleLabel: "Headline results",
-  scaleTitle: "Verified so far, kept apart from ambition.",
+  scaleTitle: "What the records show.",
   scaleFoot: "Each figure comes from the venture's own record, linked below. Simulated and laboratory results are labelled as such.",
   recordLabel: "Record",
   doorsLabel: "Open it now",
@@ -67,8 +68,8 @@ const en = {
     {
       id: "manakael",
       name: "Manakael",
-      field: "Level 5 ambition · The laws of creation",
-      aim: "Manakael pursues Level 5 to investigate the possibilities concealed within the laws of creation. Its first investigations are in the sky.",
+      field: "The laws of creation",
+      aim: "Manakael investigates the possibilities concealed within the laws of creation. Its first investigations are in the sky.",
       image: "/images/projects/manakael.jpg",
       imageAlt: "Neptune, photographed by Voyager 2 in 1989",
       figure: { value: "2.9°", label: "Neptune, recovered from 65 years of Uranus alone" },
@@ -85,9 +86,9 @@ const en = {
       ],
       next: ["The four challenges on manakael.com: map an Earth around another Sun at 10 to 25 km, read its air, find it first, know a star's size to 1%."],
       uses: ["Mission design for solar-lens and starshade missions, orbit determination, exoplanet surveys, and physical models wherever data is scarce."],
-      record: { line: "Hashed ledger: 35 results · 14 passed · 21 failed, all kept", href: `${M}/mission` },
+      record: { line: "Hashed ledger: 36 results · 14 passed · 22 failed, all kept", href: `${M}/mission` },
       doors: [
-        { kind: "record", label: "Mission and tally", line: "The five levels, and every result counted from the ledger", href: `${M}/mission` },
+        { kind: "record", label: "Mission and tally", line: "The mission, and every result counted from the ledger", href: `${M}/mission` },
         { kind: "tool", label: "The model, live", line: "Learn a law from a few positions", href: M },
         { kind: "tool", label: "Challenges", line: "Each with its law, its result and its next action", href: `${M}/challenges` },
         { kind: "tool", label: "Your sky", line: "The real sky above you, and beyond it", href: `${M}/sky` },
@@ -99,8 +100,8 @@ const en = {
     {
       id: "halo",
       name: "Halo Happy Homes",
-      field: "Level 4 ambition · Computational engines for physical work",
-      aim: "Halo Happy Homes pursues Level 4 to advance the execution, organization and economics of physical work through proprietary foundational technology. The marketplace and service operations are where its engines run.",
+      field: "Computational engines for physical work",
+      aim: "Halo Happy Homes advances the execution, organization and economics of physical work through proprietary foundational technology. The marketplace and service operations are where its engines run.",
       image: "/images/projects/halo-happy-homes.jpg",
       imageAlt: "A modern Japanese pavilion at golden hour, reflected in a still pool",
       figure: { value: "−44%", label: "Driving on a weekday, day planner against a dispatcher (30 seeded days, simulated)" },
@@ -130,8 +131,8 @@ const en = {
     {
       id: "goren",
       name: "Goren Harvest",
-      field: "Level 5 ambition · Agriculture, biology, chemistry, computation, natural systems",
-      aim: "Goren Harvest pursues Level 5 to advance food abundance and affordability through fundamental scientific and technological invention.",
+      field: "Agriculture, biology, chemistry, computation, natural systems",
+      aim: "Goren Harvest advances food abundance and affordability through fundamental scientific and technological invention.",
       image: "/images/projects/goren-harvest.jpg",
       imageAlt: "A wooden crate of figs, tomatoes, lemons and bread on stone",
       figure: { value: "18%", label: "Goren-Char's typical miss on biochar carbon loss in 75 held-out laboratory series, against 24% for the best published law" },
@@ -163,8 +164,8 @@ const en = {
     {
       id: "ittsui",
       name: "Ittsui Works",
-      field: "Level 5 ambition · Physical intelligence, robotics, computation, engineering",
-      aim: "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. Its first research line in robotics, HDPH-SE3, bounds the energy a robot can release.",
+      field: "Physical intelligence, robotics, computation, engineering",
+      aim: "Ittsui Works advances humanity's physical capabilities through fundamental scientific and technological invention. Its first research line in robotics, HDPH-SE3, bounds the energy a robot can release.",
       image: "/images/projects/ittsui-works.jpg",
       imageAlt: "A monumental concrete and steel plant hall lit from a skylight",
       figure: { value: "7 of 7", label: "R1: frozen pass marks met by HDPH-SE3 v0.3, under its own lock (simulation)" },
@@ -194,7 +195,7 @@ const en = {
     },
   ] as Venture[],
   fitLabel: "Interconnection",
-  fitTitle: "Fundamental discoveries originating in one discipline may contribute to another.",
+  fitTitle: "A discovery in one venture may serve another.",
   fit: [
     {
       title: "One method",
@@ -224,24 +225,24 @@ const en = {
   noticeLabel: "Notice",
   notice: [
     "This page is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security.",
-    "Figures are as published on each venture's record on 8 December 2026, with links to their source. Levels are ambitions, not results. Plans and research directions are intentions, not promises.",
+    "Figures are as published on each venture's record on 8 December 2026, with links to their source. Missions are aims, not results. Plans and research directions are intentions, not promises.",
     "The engines, models and code are proprietary to Kuchimoto LLC. All rights reserved.",
   ],
 };
 
 const ja: typeof en = {
   kicker: "投資家情報",
-  title: "固有の使命。\n知的なつながり。",
+  title: "4つの事業。\nひとつの証拠の基準。",
   description:
     "Manakael、Goren Harvest、Ittsui Works、Halo Happy Homes。Kuchimoto の4つの事業は、それぞれ固有の使命、公開ツール、公開の検証記録をもちます。機関投資家の皆様は、事業ごとに個別に投資をご検討いただけます。",
   lead:
-    "Kuchimoto は、独立した科学研究・先端エンジニアリング・技術の機関です。Manakael、Goren Harvest、Ittsui Works はレベル5を、Halo Happy Homes はレベル4を目指しています。これは目標であり、主張ではありません。以下では、各事業の検証済みの結果を分けて示します。機関投資家の皆様は、事業ごとに個別にご検討いただけます。",
+    "各事業は、固有の使命、公開の記録、ツールを持ちます。以下では、各事業が検証したことを、目指すものと分けて示します。事業ごとに個別にご検討いただけます。",
   dataRoom: "データルームを申し込む",
   dataRoomSubject: "投資家情報：データルームのお申し込み",
   meet: "面談を予約する",
   venturesLabel: "4つの事業",
   scaleLabel: "主な成果",
-  scaleTitle: "これまでに検証されたこと。目標とは分けて。",
+  scaleTitle: "記録が示すこと。",
   scaleFoot: "各数値は、下にリンクした各事業の記録によるものです。シミュレーションと実験室データによる結果は、その旨を明記しています。",
   recordLabel: "記録",
   doorsLabel: "いますぐ開く",
@@ -257,8 +258,8 @@ const ja: typeof en = {
     {
       id: "manakael",
       name: "Manakael",
-      field: "レベル5の目標 · 創造の法則",
-      aim: "Manakael は、創造の法則のうちに秘められた可能性を探究するため、レベル5を目指します。最初の探究の場は、空です。",
+      field: "創造の法則",
+      aim: "Manakael は、創造の法則のうちに秘められた可能性を探究します。最初の探究の場は、空です。",
       image: "/images/projects/manakael.jpg",
       imageAlt: "1989年にボイジャー2号が撮影した海王星",
       figure: { value: "2.9°", label: "天王星65年分の観測だけから、海王星の位置を再現" },
@@ -275,9 +276,9 @@ const ja: typeof en = {
       ],
       next: ["manakael.com の4つの課題：別の太陽をめぐる地球を 10〜25 km で描く、その大気を読む、最初に見つける、恒星の大きさを 1% で知る。"],
       uses: ["太陽重力レンズやスターシェードの探査計画、軌道決定、系外惑星の探索、そしてデータの乏しいあらゆる物理モデル。"],
-      record: { line: "ハッシュ付き記録簿：結果 35件 · 合格 14 · 不合格 21、すべて記録", href: `${M}/mission` },
+      record: { line: "ハッシュ付き記録簿：結果 36件 · 合格 14 · 不合格 22、すべて記録", href: `${M}/mission` },
       doors: [
-        { kind: "record", label: "使命と集計（英語）", line: "5つのレベルと、記録簿から数えたすべての結果", href: `${M}/mission` },
+        { kind: "record", label: "使命と集計（英語）", line: "使命と、記録簿から数えたすべての結果", href: `${M}/mission` },
         { kind: "tool", label: "モデルを動かす（英語）", line: "わずかな位置から法則を学ぶ", href: M },
         { kind: "tool", label: "課題（英語）", line: "法則、結果、次の行動", href: `${M}/challenges` },
         { kind: "tool", label: "あなたの空（英語）", line: "頭上の本物の空と、その先", href: `${M}/sky` },
@@ -289,8 +290,8 @@ const ja: typeof en = {
     {
       id: "halo",
       name: "Halo Happy Homes",
-      field: "レベル4の目標 · 現場の仕事のための計算エンジン",
-      aim: "Halo Happy Homes は、独自の基盤技術によって現場の仕事の実行、組織、経済性を前進させるため、レベル4を目指します。マーケットプレイスとサービス運営は、そのエンジンが動く場です。",
+      field: "現場の仕事のための計算エンジン",
+      aim: "Halo Happy Homes は、独自の基盤技術によって、現場の仕事の実行、組織、経済性を前進させます。マーケットプレイスとサービス運営は、そのエンジンが動く場です。",
       image: "/images/projects/halo-happy-homes.jpg",
       imageAlt: "夕暮れの静かな水面に映る、現代的な日本の建物",
       figure: { value: "−44%", label: "平日の移動距離。配車担当者との比較（30日分の設定日、シミュレーション）" },
@@ -320,8 +321,8 @@ const ja: typeof en = {
     {
       id: "goren",
       name: "Goren Harvest",
-      field: "レベル5の目標 · 農業、生物学、化学、計算、自然のシステム",
-      aim: "Goren Harvest は、科学と技術の根本的な発明によって食の豊かさと手頃さを前進させるため、レベル5を目指します。",
+      field: "農業、生物学、化学、計算、自然のシステム",
+      aim: "Goren Harvest は、科学と技術の根本的な発明によって、食の豊かさと手頃さを前進させます。",
       image: "/images/projects/goren-harvest.jpg",
       imageAlt: "石の上に置かれた、いちじく、トマト、レモン、パンの木箱",
       figure: { value: "18%", label: "除外した75の実験室系列で、Goren-Char のバイオ炭の炭素減少の典型的な誤差。最良の公開法則は 24%" },
@@ -353,8 +354,8 @@ const ja: typeof en = {
     {
       id: "ittsui",
       name: "Ittsui Works",
-      field: "レベル5の目標 · フィジカル・インテリジェンス、ロボティクス、計算、工学",
-      aim: "Ittsui Works は、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。ロボティクスでの最初の研究 HDPH-SE3 は、ロボットが放出できるエネルギーに上限を設けます。",
+      field: "フィジカル・インテリジェンス、ロボティクス、計算、工学",
+      aim: "Ittsui Works は、科学と技術の根本的な発明によって、人類の物理的な能力を高めます。ロボティクスでの最初の研究 HDPH-SE3 は、ロボットが放出できるエネルギーに上限を設けます。",
       image: "/images/projects/ittsui-works.jpg",
       imageAlt: "天窓から光が差し込む、コンクリートと鉄骨の大きな工場ホール",
       figure: { value: "7 / 7", label: "R1：HDPH-SE3 v0.3 が、独立したロックのもとで達成した、事前に固定した基準（シミュレーション）" },
@@ -384,7 +385,7 @@ const ja: typeof en = {
     },
   ],
   fitLabel: "つながり",
-  fitTitle: "ある分野で生まれた根本的な発見が、別の分野に貢献することもあります。",
+  fitTitle: "ある事業の発見が、別の事業に役立つこともあります。",
   fit: [
     {
       title: "ひとつの方法",
@@ -413,7 +414,7 @@ const ja: typeof en = {
   noticeLabel: "ご注意",
   notice: [
     "本ページは情報提供のみを目的としています。有価証券の売付けの申込み、または買付けの申込みの勧誘ではありません。",
-    "各数値は、2026年12月8日時点で各事業の記録に公開されているもので、出典にリンクしています。レベルは目標であり、結果ではありません。計画と研究の方向性は意図であり、約束ではありません。",
+    "各数値は、2026年12月8日時点で各事業の記録に公開されているもので、出典にリンクしています。使命は目標であり、結果ではありません。計画と研究の方向性は意図であり、約束ではありません。",
     "エンジン、モデル、コードは Kuchimoto LLC に帰属します。無断転載・複製を禁じます。",
   ],
 };

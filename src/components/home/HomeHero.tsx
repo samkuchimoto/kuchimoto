@@ -8,8 +8,8 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * The opening (3 Dec 2026, after hitachi.com and kkaa.co.jp): Samuel's coast film across the full width, a calm
- * light behind the words. Since 8 Dec 2026 the words are his: the institution's mission, then "Existing knowledge is
- * our point of departure, not our intellectual boundary.", and two ways in, the portfolio and the research. The still
+ * light behind the words. Since 8 Dec 2026 the words are his: "Beyond existing knowledge.", then "Independent scientific
+ * research, advanced engineering and technological invention.", and two ways in, the portfolio and the research. The still
  * paints first; on wider screens the film then plays over it, muted. Phones and reduced motion keep the still.
  */
 export function HomeHero({ lang = "en" }: { lang?: Lang }) {
@@ -44,11 +44,19 @@ export function HomeHero({ lang = "en" }: { lang?: Lang }) {
           <p className={`mono text-ink-2 ${ja ? "max-w-[720px]" : "max-w-[60ch]"}`}>{ja ? JA_SITE.metadataLine : SITE.metadataLine}</p>
           <h1
             id="hero-title"
-            className={`display mt-5 ${ja ? "max-w-[17em] text-[clamp(1.6rem,3.2vw,2.8rem)] leading-[1.25]" : "max-w-[26ch] text-[clamp(1.85rem,3.9vw,3.6rem)] leading-[1.08]"}`}
+            className={`display mt-5 ${ja ? "max-w-[12em] text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.2]" : "max-w-[14ch] text-[clamp(2.9rem,7vw,6.4rem)] leading-[1.02] tracking-[-0.02em]"}`}
           >
-            {t.title}
+            {/* Japanese: one line per phrase, broken after the comma, so a phrase never splits. */}
+            {ja
+              ? t.title.split("、").map((part, i, all) => (
+                  <span key={part} className="block">
+                    {part}
+                    {i < all.length - 1 ? "、" : ""}
+                  </span>
+                ))
+              : t.title}
           </h1>
-          <p className={`mt-6 text-lg leading-snug text-ink sm:text-xl ${ja ? "max-w-[26em]" : "max-w-[48ch]"}`}>{t.sub}</p>
+          <p className={`mt-7 text-lg leading-snug text-ink-2 sm:text-[22px] ${ja ? "max-w-[24em]" : "max-w-[40ch]"}`}>{t.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <PillLink href={t.primary.href} tone="dark">
               {t.primary.label}

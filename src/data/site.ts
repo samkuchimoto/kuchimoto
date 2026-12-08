@@ -13,8 +13,8 @@ export const SITE = {
   addressLine: "30 N Gould St, Ste R, Sheridan, WY 82801, USA",
   region: "Research, engineering & technology",
   title: "Kuchimoto · Research, engineering and technology",
-  /** The founder's mission for Kuchimoto (8 Dec 2026), word for word. */
-  description: DIRECTION.en.mission,
+  /** The founder's line (8 Dec 2026); the full mission is on /company. */
+  description: DIRECTION.en.line,
   metadataLine: "KUCHIMOTO LLC · RESEARCH, ENGINEERING & TECHNOLOGY",
 } as const;
 
@@ -28,6 +28,7 @@ export const NAV = [
   { href: "/work", label: "Portfolio", count: WORK_COUNT },
   { href: "/studio", label: "Engineering" },
   { href: "/investors", label: "Investors" },
+  { href: "/company", label: "Company" },
   { href: "/contact", label: "Contact" },
 ] as const;
 

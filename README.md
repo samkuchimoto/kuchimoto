@@ -1,8 +1,8 @@
 # KUCHIMOTO
 
-The showcase site of Kuchimoto LLC at [kuchimoto.com](https://www.kuchimoto.com):
-custom websites, web applications and AI systems, and the seven live
-platforms that prove them. English only.
+The site of Kuchimoto LLC at [kuchimoto.com](https://www.kuchimoto.com):
+independent scientific research, advanced engineering and technological
+invention, and its four ventures. English and Japanese (/ja).
 
 Next.js 16 (App Router), TypeScript, Tailwind CSS 4, three.js through
 @react-three/fiber, Lenis, Zod. No Framer Motion and no GSAP: motion is CSS
@@ -15,6 +15,7 @@ npm install
 npm run dev      # http://localhost:3000
 npm run build
 npm run lint     # ESLint, then a check that no em dash is used anywhere
+npm run check:directive   # the public-content rules (see CLAUDE.md)
 ```
 
 ## Where things are

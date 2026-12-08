@@ -6,7 +6,6 @@ import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
-import { DIRECTION } from "@/data/direction";
 import { PROJECTS, getProject, nextProject } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -17,9 +16,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const title = project.direction ? `${project.name}: Level ${project.direction.level} ambition` : project.name;
   return {
-    title,
+    title: project.name,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
@@ -39,7 +37,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   if (!project) notFound();
   const next = nextProject(project.slug);
   const d = project.direction;
-  const D = DIRECTION.en;
 
   return (
     <article>
@@ -61,11 +58,6 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ))}
           </ul>
           <div className="lg:col-span-6 lg:col-start-7">
-            {d && (
-              <p className="mono mb-4 text-vermilion">
-                {D.level} {d.level} · {D.ambition}
-              </p>
-            )}
             <p className="text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.5] tracking-[-0.01em]">{project.summary}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <PillLink href={project.url} tone="dark" external>
@@ -95,23 +87,22 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <section className="container-k mt-24 grid gap-14 sm:mt-36 lg:grid-cols-12" aria-labelledby="mission">
         <Reveal className="lg:col-span-6">
           <h2 id="mission" className="mono text-ink-2">
-            01 / Mission
+            01 / Focus
           </h2>
           <p className="mt-6 text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.025em]">{d ? d.pursue : project.challenge}</p>
-          {d && <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-2">{d.bound}</p>}
         </Reveal>
         <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.08}>
           <h2 className="mono text-ink-2">02 / Verified so far</h2>
           <dl className="mt-6 border-t border-hairline-strong">
             {project.facts.map((f) => (
               <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-hairline-strong py-4">
-                <dt className="mono text-ink-2">{f.label}</dt>
+                <dt className="text-[15px] leading-snug text-ink-2">{f.label}</dt>
                 <dd className="shrink-0 whitespace-nowrap text-right text-lg font-medium tracking-[-0.01em] tabular-nums">{f.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mono mt-4 text-ink-2/80">
-            {`From the venture's public record, marks frozen before the run.${d ? ` Level ${d.level} is the ambition, not a result.` : ""}`}
+          <p className="fine mt-4">
+            {`From the venture's public record, marks frozen before the run. The mission is an aim, not a result.`}
           </p>
         </Reveal>
       </section>

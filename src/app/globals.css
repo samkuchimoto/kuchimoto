@@ -95,6 +95,12 @@ html.lenis body {
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
   }
+  /* Notes: a sentence under a figure or a list (sources, caveats). Small, quiet, sentence case. */
+  .fine {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-ink-2);
+  }
   /* Statements: the serif, measured, never monumental. */
   .display {
     font-family: var(--font-serif);

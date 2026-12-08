@@ -28,6 +28,7 @@ const SITEMAP: Record<Lang, Column[]> = {
     {
       title: "Company",
       links: [
+        { href: "/company", label: "Company" },
         { href: "/investors", label: "Investors" },
         { href: "/partners", label: "Partners" },
         { href: "/legal", label: "Legal & Privacy" },
@@ -36,7 +37,7 @@ const SITEMAP: Record<Lang, Column[]> = {
     {
       title: "Contact",
       links: [
-        { href: "/contact", label: "Inquire" },
+        { href: "/contact", label: "Write to us" },
         { href: "/meet", label: "Book a meeting" },
       ],
     },

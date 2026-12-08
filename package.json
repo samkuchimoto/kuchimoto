@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint && node scripts/check-copy.mjs",
-    "check:copy": "node scripts/check-copy.mjs"
+    "check:copy": "node scripts/check-copy.mjs",
+    "check:directive": "node scripts/check-directive.mjs",
+    "check:records": "node scripts/check-records.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

@@ -1,10 +1,10 @@
 // Two languages (29 Nov 2026): English at the root, Japanese under /ja. English URLs never change.
-// The Japanese pages mirror the English ones; /ja/company exists in Japanese only.
+// The Japanese pages mirror the English ones (/company since 8 Dec 2026).
 
 export type Lang = "en" | "ja";
 
 /** English paths that have a Japanese page. Work case studies also exist at /ja/work/[slug]. */
-export const MIRRORED = ["/", "/research", "/work", "/consulting", "/studio", "/monographs", "/monographs/industrial-biochar", "/partners", "/contact", "/meet", "/legal", "/investors"];
+export const MIRRORED = ["/", "/research", "/work", "/consulting", "/studio", "/monographs", "/monographs/industrial-biochar", "/partners", "/contact", "/meet", "/legal", "/investors", "/company"];
 
 export const toJa = (path: string) => (path === "/" ? "/ja" : `/ja${path}`);
 

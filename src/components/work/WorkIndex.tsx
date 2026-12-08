@@ -10,7 +10,7 @@ import { ProjectCard } from "./ProjectCard";
 
 type View = "index" | "grid";
 
-/** The ventures, filterable by the level each pursues (an ambition), as an index (with a floating preview) or a grid. */
+/** The ventures, as an index (with a floating preview) or a grid; filters appear only when a shown venture has one. */
 export function WorkIndex() {
   const [filter, setFilter] = useState<ProjectFilter | "All">("All");
   const [view, setView] = useState<View>("index");
@@ -42,7 +42,10 @@ export function WorkIndex() {
   return (
     <div>
       <div className="flex flex-col gap-5 border-b border-hairline-strong pb-6 md:flex-row md:items-center md:justify-between">
-        <div role="group" aria-label="Filter by level" className="flex flex-wrap gap-2">
+        {FILTERS.length === 0 ? (
+          <p className="mono text-ink-2">{`${String(PROJECTS.length).padStart(2, "0")} ventures`}</p>
+        ) : (
+        <div role="group" aria-label="Filter" className="flex flex-wrap gap-2">
           {(["All", ...FILTERS] as const).map((f) => {
             const on = filter === f;
             return (
@@ -64,6 +67,7 @@ export function WorkIndex() {
             );
           })}
         </div>
+        )}
         <div role="group" aria-label="View" className="hidden gap-1 rounded-full bg-surface p-1 shadow-[0_0_0_1px_var(--color-hairline)] md:flex">
           {(["index", "grid"] as const).map((v) => (
             <button
@@ -106,11 +110,10 @@ export function WorkIndex() {
                 }`}
               >
                 <span className="mono col-span-1 text-ink-2">{p.index}</span>
-                <span className="col-span-5 text-[clamp(2rem,3.6vw,3.6rem)] leading-none font-medium tracking-[-0.04em] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
+                <span className="display col-span-5 text-[clamp(2rem,3.6vw,3.4rem)] leading-none transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
                   {p.name}
                 </span>
                 <span className="mono col-span-4 flex flex-col gap-1.5 text-ink-2">
-                  {p.direction && <span className="text-vermilion">Level {p.direction.level} · ambition</span>}
                   <span>{p.category.join(" · ")}</span>
                 </span>
                 <span className="mono col-span-2 flex items-center justify-end gap-2 text-ink-2">

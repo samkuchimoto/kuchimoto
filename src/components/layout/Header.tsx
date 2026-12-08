@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Arrow } from "@/components/ui/Icons";
 import { JA_NAV, JA_UI } from "@/data/ja";
-import { MEET } from "@/data/meet";
 import { NAV } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 import { LangSwitch } from "./LangSwitch";
@@ -13,7 +12,7 @@ import { LangSwitch } from "./LangSwitch";
 /**
  * The institutional header (3 Dec 2026, after hitachi.com and global.toyota): one solid white bar across the top,
  * the wordmark at the left, the sections in view on wide screens with a vermilion rule under the current one, and the
- * language, Meet and Inquire at the right. Below 1280 px the sections fold into a full-width panel under the bar.
+ * language and Contact at the right (8 Dec 2026: Meet moved to the contact page and the footer). Below 1280 px the sections fold into a full-width panel under the bar.
  */
 export function Header({ lang = "en" }: { lang?: Lang }) {
   const pathname = usePathname();
@@ -21,10 +20,7 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
   const nav = ja ? JA_NAV : NAV;
   const home = ja ? "/ja" : "/";
   const contact = ja ? "/ja/contact" : "/contact";
-  const inquire = ja ? JA_UI.inquire : "Inquire";
-  // Meet (30 Nov 2026): from any page, at any moment, a visitor can book a video call or ask to meet in person.
-  const meet = ja ? "/ja/meet" : "/meet";
-  const meetLabel = ja ? MEET.ja.nav : MEET.en.nav;
+  const inquire = ja ? JA_UI.inquire : "Contact";
   const [open, setOpen] = useState(false);
   const [openedAt, setOpenedAt] = useState(pathname);
   const panel = useRef<HTMLDivElement>(null);
@@ -90,15 +86,6 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
           >
             {ja ? "EN" : "日本語"}
           </LangSwitch>
-          <Link
-            href={meet}
-            aria-label={ja ? `${meetLabel}：ビデオ通話・対面` : `${meetLabel}: book a video call or meeting`}
-            aria-current={pathname === meet ? "page" : undefined}
-            className="flex h-10 items-center gap-2 px-3 text-[14px] text-ink transition-colors hover:text-ink-2"
-          >
-            {meetLabel}
-            <span className="block h-[5px] w-[5px] rounded-full bg-vermilion" aria-hidden="true" />
-          </Link>
           <Link
             href={contact}
             className="group ml-1 hidden h-10 items-center gap-3 rounded-[2px] bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-black sm:flex"
