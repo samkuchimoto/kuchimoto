@@ -1,6 +1,6 @@
 // scripts/check-records.mjs (8 Dec 2026): the site's figures against the ventures' live records, so a tally typed here
 // cannot drift from the ledger it quotes. Run `npm run check:records` before a push that touches figures.
-// Today: Manakael's ledger tally, Goren's ledger count, Halo's test tally. Add a venture by adding a probe. A site figure
+// Today: Manakael's ledger tally, Goren's ledger (results, passed, failed), Halo's test tally. Add a venture by adding a probe. A site figure
 // that states only a total is checked on the total.
 
 import { readFileSync } from "node:fs";
@@ -27,26 +27,38 @@ const probes = [
     },
   },
   {
-    // The ledger holds hashes, not verdicts, so this checks the count: every result entry is a test run or blocked.
-    name: "Goren Harvest ledger (tests run + blocked)",
+    // Each result entry carries passed: true, false, or null when the test could not run (blocked).
+    name: "Goren Harvest ledger (results / passed / failed)",
     url: "https://gorenharvest.com/research/data/ledger.jsonl",
     live: (text) => {
-      const n = text.split("\n").filter((l) => /"kind"\s*:\s*"result"/.test(l)).length;
-      return n ? { total: n, passed: 0, failed: 0 } : null;
+      const results = [];
+      for (const line of text.split("\n")) {
+        try {
+          const e = JSON.parse(line);
+          if (e.kind === "result") results.push(e);
+        } catch {
+          // not a JSON line
+        }
+      }
+      if (!results.length) return null;
+      return {
+        total: results.length,
+        passed: results.filter((e) => e.passed === true).length,
+        failed: results.filter((e) => e.passed === false).length,
+      };
     },
     site: () => {
-      const runBlocked = (m) => m && { total: +m[1] + +m[2], passed: 0, failed: 0 };
-      const p = read("src/data/projects.ts").match(/before its data: (\d+) run, \d+ passed, \d+ failed, (\d+) blocked/);
-      const i = read("src/data/investors.ts").match(/"(\d+) tests run · \d+ passed · \d+ failed · (\d+) blocked/);
-      const r = read("src/data/research.ts").match(/"(\d+) tests run: \d+ passed, \d+ failed, (\d+) blocked/);
-      const ij = read("src/data/investors.ts").match(/"テスト(\d+)件 · 合格 \d+ · 不合格 \d+ · 未実行 (\d+)/);
-      const rj = read("src/data/research.ts").match(/line: "実施したテスト(\d+)件：合格\d+件、不合格\d+件、実行できず(\d+)件/);
+      // Each site line states run, passed, failed and blocked; the ledger's results are run + blocked.
+      const tally = (m) => m && { total: +m[1] + +m[4], passed: +m[2], failed: +m[3] };
+      const pr = read("src/data/projects.ts");
+      const inv = read("src/data/investors.ts");
+      const res = read("src/data/research.ts");
       return [
-        ["projects.ts", runBlocked(p)],
-        ["investors.ts", runBlocked(i)],
-        ["research.ts", runBlocked(r)],
-        ["investors.ts (ja)", runBlocked(ij)],
-        ["research.ts (ja)", runBlocked(rj)],
+        ["projects.ts", tally(pr.match(/before its data: (\d+) run, (\d+) passed, (\d+) failed, (\d+) blocked/))],
+        ["investors.ts (en)", tally(inv.match(/"(\d+) tests run · (\d+) passed · (\d+) failed · (\d+) blocked/))],
+        ["investors.ts (ja)", tally(inv.match(/"テスト(\d+)件 · 合格 (\d+) · 不合格 (\d+) · 未実行 (\d+)/))],
+        ["research.ts (en)", tally(res.match(/"(\d+) tests run: (\d+) passed, (\d+) failed, (\d+) blocked/))],
+        ["research.ts (ja)", tally(res.match(/line: "実施したテスト(\d+)件：合格(\d+)件、不合格(\d+)件、実行できず(\d+)件/))],
       ];
     },
   },

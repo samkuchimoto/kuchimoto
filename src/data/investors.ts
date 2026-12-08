@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael b5f8a01 (ledger 37 results, 15 passed, 22 failed; H23 and H24 failed, H25 passed), Halo /api/record at
-// 17f97bb (18 tests; B1 passed, X2 failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 2 blocked: G18, G21; G20 Goren-Path v1 failed), Ittsui 61b5c32
+// 17f97bb (18 tests; B1 passed, X2 failed), Goren ledger.jsonl (18 run, 5 passed, 13 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -147,6 +147,7 @@ const en = {
       figure: { value: "18%", label: "Goren-Char's typical miss on biochar carbon loss in 75 held-out laboratory series, against 24% for the best published law" },
       shown: [
         "Goren-Char v1, frozen before the run: on 75 laboratory series it never saw, a typical miss of 18% against 24% for the best published law, with no bias. All 3 marks passed.",
+        "Goren-Cyan v1, frozen before the run, computes what processing leaves of cassava's cyanogens. On 14 foods from 4 studies (Tanzania, Colombia, Malawi, Benin): a typical miss of 19% against 40% for its training trial's retention; 13 of 14 inside its range; no large bias. All 3 marks passed. One test so far; computed, not a safety test.",
         "Biochar and water, in 55 studies an earlier synthesis never saw: about +47% plant-available water in coarse soils, +30% in medium, +15% in fine.",
         "A published equation with lignin, ash and kiln temperature cut the feedstock error from 17% to 11% on 26 feedstocks held out.",
       ],
@@ -155,12 +156,14 @@ const en = {
         "Goren-SPMO, a soil law that remembers its wet and dry path. Taught: following a path closely is not knowing the next one. It tracked spring and summer five times better than the plain curve, then missed the autumn (error 0.047 against 0.044).",
         "Reading soil carbon by its light outside the USA: 0.69 and 0.70 agreement where 0.80 was needed. Taught: it needs local samples, and 50 are not yet enough.",
         "Goren-Char is checked on laboratory series only; its 100-year value cannot be checked yet.",
+        "Goren-Cyan: 8 of the 14 foods come from one Colombian trial, the gain against whole roots was small, and one gari held 72 hours kept 2.4 times the computed amount. Its first test, on others' foods (G21), could not run: 1 eligible product where 8 were needed.",
       ],
       next: ["Goren-Char on new incubations, frozen before the data."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "17 tests run · 4 passed · 13 failed · 2 blocked, all kept", href: `${G}/research` },
+      record: { line: "18 tests run · 5 passed · 13 failed · 2 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
+        { kind: "tool", label: "Cassava engine", line: "What processing leaves of cassava's cyanogens", href: `${G}/research/cassava` },
         { kind: "tool", label: "Goren-Char v1, replayed", line: "The model on each of the 75 held-out incubations", href: `${G}/research#demo` },
         { kind: "tool", label: "Food pilot", line: "Listings and reservations, a pilot", href: `${G}/food` },
         { kind: "record", label: "Research record", line: "Check the ledger in your browser", href: `${G}/research` },
@@ -346,6 +349,7 @@ const ja: typeof en = {
       figure: { value: "18%", label: "除外した75の実験室系列で、Goren-Char のバイオ炭の炭素減少の典型的な誤差。最良の公開法則は 24%" },
       shown: [
         "実行前に固定した Goren-Char v1：見ていない75の実験室系列で、典型的な誤差 18%（最良の公開法則は 24%）、偏りなし。3つの基準すべてに合格。",
+        "実行前に固定した Goren-Cyan v1 は、加工のあとにキャッサバの食べ物に残るシアン化合物を計算します。4本の研究（タンザニア、コロンビア、マラウイ、ベナン）の14の食べ物で、典型的な誤差 19%（学習に使った試験の残存率では 40%）、14のうち13が予測の幅の内側、大きな偏りなし。3つの基準すべてに合格。テストはまだ1回です。計算であり、安全性の試験ではありません。",
         "バイオ炭と水：以前の統合研究が含まなかった55本の研究で、植物が使える水は粗い土で約 +47%、中間の土で +30%、細かい土で +15%。",
         "リグニン・灰分・炭化温度を使う公開の式で、除外した26種の原料の誤差が 17% から 11% に。",
       ],
@@ -354,12 +358,14 @@ const ja: typeof en = {
         "Goren-SPMO（乾湿の履歴を記憶する土の法則）。学んだこと：たどった道を正確に覚えても、次の道がわかるわけではない。春と夏は標準的な曲線の5倍正確でしたが、秋は外れました（誤差 0.047、標準的な曲線は 0.044）。",
         "米国外で光から土壌炭素を読む：一致度 0.69 と 0.70（基準は 0.80）。学んだこと：現地の試料が必要で、50点ではまだ足りない。",
         "Goren-Char の検証は実験室の系列のみ。100年後の値はまだ確かめられません。",
+        "Goren-Cyan：14のうち8つはコロンビアの1つの試験のもの。丸ごとの根と比べた改善は小さく、72時間置いたガリ1つは計算の2.4倍が残りました。他者の食べ物での最初のテスト（G21）は実行できませんでした（必要な8製品に対し、条件を満たすものは1つ）。",
       ],
       next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト17件 · 合格 4 · 不合格 13 · 未実行 2、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト18件 · 合格 5 · 不合格 13 · 未実行 2、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
+        { kind: "tool", label: "キャッサバのエンジン", line: "加工のあとにキャッサバのシアン化合物がどれだけ残るか", href: `${G}/ja/research/cassava` },
         { kind: "tool", label: "Goren-Char v1 の再生", line: "除外した75の培養試験それぞれでのモデル", href: `${G}/ja/research#demo` },
         { kind: "tool", label: "食のパイロット", line: "出品と予約、試験運用", href: `${G}/ja/food` },
         { kind: "record", label: "研究の記録", line: "記録簿をブラウザで検証", href: `${G}/ja/research` },

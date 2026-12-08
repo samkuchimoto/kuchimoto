@@ -5,8 +5,8 @@
 // research notes on manakael.com follow the same rule). Updated later on 4 Dec for H4, H9, H11, H12 and research notes
 // 1 (v2) to 3: what is shown is kept apart from what is not yet shown and from what comes next.
 // 8 Dec 2026, the founder's directive (CLAUDE.md): research in four ventures, each with its own mission; Manakael's
-// record in full, then the others' records, each read from that venture's own record (Goren 17 run, 4 passed, 13 failed,
-// 2 blocked: G18, G21; Ittsui R1 7 of 7 in simulation; Halo 18 tests, B1 passed, X1, X1b and X2 failed). Transfer is stated as tested, never as shown.
+// record in full, then the others' records, each read from that venture's own record (Goren 18 run, 5 passed, 13 failed,
+// 2 blocked: G18, G21; G22 passed; Ittsui R1 7 of 7 in simulation; Halo 18 tests, B1 passed, X1, X1b and X2 failed). Transfer is stated as tested, never as shown.
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
 export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "failed" | "mixed" | "open";
@@ -51,7 +51,7 @@ export const RESEARCH = {
     note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
     physicalTitle: "The other ventures' records.",
     physical: [
-      { href: "https://gorenharvest.com/research", title: "Goren Harvest · research ledger", line: "17 tests run: 4 passed, 13 failed, 2 blocked. Goren-Char v1 missed by 18% on 75 held-out incubations, against 24% for the best published law." },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · research ledger", line: "18 tests run: 5 passed, 13 failed, 2 blocked. Goren-Char v1 missed by 18% on 75 held-out incubations, against 24% for the best published law." },
       { href: "https://ittsuiworks.com/results", title: "Ittsui Works · results", line: "R1: 7 of 7 frozen pass marks met, in simulation. No hardware test yet. An earlier model of trade work: 0 of 5 on 151 real projects." },
       { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · test record", line: "18 tests run. B1: the day planner 4.13% longer than PyVRP on average and 1.4% shorter than OR-Tools in total, on 56 standard routing instances. X2: on 14,638 real repairs, the live engine priced 11.2% at a loss against 9.5% for LightGBM; failed. Engines 1.2 and 1.3 passed every mark in simulation and failed against the plan on 151 real projects. Pricing stays on 1.1." },
     ] as ResearchNote[],
@@ -112,7 +112,7 @@ export const RESEARCH = {
     note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
     physicalTitle: "ほかの事業の記録。",
     physical: [
-      { href: "https://gorenharvest.com/research", title: "Goren Harvest · 研究の台帳", line: "実施したテスト17件：合格4件、不合格13件、実行できず2件。Goren-Char v1 の典型的な誤差は、見ていない75件の培養試験で 18%（最良の公開式は 24%）。" },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · 研究の台帳", line: "実施したテスト18件：合格5件、不合格13件、実行できず2件。Goren-Char v1 の典型的な誤差は、見ていない75件の培養試験で 18%（最良の公開式は 24%）。" },
       { href: "https://ittsuiworks.com/results", title: "Ittsui Works · 結果", line: "R1：事前に固定した7項目の基準をすべて達成（シミュレーション）。実機での試験はまだありません。以前の現場作業のモデルは、実在する151件で5基準すべて不合格。" },
       { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · テストの記録", line: "実施したテスト18件。B1：標準的な配送ルート問題56件で、1日の計画は PyVRP より平均 4.13% 長く、OR-Tools より合計 1.4% 短い結果でした。X2：実際の修理14,638件で、本番のエンジンの赤字は 11.2%（LightGBM は 9.5%）、不合格。エンジン 1.2 と 1.3 はシミュレーションですべての基準に合格し、実在する151件のプロジェクトでは計画値との比較で不合格。価格は 1.1 のままです。" },
     ] as ResearchNote[],
