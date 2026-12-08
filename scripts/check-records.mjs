@@ -1,6 +1,7 @@
 // scripts/check-records.mjs (8 Dec 2026): the site's figures against the ventures' live records, so a tally typed here
 // cannot drift from the ledger it quotes. Run `npm run check:records` before a push that touches figures.
-// Today: Manakael's ledger tally (manakael.com/mission). Add a venture by adding a probe.
+// Today: Manakael's ledger tally, Goren's ledger count, Halo's test tally. Add a venture by adding a probe. A site figure
+// that states only a total is checked on the total.
 
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -45,6 +46,34 @@ const probes = [
       ];
     },
   },
+  {
+    // Halo's record API: a test counts as run unless it is planned, frozen and waiting, or not built.
+    name: "Halo test record (run / passed / failed)",
+    url: "https://halohappyhomes.com/api/record",
+    live: (text) => {
+      const list = JSON.parse(text).record;
+      if (!Array.isArray(list)) return null;
+      const run = list.filter((t) => t.verdict && !/^(Planned|Waiting|Not built|Frozen)/i.test(t.verdict));
+      return {
+        total: run.length,
+        passed: run.filter((t) => /^Passed/i.test(t.verdict)).length,
+        failed: run.filter((t) => /^Failed/i.test(t.verdict)).length,
+      };
+    },
+    site: () => {
+      const totalOnly = (m) => m && { total: +m[1] };
+      const tally = (m) => m && { total: +m[1], passed: +m[2], failed: +m[3] };
+      const inv = read("src/data/investors.ts");
+      const res = read("src/data/research.ts");
+      return [
+        ["projects.ts", totalOnly(read("src/data/projects.ts").match(/"Tests run, failures kept", value: "(\d+)"/))],
+        ["investors.ts (en)", tally(inv.match(/"(\d+) tests run · (\d+) passed · \d+ tie · (\d+) failed/))],
+        ["investors.ts (ja)", tally(inv.match(/"テスト(\d+)件 · 合格 (\d+) · 引き分け \d+ · 不合格 (\d+)/))],
+        ["research.ts (en)", totalOnly(res.match(/test record", line: "(\d+) tests run\./))],
+        ["research.ts (ja)", totalOnly(res.match(/line: "実施したテスト(\d+)件/))],
+      ];
+    },
+  },
 ];
 
 let bad = 0;
@@ -62,9 +91,10 @@ for (const probe of probes) {
     continue;
   }
   for (const [file, here] of probe.site()) {
-    const same = here && here.total === live.total && here.passed === live.passed && here.failed === live.failed;
+    const same =
+      here && here.total === live.total && (here.passed ?? live.passed) === live.passed && (here.failed ?? live.failed) === live.failed;
     if (!same) bad++;
-    console.log(`${same ? "ok" : "STALE"} ${probe.name} in ${file}: site ${here ? `${here.total}/${here.passed}/${here.failed}` : "not found"}, live ${live.total}/${live.passed}/${live.failed}`);
+    console.log(`${same ? "ok" : "STALE"} ${probe.name} in ${file}: site ${here ? `${here.total}/${here.passed ?? "-"}/${here.failed ?? "-"}` : "not found"}, live ${live.total}/${live.passed}/${live.failed}`);
   }
 }
 if (bad) {

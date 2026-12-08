@@ -1,7 +1,7 @@
 // The portfolio (8 Dec 2026, the founder's institutional directive; see CLAUDE.md). Each shown venture carries its own
 // founder-approved mission, from that venture's repository CLAUDE.md, in public wording (no internal level), never shown
 // as a result. "facts" and "architecture" hold only what the venture's public record shows (checked 8 Dec 2026:
-// manakael b7d7bb6, peah 8362c29, ittsuiworks 61b5c32, Halo 8ec5464 and its record.ts). The ones in HIDDEN are kept, not shown.
+// manakael b5f8a01, peah 8362c29, ittsuiworks 61b5c32, Halo 4712811 and its /api/record, B1 added 8 Dec). The ones in HIDDEN are kept, not shown.
 // Images and videos live at the paths given, so a new asset replaces the old one by keeping its file name.
 
 export type ProjectFilter = "Engineering" | "Platforms" | "B2B" | "Commerce" | "Mobile";
@@ -62,18 +62,19 @@ const ALL_PROJECTS: Project[] = [
     architecture: [
       "First investigations: the sky. Space and astrophysics are where the work began, not its boundary.",
       "People state the principles: conservation, symmetry, simplicity. From a few observations, the model infers the law those principles allow, with its uncertainty.",
-      "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs: 36 results so far, 14 passed, 22 failed, all kept.",
+      "Data checks the model, it never feeds it. Each test is written down with its pass mark, and its method frozen in a ledger, before it runs: 37 results so far, 15 passed, 22 failed, all kept.",
       "Tested on known physics first: Neptune recovered from Uranus alone, 2.9° from where it was the night it was found; Jupiter, never seen, predicted 10 years ahead to 0.062 AU. These test the method; they are not discoveries.",
       "Visitors from other stars: from ten days of positions taken from JPL's orbits, one a day with noise added, the arrival speed of 'Oumuamua, Borisov and 3I/ATLAS within 1.9% to 7.3%. Real nights at a telescope are sparser; not yet tested. The first version failed on Borisov, and the failure stays on the record.",
       "Engineering from law: the published model of the Sun's gravitational lens, reproduced within 0.7%, then applied to 126 known rocky planets and to Earth twins of 164 Sun-like stars: what each map would take, and what limits it.",
       "Star sizes from light and law: 2.1% on 153 stars, with nothing fitted to measured sizes. Interferometry needs 1%; not reached, and on the record.",
+      "Unseen or law, live with an API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
     ],
     stack: ["Python", "NumPy & SciPy", "JPL Horizons data", "Vanilla JS modules", "Custom bundler & pre-renderer", "node:test"],
     facts: [
       { label: "Neptune, recovered from Uranus alone", value: "2.9°" },
       { label: "Gravity's law, from 12 noisy positions of Mars over 60 days", value: "−1.995" },
       { label: "Jupiter, never seen, 10 years ahead", value: "0.062 AU" },
-      { label: "Results on the ledger, passed and failed", value: "14 · 22" },
+      { label: "Results on the ledger, passed and failed", value: "15 · 22" },
     ],
   },
   {
@@ -102,6 +103,7 @@ const ALL_PROJECTS: Project[] = [
       "Engines: a job becomes tasks with standard minutes, in 14 trades and home cleaning. Time is a range; the price keeps a chosen margin unless the job runs past its 80th-percentile time, with the exact chance of a loss at any price.",
       "Learning: each company's finished jobs correct the engine, only where jobs left out show the correction helps.",
       "Day plans: people, skills, time windows and travel in one search. Against a dispatcher on 30 seeded days: 232 to 129 km of driving and 243 to 11 minutes late a weekday.",
+      "Benchmark B1, frozen before it ran: the day planner against PyVRP and Google OR-Tools on the 56 Solomon routing instances. Feasible on 56 of 56; routes 4.13% longer than PyVRP on average, never shorter on any instance; 1.4% shorter than OR-Tools in total, shorter on 31 of 56. Standard instances, not working days.",
       "Engines 1.2 and 1.3, each frozen and hashed before it ran, passed every mark in simulation (R6c, R6d) and failed against the plan on 151 real projects (X1, X1b). Taught: a project's overrun looks like a chance of a large overrun, not one factor for every activity. Pricing stays on 1.1.",
       "Infrastructure: an API (OpenAPI 3.1) for estimates, contract risk, day plans and public tenders, read and costed.",
       "Where it runs: the marketplace, Halo Business and Halo Operations. Real jobs measured so far: 0.",
@@ -110,7 +112,7 @@ const ALL_PROJECTS: Project[] = [
     facts: [
       { label: "Jobs at a loss, engine vs best price list (simulated)", value: "6.1% vs 13.2%" },
       { label: "Driving a weekday, planner vs dispatcher (seeded)", value: "129 vs 232 km" },
-      { label: "Tests run, failures kept", value: "16" },
+      { label: "Tests run, failures kept", value: "17" },
       { label: "Real jobs measured", value: "0" },
     ],
   },

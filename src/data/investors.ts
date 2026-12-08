@@ -1,8 +1,8 @@
 // Investors (7 Dec 2026), repositioned 8 Dec 2026 by the founder's institutional directive (CLAUDE.md): each venture shown
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
-// Figures rechecked 8 Dec 2026: Manakael 6fe141a (ledger 36 results, 14 passed, 22 failed; H23 and H24 failed), Halo record.ts at
-// 8ec5464 (16 tests; R6d passed, X1b failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 1 blocked; G20 Goren-Path v1 failed), Ittsui 61b5c32
+// Figures rechecked 8 Dec 2026: Manakael b5f8a01 (ledger 37 results, 15 passed, 22 failed; H23 and H24 failed, H25 passed), Halo /api/record at
+// 4712811 (17 tests; B1 passed, X1b failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 1 blocked; G20 Goren-Path v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -79,19 +79,23 @@ const en = {
         "Visitors from other stars, from 10 days of positions taken from JPL's orbits with noise added: arrival speed within 1.9% to 7.3% for 'Oumuamua, Borisov and 3I/ATLAS.",
         "The Sun's gravitational lens, checked against exact wave optics: a sharp map of a planet takes 116 times the published time, the scaling Willems found in 2018.",
       ],
-      testing: ["Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far."],
+      testing: [
+        "Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far.",
+        "Unseen or law, live with an API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
+      ],
       limits: [
         "Star sizes to 1%, the bar interferometry sets: best 2.1% on 153 stars, with nothing fitted. Not reached.",
         "Maps through the Sun's lens: regularised reconstruction did not remove the penalty, and on real, cloudy images of the Earth (H23) it stayed at 98 to 143 times the published time. Failed, kept.",
       ],
       next: ["The four challenges on manakael.com: map an Earth around another Sun at 10 to 25 km, read its air, find it first, know a star's size to 1%."],
       uses: ["Mission design for solar-lens and starshade missions, orbit determination, exoplanet surveys, and physical models wherever data is scarce."],
-      record: { line: "Hashed ledger: 36 results · 14 passed · 22 failed, all kept", href: `${M}/mission` },
+      record: { line: "Hashed ledger: 37 results · 15 passed · 22 failed, all kept", href: `${M}/mission` },
       doors: [
         { kind: "record", label: "Mission and tally", line: "The mission, and every result counted from the ledger", href: `${M}/mission` },
         { kind: "tool", label: "The model, live", line: "Learn a law from a few positions", href: M },
         { kind: "tool", label: "Challenges", line: "Each with its law, its result and its next action", href: `${M}/challenges` },
         { kind: "tool", label: "Your sky", line: "The real sky above you, and beyond it", href: `${M}/sky` },
+        { kind: "tool", label: "Unseen or law", line: "Unseen sources, or a law that must change, with a proof", href: `${M}/unseen` },
         { kind: "note", label: "Research notes", line: "Six notes, versioned, with their result files", href: `${M}/papers` },
         { kind: "note", label: "Note 5 · The Sun's lens and its starshade", line: "What a working shade needs, and what failed", href: `${M}/papers/sgl-starshade/v1` },
         { kind: "api", label: "Visitor API", line: "A visitor from other stars, read from 14 days, as JSON", href: `${M}/api/v1/csndo/visitor?id=v0&days=14` },
@@ -108,6 +112,7 @@ const en = {
       shown: [
         "Learning from 60 finished jobs: work done within the planned time rose from 39% to 80%; the median time error fell from 24% to 13% (simulated).",
         "Day plans against a dispatcher: 232 to 129 km of driving and 243 to 11 minutes late, a weekday (simulated).",
+        "Test B1, frozen and hashed before it ran: the day planner against PyVRP 0.14.1 and Google OR-Tools 9.15 on the 56 Solomon routing instances, each given at least the planner's time. Feasible on 56 of 56; 4.13% longer than PyVRP on average and never shorter on any instance; 1.4% shorter than OR-Tools in total (57,234 against 58,024), shorter on 31 of 56. Standard instances, not working days.",
         "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
         "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
@@ -118,7 +123,7 @@ const en = {
       ],
       next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). A next engine needs real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "16 tests run · 6 passed · 1 tie · 6 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "17 tests run · 7 passed · 1 tie · 6 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
         { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
@@ -269,19 +274,23 @@ const ja: typeof en = {
         "恒星間天体を、JPL の軌道から取りノイズを加えた10日間の位置から読む：オウムアムア、ボリソフ、3I/ATLAS の到来速度を 1.9〜7.3% の誤差で。",
         "太陽の重力レンズを厳密な波動光学で検証：惑星の精細な地図には公表値の116倍の時間がかかる。Willems が2018年に示したスケーリングです。",
       ],
-      testing: ["恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。"],
+      testing: [
+        "恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。",
+        "Unseen or law（API 付きで公開）：観測値が法則から外れたとき、見えない源で説明できるのか、法則を変えるべきかを判定し、誰でも確かめられる証明を示します。シミュレーションで検証：H24 は5つの予測のうち1つを僅差で外し、H25 は合格。",
+      ],
       limits: [
         "干渉計が求める恒星の大きさ 1%：最良で153個の恒星に 2.1%（当てはめなし）。未達。",
         "太陽のレンズによる地図：正則化した再構成でも不利は消えず、雲のある実際の地球画像（H23）では公表値の98〜143倍の時間のままでした。不合格、記録に残しています。",
       ],
       next: ["manakael.com の4つの課題：別の太陽をめぐる地球を 10〜25 km で描く、その大気を読む、最初に見つける、恒星の大きさを 1% で知る。"],
       uses: ["太陽重力レンズやスターシェードの探査計画、軌道決定、系外惑星の探索、そしてデータの乏しいあらゆる物理モデル。"],
-      record: { line: "ハッシュ付き記録簿：結果 36件 · 合格 14 · 不合格 22、すべて記録", href: `${M}/mission` },
+      record: { line: "ハッシュ付き記録簿：結果 37件 · 合格 15 · 不合格 22、すべて記録", href: `${M}/mission` },
       doors: [
         { kind: "record", label: "使命と集計（英語）", line: "使命と、記録簿から数えたすべての結果", href: `${M}/mission` },
         { kind: "tool", label: "モデルを動かす（英語）", line: "わずかな位置から法則を学ぶ", href: M },
         { kind: "tool", label: "課題（英語）", line: "法則、結果、次の行動", href: `${M}/challenges` },
         { kind: "tool", label: "あなたの空（英語）", line: "頭上の本物の空と、その先", href: `${M}/sky` },
+        { kind: "tool", label: "Unseen or law（英語）", line: "見えない源か、変えるべき法則か。証明付き", href: `${M}/unseen` },
         { kind: "note", label: "研究ノート（英語）", line: "版を重ねて公開、結果ファイル付きの6本", href: `${M}/papers` },
         { kind: "note", label: "ノート 5 · 太陽のレンズとスターシェード（英語）", line: "機能するシェードの条件と、不合格だったこと", href: `${M}/papers/sgl-starshade/v1` },
         { kind: "api", label: "恒星間天体 API", line: "14日間の観測から読んだ天体（JSON）", href: `${M}/api/v1/csndo/visitor?id=v0&days=14` },
@@ -298,6 +307,7 @@ const ja: typeof en = {
       shown: [
         "完了した60件の仕事から学習：予定時間内に終わる仕事が 39% から 80% に、所要時間の誤差の中央値が 24% から 13% に（シミュレーション）。",
         "配車担当者との比較：平日の移動 232 km → 129 km、遅れ 243 分 → 11 分（シミュレーション）。",
+        "実行前に固定しハッシュで記録したテスト B1：1日の計画を、PyVRP 0.14.1 と Google OR-Tools 9.15 と、標準的な配送ルート問題（Solomon）56件で比較（どちらにも同じ以上の計算時間）。56件すべてで実行可能。PyVRP より平均 4.13% 長く、より短かった問題は1件もありません。OR-Tools より合計 1.4% 短く（57,234 対 58,024）、56件中31件で短い結果でした。標準問題であり、実際の稼働日ではありません。",
         "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
         "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
@@ -308,7 +318,7 @@ const ja: typeof en = {
       ],
       next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンには、まだ使っていない実データが必要です。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト16件 · 合格 6 · 引き分け 1 · 不合格 6（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト17件 · 合格 7 · 引き分け 1 · 不合格 6（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
         { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
