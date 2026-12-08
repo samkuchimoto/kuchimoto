@@ -34,6 +34,16 @@ const RULES = [
   // (?<!-) leaves HTML tokens such as autocomplete="address-level2" alone.
   { name: "level classification", re: /(?<!-)\bLevels? ?[1-5]\b|\b(five|four)[- ]levels?\b|\blevel (four|five)\b|technological hierarchy/i },
   { name: "level classification (Japanese)", re: /レベル ?[1-5１-５]|[1-5１-５]つのレベル|技術の階層/u },
+  // Ambition is never a claim of achieved superiority (founder, 8 Dec 2026): leadership is earned by evidence, so no
+  // leadership claim, and a comparison only beside the record test that shows it (R6d, X1b, B1, H24, G17...).
+  // Plural "industry leaders" (others, as in the biochar monograph) is not a claim about us.
+  {
+    name: "leadership claim",
+    re: /world['’]s (leading|first|best|most advanced|foremost)|\b(market|industry)[- ](leader|leading)\b|\bleading (technology|research|engineering|AI|scientific) (company|firm|institution|lab|laboratory|organi[sz]ation)\b|\bbest[- ]in[- ]class\b|\bworld[- ]class\b|\bcutting[- ]edge\b|\bstate-of-the-art\b/i,
+  },
+  { name: "leadership claim (Japanese)", re: /世界トップ|世界有数|世界一|業界トップ|最先端|リーディングカンパニー/u },
+  { name: "superiority without a test id", re: /\b(superior\w*|outperform\w*)\b/i, unless: /\b[A-Z]{1,2}\d+[a-z]?\b/ },
+  { name: "superiority without a test id (Japanese)", re: /優位|優れ|上回/u, unless: /\b[A-Z]{1,2}\d+[a-z]?\b/ },
 ];
 
 const TEXT = /\.(tsx?|jsx?|mjs|cjs|json|md|mdx|txt|css|html|xml|svg|webmanifest|yml|yaml)$/i;
@@ -65,7 +75,7 @@ for (const f of files) {
   lines.forEach((line, i) => {
     for (const r of RULES) {
       const m = line.match(r.re);
-      if (m) hits.push(`${f}:${i + 1}  ${r.name}: "${m[0]}"`);
+      if (m && !(r.unless && r.unless.test(line))) hits.push(`${f}:${i + 1}  ${r.name}: "${m[0]}"`);
     }
   });
 }
@@ -74,7 +84,7 @@ if (hits.length) {
   console.error(`check:directive FAILED: ${hits.length} public line(s) carry what the founder keeps internal.`);
   for (const h of hits.slice(0, 60)) console.error("  " + h);
   if (hits.length > 60) console.error(`  ... and ${hits.length - 60} more`);
-  console.error("Public pages show the work, not the foundation or the levels (founder, 8 Dec 2026). See CLAUDE.md.");
+  console.error("Public pages show the work, not the foundation, the levels or unearned claims (founder, 8 Dec 2026). See CLAUDE.md.");
   process.exit(1);
 }
-console.log(`check:directive ok: ${files.length} public files, no religious references, Hebrew or level classifications.`);
+console.log(`check:directive ok: ${files.length} public files, no religious references, Hebrew, level classifications or unsupported leadership claims.`);

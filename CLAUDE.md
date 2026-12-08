@@ -30,6 +30,9 @@ correspondence without his explicit authorization.
   "pursues Level N") never appear on the site. Public copy is short, institutional and international.
 - **The site shows the work:** what was built, how it was tested, the results (failures included), and what is being
   investigated next. Ambition is shown through that work, never through labels.
+- **Claims are earned by evidence.** No leadership claim about Kuchimoto or a venture, in any language (the check lists
+  the phrases), and a "better than" claim only beside the record test that shows it. No competitive claim about a
+  venture until its own record shows it (Halo's B1 and X2 benchmarks had no result on 8 Dec 2026).
 - **Enforced:** `npm run check:directive` (scripts/check-directive.mjs) scans every tracked text file; the founder's
   pre-push hook runs it and refuses the push if it fails. Loosening a rule needs his explicit authorization; adding one
   needs none. Run it with `--built` after a build to scan the rendered pages too.
@@ -68,7 +71,8 @@ correspondence without his explicit authorization.
 ## Build and deploy
 
 - `npx next build --webpack` (Turbopack fails on Noto Sans JP).
-- `npm run lint` (ESLint and the copy check) and `npm run check:directive` before every push.
+- `npm run lint` (ESLint and the copy check) and `npm run check:directive` before every push; `npm run check:records` when a
+  venture's figures change (Manakael tally, Goren ledger count, against the live records).
 - Push to origin main (Vercel deploys). Then check the live pages with the `k_lang=en` cookie: Japanese IPs are
   redirected to /ja.
 - Share cards: public/og/*.jpg. Japanese company profile: `scripts/build-profile-pdf.mjs` (reads JA_PROJECTS).
