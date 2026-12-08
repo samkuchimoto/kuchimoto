@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael (ledger 38 results, 16 passed, 22 failed; H23 and H24 failed, H25 and H26 passed), Halo /api/record at
-// 2ff3129 (19 tests; B1 and B2 passed, X2 failed), Goren ledger.jsonl (18 run, 5 passed, 13 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed), Ittsui 61b5c32
+// /api/record (20 tests; B1, B2 and C1 passed, X2 failed), Goren ledger.jsonl (19 run, 5 passed, 14 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed, G23 Goren-DM v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -117,6 +117,7 @@ const en = {
         "Day plans against a dispatcher: 232 to 129 km of driving and 243 to 11 minutes late, a weekday (simulated).",
         "Test B1, frozen and hashed before it ran: the day planner against PyVRP 0.14.1 and Google OR-Tools 9.15 on the 56 Solomon routing instances, each given at least the planner's time. Feasible on 56 of 56; 4.13% longer than PyVRP on average and never shorter on any instance; 1.4% shorter than OR-Tools in total (57,234 against 58,024), shorter on 31 of 56. Standard instances, not working days.",
         "Test B2, frozen and hashed before it ran (simulated): planning a day on each job's range of times, planner 2 had a 26.7% lower expected day cost than PyVRP planning on P80 buffers, and 44.6% lower than PyVRP on medians, over 40 simulated working days. It drove 22% more than PyVRP on medians. The planner was given the true ranges; not yet tested on real days.",
+        "Test C1, frozen and hashed before it ran: planner 2 against dispatching as property-operations tools document it (by hand, routes ordered per person, a primary and backup cleaner), on the booking calendars of 1,600 vacation-rental homes in 9 US cities over 28 days (2,731 turnovers). Turnovers finished after check-in: 3.4% against 6.1%; pay and mileage within 0.6%. Job times simulated from the engine; the tools' methods emulated from their documentation; turnovers only.",
         "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
         "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
@@ -128,7 +129,7 @@ const en = {
       ],
       next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). The next engine prices an overrun as a chance and a size, tested on real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "19 tests run · 8 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "20 tests run · 9 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
         { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
@@ -154,14 +155,15 @@ const en = {
       ],
       testing: [],
       limits: [
+        "Goren-DM v1, cassava root dry matter from the season's water, frozen before its test (G23): on 39 unseen CIAT seasons it missed by 2.28 points, behind a published rainfall regression (1.67), a ridge regression (1.89) and the site mean (1.96), and ahead only of a crop model's fixed 30% (2.49) and the harvest calendar (2.81). Taught: water acts at two time scales in opposite directions. Rain just before harvest lowers dry matter; a well-watered season raises it. v1 had only the first.",
         "Goren-SPMO, a soil law that remembers its wet and dry path. Taught: following a path closely is not knowing the next one. It tracked spring and summer five times better than the plain curve, then missed the autumn (error 0.047 against 0.044).",
         "Reading soil carbon by its light outside the USA: 0.69 and 0.70 agreement where 0.80 was needed. Taught: it needs local samples, and 50 are not yet enough.",
         "Goren-Char is checked on laboratory series only; its 100-year value cannot be checked yet.",
         "Goren-Cyan: 8 of the 14 foods come from one Colombian trial, the gain against whole roots was small, and one gari held 72 hours kept 2.4 times the computed amount. Its first test, on others' foods (G21), could not run: 1 eligible product where 8 were needed.",
       ],
-      next: ["Goren-Char on new incubations, frozen before the data."],
+      next: ["Goren-Char on new incubations, frozen before the data.", "Goren-DM v2, with both effects of water, frozen on trials it has never seen."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "18 tests run · 5 passed · 13 failed · 2 blocked, all kept", href: `${G}/research` },
+      record: { line: "19 tests run · 5 passed · 14 failed · 2 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
         { kind: "tool", label: "Cassava engine", line: "What processing leaves of cassava's cyanogens", href: `${G}/research/cassava` },
@@ -319,6 +321,7 @@ const ja: typeof en = {
         "配車担当者との比較：平日の移動 232 km → 129 km、遅れ 243 分 → 11 分（シミュレーション）。",
         "実行前に固定しハッシュで記録したテスト B1：1日の計画を、PyVRP 0.14.1 と Google OR-Tools 9.15 と、標準的な配送ルート問題（Solomon）56件で比較（どちらにも同じ以上の計算時間）。56件すべてで実行可能。PyVRP より平均 4.13% 長く、より短かった問題は1件もありません。OR-Tools より合計 1.4% 短く（57,234 対 58,024）、56件中31件で短い結果でした。標準問題であり、実際の稼働日ではありません。",
         "実行前に固定しハッシュで記録したテスト B2（シミュレーション）：各仕事の所要時間の幅をふまえて1日を計画すると、プランナー2の1日の期待コストは、P80 の余裕で計画した PyVRP より 26.7%、中央値で計画した PyVRP より 44.6% 低い結果でした（シミュレーションの40稼働日）。移動距離は中央値の PyVRP より 22% 長くなりました。プランナーには真の幅を与えています。実際の稼働日ではまだ検証していません。",
+        "実行前に固定しハッシュで記録したテスト C1：プランナー2を、物件運営ツールが文書で示す配車の方法（手作業、担当者ごとの順路、主担当と予備の清掃員）と比較。米国9都市の民泊1,600軒、28日間の予約カレンダー（清掃2,731件）。チェックイン後に終わった清掃は 3.4%（他の方法は 6.1%）、人件費と走行距離の差は 0.6% 以内。作業時間はエンジンからのシミュレーション、ツールの方法は文書からの再現、清掃のみ。",
         "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
         "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
@@ -330,7 +333,7 @@ const ja: typeof en = {
       ],
       next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンは、超過を確率と大きさとして値付けし、まだ使っていない実データで検証します。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト19件 · 合格 8 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト20件 · 合格 9 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
         { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
@@ -356,14 +359,15 @@ const ja: typeof en = {
       ],
       testing: [],
       limits: [
+        "実行前に固定した Goren-DM v1（季節の水から、キャッサバの根の乾物率を計算）のテスト G23：見ていない CIAT の39季節で誤差 2.28 ポイント。公表された降雨回帰（1.67）、リッジ回帰（1.89）、場所の平均（1.96）に及ばず、上回ったのは作物モデルの固定値 30%（2.49）と収穫時期の暦（2.81）だけでした。学んだこと：水は2つの時間尺度で逆向きに働く。収穫直前の雨は乾物率を下げ、水に恵まれた季節は上げる。v1 には前者しかありませんでした。",
         "Goren-SPMO（乾湿の履歴を記憶する土の法則）。学んだこと：たどった道を正確に覚えても、次の道がわかるわけではない。春と夏は標準的な曲線の5倍正確でしたが、秋は外れました（誤差 0.047、標準的な曲線は 0.044）。",
         "米国外で光から土壌炭素を読む：一致度 0.69 と 0.70（基準は 0.80）。学んだこと：現地の試料が必要で、50点ではまだ足りない。",
         "Goren-Char の検証は実験室の系列のみ。100年後の値はまだ確かめられません。",
         "Goren-Cyan：14のうち8つはコロンビアの1つの試験のもの。丸ごとの根と比べた改善は小さく、72時間置いたガリ1つは計算の2.4倍が残りました。他者の食べ物での最初のテスト（G21）は実行できませんでした（必要な8製品に対し、条件を満たすものは1つ）。",
       ],
-      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
+      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。", "水の2つの効果を入れた Goren-DM v2 を、まだ見ていない試験で固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト18件 · 合格 5 · 不合格 13 · 未実行 2、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト19件 · 合格 5 · 不合格 14 · 未実行 2、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
         { kind: "tool", label: "キャッサバのエンジン", line: "加工のあとにキャッサバのシアン化合物がどれだけ残るか", href: `${G}/ja/research/cassava` },

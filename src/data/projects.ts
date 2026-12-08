@@ -1,7 +1,7 @@
 // The portfolio (8 Dec 2026, the founder's institutional directive; see CLAUDE.md). Each shown venture carries its own
 // founder-approved mission, from that venture's repository CLAUDE.md, in public wording (no internal level), never shown
 // as a result. "facts" and "architecture" hold only what the venture's public record shows (checked 8 Dec 2026:
-// manakael b5f8a01, peah 8362c29, ittsuiworks 61b5c32, Halo 2ff3129 and its /api/record, B1, X2 and B2 added 8 Dec). The ones in HIDDEN are kept, not shown.
+// manakael b5f8a01, peah 8362c29, ittsuiworks 61b5c32, Halo /api/record, B1, X2, B2 and C1 added 8 Dec). The ones in HIDDEN are kept, not shown.
 // Images and videos live at the paths given, so a new asset replaces the old one by keeping its file name.
 
 export type ProjectFilter = "Engineering" | "Platforms" | "B2B" | "Commerce" | "Mobile";
@@ -106,6 +106,7 @@ const ALL_PROJECTS: Project[] = [
       "Day plans: people, skills, time windows and travel in one search. Against a dispatcher on 30 seeded days: 232 to 129 km of driving and 243 to 11 minutes late a weekday.",
       "Benchmark B1, frozen before it ran: the day planner against PyVRP and Google OR-Tools on the 56 Solomon routing instances. Feasible on 56 of 56; routes 4.13% longer than PyVRP on average, never shorter on any instance; 1.4% shorter than OR-Tools in total, shorter on 31 of 56. Standard instances, not working days.",
       "Benchmark B2, frozen before it ran (simulated): planning each day on every job's range of times, planner 2's expected day cost was 26.7% lower than PyVRP on P80 buffers and 44.6% lower than PyVRP on medians, over 40 simulated days, with 22% more driving. Given the true ranges; not yet tested on real days.",
+      "Test C1, frozen before it ran: on the booking calendars of 1,600 vacation-rental homes in 9 US cities (2,731 turnovers over 28 days), planner 2 left 3.4% of turnovers finished after check-in, against 6.1% for dispatching as property-operations tools document it, at the same pay and mileage (within 0.6%). Job times simulated; the tools' methods emulated from their documentation.",
       "Engines 1.2 and 1.3, each frozen and hashed before it ran, passed every mark in simulation (R6c, R6d) and failed against the plan on 151 real projects (X1, X1b). Taught: a project's overrun looks like a chance of a large overrun, not one factor for every activity. Pricing stays on 1.1.",
       "Test X2, frozen before it ran: the live engine 1.1 on 70,356 real work orders it had never seen (City of Cincinnati fleet shop, 2008 to 2023); 14,638 repairs judged. At a loss: the shop's own estimates 11.0%, Halo 11.2%, LightGBM 9.5%. All four marks failed. Taught: more than half the repairs ended exactly on the estimate, so one factor for every job hurts; the next engine prices an overrun as a chance and a size.",
       "Infrastructure: an API (OpenAPI 3.1) for estimates, contract risk, day plans and public tenders, read and costed.",
@@ -115,7 +116,7 @@ const ALL_PROJECTS: Project[] = [
     facts: [
       { label: "Jobs at a loss, engine vs best price list (simulated)", value: "6.1% vs 13.2%" },
       { label: "Driving a weekday, planner vs dispatcher (seeded)", value: "129 vs 232 km" },
-      { label: "Tests run, failures kept", value: "19" },
+      { label: "Tests run, failures kept", value: "20" },
       { label: "Jobs run on Halo, measured", value: "0" },
     ],
   },
@@ -216,15 +217,16 @@ const ALL_PROJECTS: Project[] = [
       "Goren-Char v1, Goren's first own model, frozen before the run: on 75 laboratory incubations it never saw, a typical miss of 18% on biochar carbon loss, against 24% for the best published law, with no bias. One test so far.",
       "Goren-Cyan v1, frozen before the run, computes what processing leaves of cassava's cyanogens: on 14 foods from 4 studies, a typical miss of 19% against 40% for its training trial's retention; 13 of 14 inside its range. One test so far; computed, not a safety test.",
       "Goren-SPMO v1, a soil law that remembers its wet and dry path, failed: error 0.047 against 0.044 for the plain curve. Taught: following a path closely is not knowing the next one.",
-      "Every test frozen and hashed in a public ledger before its data: 18 run, 5 passed, 13 failed, 2 blocked, all kept.",
+      "Goren-DM v1, cassava root dry matter from the season's water, failed its test (G23) on 39 unseen seasons: an error of 2.28 points against 1.67 for a published rainfall regression. Taught: water acts at two time scales in opposite directions; v1 had only one.",
+      "Every test frozen and hashed in a public ledger before its data: 19 run, 5 passed, 14 failed, 2 blocked, all kept.",
       "The field check reads grain, money and carbon against published trials.",
     ],
     stack: ["Python", "Node.js", "Hash-chained ledger", "Vite 7", "React 19", "TypeScript"],
     facts: [
       { label: "Goren-Char v1's typical miss, 75 held-out incubations (best published law 24%)", value: "18%" },
-      { label: "Research tests run, all kept", value: "18" },
+      { label: "Research tests run, all kept", value: "19" },
       { label: "Passed", value: "5" },
-      { label: "Failed, each a lesson", value: "13" },
+      { label: "Failed, each a lesson", value: "14" },
     ],
   },
   {
