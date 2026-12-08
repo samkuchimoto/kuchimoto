@@ -8,8 +8,8 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * The opening (3 Dec 2026, after hitachi.com and kkaa.co.jp): Samuel's coast film across the full width, a calm
- * light behind the words. Since 8 Dec 2026 the words are his: "Beyond existing knowledge.", then "Independent scientific
- * research, advanced engineering and technological invention.", and two ways in, the portfolio and the research. The still
+ * light behind the words. The words are his, final since 8 Dec 2026: "Advancing science. Inventing technology.", then
+ * the line in src/data/direction.ts, and two ways in, the portfolio and the research. The still
  * paints first; on wider screens the film then plays over it, muted. Phones and reduced motion keep the still.
  */
 export function HomeHero({ lang = "en" }: { lang?: Lang }) {
@@ -44,19 +44,25 @@ export function HomeHero({ lang = "en" }: { lang?: Lang }) {
           <p className={`mono text-ink-2 ${ja ? "max-w-[720px]" : "max-w-[60ch]"}`}>{ja ? JA_SITE.metadataLine : SITE.metadataLine}</p>
           <h1
             id="hero-title"
-            className={`display mt-5 ${ja ? "max-w-[12em] text-[clamp(2.2rem,5vw,4.4rem)] leading-[1.2]" : "max-w-[14ch] text-[clamp(2.9rem,7vw,6.4rem)] leading-[1.02] tracking-[-0.02em]"}`}
+            className={`display mt-5 ${ja ? "text-[clamp(2.1rem,4.6vw,4.2rem)] leading-[1.25]" : "text-[clamp(2.1rem,5.2vw,4.8rem)] leading-[1.05] tracking-[-0.02em]"}`}
           >
-            {/* Japanese: one line per phrase, broken after the comma, so a phrase never splits. */}
+            {/* One sentence per line, in both languages, so a sentence never splits. */}
+            {(t.title.match(/[^.。]+[.。]/g) ?? [t.title]).map((sentence) => (
+              <span key={sentence} className="block">
+                {sentence.trim()}
+              </span>
+            ))}
+          </h1>
+          <p className={`mt-7 leading-snug text-ink-2 sm:text-[22px] ${ja ? "text-base leading-[1.8] sm:leading-[1.7]" : "max-w-[40ch] text-lg"}`}>
+            {/* Japanese: two lines, broken after the last comma, so no word splits on a phone. */}
             {ja
-              ? t.title.split("、").map((part, i, all) => (
+              ? [t.sub.slice(0, t.sub.lastIndexOf("、") + 1), t.sub.slice(t.sub.lastIndexOf("、") + 1)].map((part) => (
                   <span key={part} className="block">
                     {part}
-                    {i < all.length - 1 ? "、" : ""}
                   </span>
                 ))
-              : t.title}
-          </h1>
-          <p className={`mt-7 text-lg leading-snug text-ink-2 sm:text-[22px] ${ja ? "max-w-[24em]" : "max-w-[40ch]"}`}>{t.sub}</p>
+              : t.sub}
+          </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <PillLink href={t.primary.href} tone="dark">
               {t.primary.label}

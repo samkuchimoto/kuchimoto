@@ -11,8 +11,11 @@ correspondence without his explicit authorization.
 
 ## Public lines (his words)
 
-- Home page headline: **"Beyond existing knowledge."**, then **"Independent scientific research, advanced engineering
-  and technological invention."** (8 Dec 2026). The Japanese is a translation for native review.
+- Home page headline and subtitle, **final** (his definitive wording, 8 Dec 2026; "No further strategic rebranding"):
+  **"Advancing science. Inventing technology."** / **"Independent scientific research, advanced engineering and our own
+  computational technologies."** Japanese, his own: **科学を前進させる。技術を発明する。** /
+  **独立した科学研究、先端エンジニアリング、そして独自の計算技術。** The monolith film, the typography and the restrained
+  design stay as they are. Never propose another headline, subtitle or rebrand.
 - The full mission, shown on the company page (/company, /ja/company) and nowhere else as page copy:
 
   > Kuchimoto is an independent scientific research, advanced engineering and technology institution dedicated to
