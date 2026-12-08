@@ -15,7 +15,7 @@ export const SITE = {
   title: "Kuchimoto · Research, engineering and technology",
   /** The founder's line (8 Dec 2026); the full mission is on /company. */
   description: DIRECTION.en.line,
-  metadataLine: "KUCHIMOTO LLC · RESEARCH, ENGINEERING & TECHNOLOGY",
+  metadataLine: "RESEARCH, ENGINEERING & TECHNOLOGY",
 } as const;
 
 /**

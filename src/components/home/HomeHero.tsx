@@ -2,8 +2,6 @@ import Image from "next/image";
 import { PillLink } from "@/components/ui/PillLink";
 import { VideoLoop } from "@/components/ui/VideoLoop";
 import { HOME } from "@/data/home";
-import { JA_SITE } from "@/data/ja";
-import { SITE } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 
 /**
@@ -41,10 +39,11 @@ export function HomeHero({ lang = "en" }: { lang?: Lang }) {
           aria-hidden="true"
         />
         <div className="container-k relative flex h-full flex-col pt-14 sm:justify-center sm:pt-0">
-          <p className={`mono text-ink-2 ${ja ? "max-w-[720px]" : "max-w-[60ch]"}`}>{ja ? JA_SITE.metadataLine : SITE.metadataLine}</p>
+          {/* No line above the headline (8 Dec 2026): the wordmark names the firm, the subtitle says what it does. The size
+              is capped so the headline always ends before the monolith, which sits at about 55% of the width on wide screens. */}
           <h1
             id="hero-title"
-            className={`display mt-5 ${ja ? "text-[clamp(2.1rem,4.6vw,4.2rem)] leading-[1.25]" : "text-[clamp(2.1rem,5.2vw,4.8rem)] leading-[1.05] tracking-[-0.02em]"}`}
+            className={`display ${ja ? "text-[clamp(2.1rem,4vw,3.8rem)] leading-[1.25]" : "text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.05] tracking-[-0.02em]"}`}
           >
             {/* One sentence per line, in both languages, so a sentence never splits. */}
             {(t.title.match(/[^.。]+[.。]/g) ?? [t.title]).map((sentence) => (

@@ -10,7 +10,7 @@ import type { TrackId } from "./site";
 export const JA_SITE = {
   title: "Kuchimoto｜研究・エンジニアリング・技術",
   description: `${DIRECTION.ja.line} Kuchimoto LLC（米国）。`,
-  metadataLine: "KUCHIMOTO LLC · 研究・エンジニアリング・技術",
+  metadataLine: "研究・エンジニアリング・技術",
   region: "研究・エンジニアリング・技術",
   skip: "本文へスキップ",
 } as const;
