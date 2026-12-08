@@ -218,7 +218,6 @@ const ALL_PROJECTS: Project[] = [
       "Goren-SPMO v1, a soil law that remembers its wet and dry path, failed: error 0.047 against 0.044 for the plain curve. Taught: following a path closely is not knowing the next one.",
       "Every test frozen and hashed in a public ledger before its data: 18 run, 5 passed, 13 failed, 2 blocked, all kept.",
       "The field check reads grain, money and carbon against published trials.",
-      "A food pilot, listings and reservations, stays live at gorenharvest.com/food. It does not define the company.",
     ],
     stack: ["Python", "Node.js", "Hash-chained ledger", "Vite 7", "React 19", "TypeScript"],
     facts: [
