@@ -42,8 +42,9 @@ correspondence without his explicit authorization.
 - **Enforced:** `npm run check:directive` (scripts/check-directive.mjs) scans every tracked text file; the founder's
   pre-push hook runs it and refuses the push if it fails. Loosening a rule needs his explicit authorization; adding one
   needs none. Run it with `--built` after a build to scan the rendered pages too.
-- Git history before 8 Dec 2026 still holds an earlier version of this file with internal text. Rewriting public history
-  is his decision; it has not been done.
+- Git history before 8 Dec 2026 still holds an earlier version of this file with internal text. His decision (9 Dec
+  2026): the history is never rewritten and nothing is force-pushed; the pre-push hook refuses both. Fix forward with a
+  new commit.
 
 ## What it supersedes
 
@@ -67,8 +68,8 @@ correspondence without his explicit authorization.
 - **Each venture's mission is its own,** from that venture's repository (manakael, peah for Goren Harvest, ittsuiworks,
   the Halo repository), in its public wording. Kuchimoto shows each one; it never rewrites them into a single story.
 - **Verified results** are only what a venture's public record shows (frozen before the run, failures kept). Simulation
-  is called simulation. Read each figure from the venture's own record before publishing it; records change daily.
-  Aims and results always appear apart.
+  is called simulation. Read each figure from the venture's own record before publishing it, and date it. Aims and
+  results always appear apart.
 - **Interconnection.** Discoveries may move between ventures. Never claim a transfer that no test shows: the only tests
   so far (Halo engines 1.2 and 1.3 on the 151 DSLIB projects, X1 and X1b) both failed against the plan. Never merge the
   ventures into a shared engine, lab or brand they do not have.
@@ -77,11 +78,26 @@ correspondence without his explicit authorization.
   "open source"; no scientist or investor named or contacted without his written word; no email or message sent
   without his explicit go.
 
+## Execution (founder, 9 Dec 2026)
+
+His execution principles of 9 December 2026 are recorded word for word in his private `~/.claude/CLAUDE.md`. In this
+repository they mean:
+
+- **Established.** The positioning, the website and the direction are settled: no redesign, new headline, rebrand or
+  repositioning. Corrections of fact and his explicit requests still ship at once.
+- **Substantive achievements, dated.** The site reflects a venture's substantive achievements (a new engine, a decisive
+  pass or failure, a live tool), read from its public record. Figures carry their date ("as of 9 December 2026") and
+  link the live record, so they stay true between updates; nobody chases each tally or interrupts a venture's session.
+- **Rigour and speed.** Ship fast; every claim names its test; a wrong statement is corrected at once.
+- **Nothing internal here.** Directives, strategy notes, outreach lists, contact data and investment working files are
+  never committed: .gitignore keeps them out, and `check:directive` refuses a push that tracks one.
+
 ## Build and deploy
 
 - `npx next build --webpack` (Turbopack fails on Noto Sans JP).
-- `npm run lint` (ESLint and the copy check) and `npm run check:directive` before every push; `npm run check:records` when a
-  venture's figures change (Manakael tally, Goren ledger count, Halo test tally, against the live records).
+- `npm run lint` (ESLint and the copy check) and `npm run check:directive` before every push; `npm run check:records` when
+  publishing a substantive result (Manakael tally, Goren ledger, Halo record, against the live records). Between such
+  updates the dated figures may lag the records, by design.
 - Push to origin main (Vercel deploys). Then check the live pages with the `k_lang=en` cookie: Japanese IPs are
   redirected to /ja.
 - Share cards: public/og/*.jpg. Japanese company profile: `scripts/build-profile-pdf.mjs` (reads JA_PROJECTS).

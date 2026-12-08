@@ -9,3 +9,16 @@ next-env.d.ts
 
 # Raw source assets (originals of public/images and public/videos)
 contents/
+# Internal documents never enter this public repository (founder, 9 Dec 2026)
+*.xlsx
+*.xlsm
+*.xls
+*.docx
+*.doc
+*.pptx
+*.key
+*.pem
+/outreach/
+/internal/
+/private/
+CLAUDE.local.md

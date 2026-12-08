@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael (ledger 38 results, 16 passed, 22 failed; H23 and H24 failed, H25 and H26 passed), Halo /api/record at
-// /api/record (20 tests; B1, B2 and C1 passed, X2 failed), Goren ledger.jsonl (20 run, 6 passed, 14 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 and G24 Goren-DM v2 passed, G23 Goren-DM v1 failed), Ittsui 61b5c32
+// /api/record (21 tests and 1 could not run; B1, B2, C1 and S1b passed, X2 failed), Goren ledger.jsonl (20 run, 6 passed, 14 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 and G24 Goren-DM v2 passed, G23 Goren-DM v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -118,6 +118,7 @@ const en = {
         "Test B1, frozen and hashed before it ran: the day planner against PyVRP 0.14.1 and Google OR-Tools 9.15 on the 56 Solomon routing instances, each given at least the planner's time. Feasible on 56 of 56; 4.13% longer than PyVRP on average and never shorter on any instance; 1.4% shorter than OR-Tools in total (57,234 against 58,024), shorter on 31 of 56. Standard instances, not working days.",
         "Test B2, frozen and hashed before it ran (simulated): planning a day on each job's range of times, planner 2 had a 26.7% lower expected day cost than PyVRP planning on P80 buffers, and 44.6% lower than PyVRP on medians, over 40 simulated working days. It drove 22% more than PyVRP on medians. The planner was given the true ranges; not yet tested on real days.",
         "Test C1, frozen and hashed before it ran: planner 2 against dispatching as property-operations tools document it (by hand, routes ordered per person, a primary and backup cleaner), on the booking calendars of 1,600 vacation-rental homes in 9 US cities over 28 days (2,731 turnovers). Turnovers finished after check-in: 3.4% against 6.1%; pay and mileage within 0.6%. Job times simulated from the engine; the tools' methods emulated from their documentation; turnovers only.",
+        "Test S1b, frozen and hashed before it ran: across 6 US areas never used, one shared team of 346 people did the turnovers of businesses whose own teams total 511 (32% fewer). Planned together, 1.0% of turnovers finished after check-in, against 1.5% for each business alone; commute 71% shorter, with 7% more crew-days. Job times simulated; who employs a shared team is not settled. S1, the same test, could not run (a file reader failed) and stays on the record.",
         "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
         "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
@@ -129,7 +130,7 @@ const en = {
       ],
       next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). The next engine prices an overrun as a chance and a size, tested on real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "20 tests run · 9 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "21 tests run · 10 passed · 1 tie · 7 failed and kept · 3 exploratory · 1 could not run", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
         { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
@@ -241,7 +242,7 @@ const en = {
   noticeLabel: "Notice",
   notice: [
     "This page is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security.",
-    "Figures are as published on each venture's record on 8 December 2026, with links to their source. Missions are aims, not results. Plans and research directions are intentions, not promises.",
+    "Figures are as published on each venture's record on 9 December 2026, with links to their source. Missions are aims, not results. Plans and research directions are intentions, not promises.",
     "The engines, models and code are proprietary to Kuchimoto LLC. All rights reserved.",
   ],
 };
@@ -324,6 +325,7 @@ const ja: typeof en = {
         "実行前に固定しハッシュで記録したテスト B1：1日の計画を、PyVRP 0.14.1 と Google OR-Tools 9.15 と、標準的な配送ルート問題（Solomon）56件で比較（どちらにも同じ以上の計算時間）。56件すべてで実行可能。PyVRP より平均 4.13% 長く、より短かった問題は1件もありません。OR-Tools より合計 1.4% 短く（57,234 対 58,024）、56件中31件で短い結果でした。標準問題であり、実際の稼働日ではありません。",
         "実行前に固定しハッシュで記録したテスト B2（シミュレーション）：各仕事の所要時間の幅をふまえて1日を計画すると、プランナー2の1日の期待コストは、P80 の余裕で計画した PyVRP より 26.7%、中央値で計画した PyVRP より 44.6% 低い結果でした（シミュレーションの40稼働日）。移動距離は中央値の PyVRP より 22% 長くなりました。プランナーには真の幅を与えています。実際の稼働日ではまだ検証していません。",
         "実行前に固定しハッシュで記録したテスト C1：プランナー2を、物件運営ツールが文書で示す配車の方法（手作業、担当者ごとの順路、主担当と予備の清掃員）と比較。米国9都市の民泊1,600軒、28日間の予約カレンダー（清掃2,731件）。チェックイン後に終わった清掃は 3.4%（他の方法は 6.1%）、人件費と走行距離の差は 0.6% 以内。作業時間はエンジンからのシミュレーション、ツールの方法は文書からの再現、清掃のみ。",
+        "実行前に固定しハッシュで記録したテスト S1b：これまで使っていない米国の6地域で、共有の1チーム346人が、自前のチームの合計が511人の事業者の清掃をすべて担当（32%少ない人数）。まとめて計画すると、チェックイン後に終わった清掃は 1.0%（事業者ごとでは 1.5%）。通勤は 71% 短く、出勤日は 7% 多い。作業時間はシミュレーション、共有チームの雇用主は未定。同じテストの S1 は実行できず（ファイルの読み込みが失敗）、記録に残しています。",
         "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
         "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
@@ -335,7 +337,7 @@ const ja: typeof en = {
       ],
       next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンは、超過を確率と大きさとして値付けし、まだ使っていない実データで検証します。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト20件 · 合格 9 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト21件 · 合格 10 · 引き分け 1 · 不合格 7（記録）· 探索的 3 · 実行できず 1", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
         { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
@@ -446,7 +448,7 @@ const ja: typeof en = {
   noticeLabel: "ご注意",
   notice: [
     "本ページは情報提供のみを目的としています。有価証券の売付けの申込み、または買付けの申込みの勧誘ではありません。",
-    "各数値は、2026年12月8日時点で各事業の記録に公開されているもので、出典にリンクしています。使命は目標であり、結果ではありません。計画と研究の方向性は意図であり、約束ではありません。",
+    "各数値は、2026年12月9日時点で各事業の記録に公開されているもので、出典にリンクしています。使命は目標であり、結果ではありません。計画と研究の方向性は意図であり、約束ではありません。",
     "エンジン、モデル、コードは Kuchimoto LLC に帰属します。無断転載・複製を禁じます。",
   ],
 };

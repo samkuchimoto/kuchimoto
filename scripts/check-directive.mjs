@@ -70,6 +70,14 @@ function built() {
 
 const files = [...tracked(), ...(process.argv.includes("--built") ? built() : [])];
 const hits = [];
+
+// Internal documents never enter this public repository (founder, 9 Dec 2026: "Keep internal strategic documentation
+// private and prevent further unintended disclosure"): spreadsheets, office documents, keys, env files, and outreach,
+// internal, private, memory or .claude folders. .gitignore keeps them out; this refuses the push if one gets in.
+const INTERNAL_PATH = /\.(xlsx|xlsm|xls|docx|doc|pptx|ppt|key|pem|p12|pfx)$|(^|\/)\.env($|\.(?!example$))|(^|\/)(outreach|internal|private|memory|\.claude)\/|(^|\/)CLAUDE\.local\.md$/i;
+for (const f of execSync("git ls-files -z", { cwd: root, encoding: "utf8" }).split("\0")) {
+  if (f && INTERNAL_PATH.test(f)) hits.push(f + "  internal document tracked in a public repository");
+}
 for (const f of files) {
   const lines = readFileSync(join(root, f), "utf8").split(/\r?\n/);
   lines.forEach((line, i) => {
@@ -87,4 +95,4 @@ if (hits.length) {
   console.error("Public pages show the work, not the foundation, the levels or unearned claims (founder, 8 Dec 2026). See CLAUDE.md.");
   process.exit(1);
 }
-console.log(`check:directive ok: ${files.length} public files, no religious references, Hebrew, level classifications or unsupported leadership claims.`);
+console.log(`check:directive ok: ${files.length} public files, no religious references, Hebrew, level classifications, unsupported leadership claims or internal documents.`);
