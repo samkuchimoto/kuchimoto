@@ -4,6 +4,9 @@
 // discoveries; failures stay listed; a scientist's reply is engagement, never endorsement, and nobody is named (the
 // research notes on manakael.com follow the same rule). Updated later on 4 Dec for H4, H9, H11, H12 and research notes
 // 1 (v2) to 3: what is shown is kept apart from what is not yet shown and from what comes next.
+// 8 Dec 2026, the founder's directive (CLAUDE.md): research in four ventures, each with its own mission; Manakael's
+// record in full, then the others' records, each read from that venture's own record (Goren 16 run, 4 passed, 12 failed,
+// 1 blocked; Ittsui R1 7 of 7 in simulation; Halo 16 tests, X1 and X1b failed). Transfer is stated as tested, never as shown.
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
 export type Status = "passed" | "failed-then-passed" | "retesting" | "first" | "failed" | "mixed" | "open";
@@ -14,7 +17,7 @@ export const RESEARCH = {
   en: {
     practice: "Practice I · Research",
     title: "Research",
-    lead: "Original research in computational discovery. Our first program, Manakael, is a model that learns the law, not the data.",
+    lead: "Research in four ventures, each with its own mission and its own public record. Here, Manakael's record in full, then the others.",
     imageAlt: "Neptune, photographed by Voyager 2 in 1989",
     methodTitle: "How we test.",
     method: [
@@ -46,12 +49,13 @@ export const RESEARCH = {
       ["The Sun's lens: Earth twins of 164 Sun-like stars, 200 to 10 km", "In the published model, 100 km for all 164 with one spacecraft. Corrected for a continuous surface (as Willems found in 2018): 3 of 164. With the Sun's own light from 650 AU: none", "mixed"],
     ] as [string, string, Status][],
     note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
-    physicalTitle: "The same method, on physical work.",
+    physicalTitle: "The other ventures' records.",
     physical: [
-      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · the pricing engine", line: "Version 1.2, frozen and hashed before it ran: 3 of 3 marks passed in simulation. Run unchanged on the 151 real projects below: 1 of 2 marks." },
-      { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · models of trade work", line: "151 real projects: 0 of 5 marks passed. A simpler calibrated index won." },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · research ledger", line: "16 tests run: 4 passed, 12 failed, 1 blocked. Goren-Char v1 missed by 18% on 75 held-out incubations, against 24% for the best published law." },
+      { href: "https://ittsuiworks.com/results", title: "Ittsui Works · results", line: "R1: 7 of 7 frozen pass marks met, in simulation. No hardware test yet. An earlier model of trade work: 0 of 5 on 151 real projects." },
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · test record", line: "16 tests run. Engines 1.2 and 1.3 passed every mark in simulation and failed against the plan on 151 real projects. Pricing stays on 1.1." },
     ] as ResearchNote[],
-    physicalFoot: "One method crossed from one to the other once, as a test fixed in advance. It beat Halo's earlier engine at every point, and the plan as it stands only before a project began. Nothing has carried across yet.",
+    physicalFoot: "Discoveries may move between ventures. Tested so far: a Halo engine on the 151 real projects of Ittsui Works' benchmark, twice (X1, X1b). Both failed their mark against the plan.",
     shownTitle: "What is shown, and what is not.",
     shown: [
       ["Shown", "Laws recovered from a few observations of known physics. Published models reproduced within 0.7%, then applied star by star. Star sizes to 2.1%, with nothing fitted."],
@@ -74,7 +78,7 @@ export const RESEARCH = {
   ja: {
     practice: "Practice I · 研究",
     title: "研究",
-    lead: "計算による発見の、独自の研究です。最初の研究プログラム Manakael は、データではなく、法則を学ぶモデルです。",
+    lead: "4つの事業で研究しています。それぞれが固有の使命と公開の記録を持ちます。ここでは Manakael の記録をすべて、続いてほかの事業の記録を示します。",
     imageAlt: "1989年にボイジャー2号が撮影した海王星",
     methodTitle: "検証の方法。",
     method: [
@@ -106,12 +110,13 @@ export const RESEARCH = {
       ["太陽のレンズ：太陽型星 164 個の地球型惑星を 200〜10 km で", "公表モデルでは、探査機1機で 100 km を 164 個すべてに。連続した地表として補正すると（Willems 2018 と同じ結果）164 個中 3 個。650 AU から太陽自身の光を含めると 0 個", "mixed"],
     ] as [string, string, Status][],
     note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
-    physicalTitle: "同じ方法を、現場の仕事に。",
+    physicalTitle: "ほかの事業の記録。",
     physical: [
-      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · 価格エンジン", line: "バージョン 1.2 を実行前に固定し、ハッシュで記録。シミュレーションで3つの基準すべてに合格。下の実在する 151 件のプロジェクトで設定を変えずに実行：2つのうち1つに合格。" },
-      { href: "https://ittsuiworks.com/tests", title: "Ittsui Works · 現場作業のモデル", line: "実在する 151 件のプロジェクト：5つの基準はすべて不合格。より単純な補正済みの指標が勝ちました。" },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · 研究の台帳", line: "実施したテスト16件：合格4件、不合格12件、実行できず1件。Goren-Char v1 の典型的な誤差は、見ていない75件の培養試験で 18%（最良の公開式は 24%）。" },
+      { href: "https://ittsuiworks.com/results", title: "Ittsui Works · 結果", line: "R1：事前に固定した7項目の基準をすべて達成（シミュレーション）。実機での試験はまだありません。以前の現場作業のモデルは、実在する151件で5基準すべて不合格。" },
+      { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · テストの記録", line: "実施したテスト16件。エンジン 1.2 と 1.3 はシミュレーションですべての基準に合格し、実在する151件のプロジェクトでは計画値との比較で不合格。価格は 1.1 のままです。" },
     ] as ResearchNote[],
-    physicalFoot: "一方の方法を、事前に固定したテストとして一度だけもう一方に適用しました。Halo の以前のエンジンにはすべての時点で勝ち、計画そのままには着手前にだけ勝ちました。事業を越えて受け継がれたものは、まだありません。",
+    physicalFoot: "発見は事業のあいだを行き来しうるものです。これまでの検証：Halo のエンジンを、Ittsui Works のベンチマーク（実在する151件）で2回試験しました（X1、X1b）。どちらも、計画値と比べる基準で不合格でした。",
     shownTitle: "示されたこと、まだのこと。",
     shown: [
       ["示されたこと", "既知の物理について、わずかな観測から法則を再発見。公表モデルを 0.7% 以内で再現し、恒星ごとに適用。恒星の大きさを 2.1% で（測定値への当てはめなし）。"],

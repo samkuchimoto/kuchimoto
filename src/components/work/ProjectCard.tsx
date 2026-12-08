@@ -2,15 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { TapLink } from "@/components/ui/TapLink";
+import { DIRECTION } from "@/data/direction";
 import { JA_PROJECTS, JA_WORK } from "@/data/ja";
 import type { Project } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
 
 /**
- * One live system: the image (hover: a slow 1.03 zoom and a VIEW SYSTEM
- * pill riding the cursor), its disciplines, its name, one line of proof,
- * and a direct link to the live domain.
+ * One venture: the image (hover: a slow 1.03 zoom and a VIEW pill riding the cursor), the level it pursues (an
+ * ambition, never a result), its name, its mission in the founder's words, and a direct link to its domain.
  */
 export function ProjectCard({
   project,
@@ -26,6 +26,8 @@ export function ProjectCard({
   const ja = lang === "ja";
   const J = JA_PROJECTS[project.slug];
   const href = `${ja ? "/ja" : ""}/work/${project.slug}`;
+  const d = DIRECTION[lang];
+  const level = project.direction ? `${d.level} ${project.direction.level} · ${d.ambition}` : null;
   return (
     <article className="flex flex-col">
       <TapLink
@@ -39,7 +41,7 @@ export function ProjectCard({
       >
         <Image
           src={project.image.src}
-          alt={`${project.name} case study: ${project.image.alt}`}
+          alt={`${project.name}: ${project.image.alt}`}
           fill
           priority={priority}
           quality={80}
@@ -50,11 +52,13 @@ export function ProjectCard({
           {project.index} / {project.domain}
         </span>
         <span aria-hidden="true" className="cursor-pill mono-12 flex h-11 items-center gap-2 rounded-[2px] bg-surface px-5 font-medium whitespace-nowrap text-ink shadow-lg">
-          {ja ? JA_WORK.view : "View system"} <Arrow dir="ne" className="h-3.5 w-3.5" />
+          {ja ? JA_WORK.view : "View"} <Arrow dir="ne" className="h-3.5 w-3.5" />
         </span>
       </TapLink>
 
-      <p className={`mono text-ink-2 ${feature ? "mt-10" : "mt-5"}`}>{(ja && J ? J.category : project.category).join(" · ")}</p>
+      <p className={`mono ${level ? "text-vermilion" : "text-ink-2"} ${feature ? "mt-10" : "mt-5"}`}>
+        {level ?? (ja && J ? J.category : project.category).join(" · ")}
+      </p>
       <div className="mt-2 flex items-start justify-between gap-6">
         <h3
           className={`display ${feature ? "text-[clamp(2.2rem,4.2vw,3.6rem)] leading-[1.05]" : "text-[clamp(1.8rem,2.6vw,2.4rem)] leading-[1.1]"}`}

@@ -115,8 +115,8 @@ const SECTIONS: { title: string; body: React.ReactNode }[] = [
     title: "Content",
     body: (
       <p>
-        The projects shown are live systems engineered and operated by {SITE.legalName}; their names and marks belong
-        to their respective owners. Facts about each system are taken from its production source code.
+        The ventures shown are operated by {SITE.legalName}; their names and marks belong to their respective owners.
+        Facts about each venture are taken from its public test record and its source code.
       </p>
     ),
   },

@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
+import { DIRECTION } from "@/data/direction";
 import { JA_WORK } from "@/data/ja";
 import { PROJECTS, WORK_COUNT } from "@/data/projects";
 import { alternates } from "@/lib/i18n";
 
 export const metadata: Metadata = {
-  title: "プロジェクト",
+  title: "ポートフォリオ",
   description: JA_WORK.pageLead,
   alternates: alternates("/work", "ja"),
 };
 
-/** The live systems, in Japanese: one card each, full detail in each English case study. */
+/** The portfolio in Japanese (8 Dec 2026): one card per venture, its level as an ambition and its mission. */
 export default function JaWorkPage() {
   const [flagship, ...rest] = PROJECTS;
   return (
     <section className="container-k pt-32 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="work-title">
-      <p className="mono text-ink-2">KUCHIMOTO · WORK {WORK_COUNT}</p>
+      <p className="mono text-ink-2">KUCHIMOTO · PORTFOLIO {WORK_COUNT}</p>
       <h1 id="work-title" className="display display-page mt-6">
         {JA_WORK.title}
       </h1>
       <p className="mt-10 max-w-[60ch] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.7]">{JA_WORK.pageLead}</p>
+      <p className="mono mt-4 max-w-[70ch] leading-relaxed text-ink-2">{DIRECTION.ja.levelsNote}</p>
       <Reveal className="mt-16 sm:mt-24">
         <ProjectCard project={flagship} feature priority lang="ja" />
       </Reveal>
@@ -41,6 +43,10 @@ export default function JaWorkPage() {
           </Reveal>
         ))}
       </div>
+      <p className="mono mt-16 max-w-[80ch] leading-relaxed text-ink-2">
+        {DIRECTION.ja.connected}
+        {DIRECTION.ja.transferShown}
+      </p>
     </section>
   );
 }

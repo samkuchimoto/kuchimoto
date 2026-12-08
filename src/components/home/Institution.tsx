@@ -2,20 +2,69 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
+import { DIRECTION } from "@/data/direction";
 import { HOME } from "@/data/home";
 import { RESEARCH } from "@/data/research";
-import { JA_CONSULTING, JA_ENGINEERING, JA_SITE } from "@/data/ja";
-import { CONSULTING, ENGINEERING, SITE } from "@/data/site";
+import { JA_ENGINEERING } from "@/data/ja";
+import { ENGINEERING } from "@/data/site";
 import type { Lang } from "@/lib/i18n";
 
-// The institutional home sections (3 Dec 2026), after hitachi.com, global.toyota, kkaa.co.jp and masouken.com.
+// The institutional home sections (3 Dec 2026, after hitachi.com, global.toyota, kkaa.co.jp and masouken.com), set to
+// the founder's directive of 8 Dec 2026: his foundation and levels, results apart from ambition, research first.
 
-/** Four facts, each already stated and backed elsewhere on the site (masouken.com's figures band). */
+const HEBREW = "דבר מתוך דבר";
+
+/** The founder's philosophical foundation and his five levels, in his words. Levels 4 and 5, where the portfolio aims, are marked. */
+export function Direction({ lang = "en" }: { lang?: Lang }) {
+  const d = DIRECTION[lang];
+  const [before, after] = d.foundation.split(HEBREW);
+  return (
+    <section aria-labelledby="direction-title" className="container-k pt-24 sm:pt-32">
+      <Reveal>
+        <p className="mono text-ink-2">{d.label}</p>
+      </Reveal>
+      <div className="mt-10 grid gap-14 lg:grid-cols-12">
+        <Reveal className="lg:col-span-5">
+          <p className="mono text-ink-2">{d.foundationLabel}</p>
+          <h2 id="direction-title" className="display display-md mt-5">
+            {before}
+            <bdi lang="he" dir="rtl">
+              {HEBREW}
+            </bdi>
+            {after}
+          </h2>
+          <p className="mt-6 max-w-[46ch] leading-relaxed text-ink-2">{d.foundationSource}</p>
+        </Reveal>
+        <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.08}>
+          <p className="mono text-ink-2">{d.levelsLabel}</p>
+          <ol className="mt-5 border-t border-hairline-strong">
+            {d.levels.map((line, i) => (
+              <li key={line} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-hairline-strong py-4 sm:grid-cols-[8rem_1fr]">
+                <span className={`mono ${i >= 3 ? "text-vermilion" : "text-ink-2"}`}>
+                  {d.level} {i + 1}
+                </span>
+                <span className={`leading-snug ${i >= 3 ? "text-ink" : "text-ink-2"}`}>{line}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 leading-relaxed">{d.levelsNote}</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Verified so far: one result per venture, each from its public record, kept apart from the levels above. */
 export function KeyFigures({ lang = "en" }: { lang?: Lang }) {
   const t = HOME[lang];
   return (
-    <section aria-label={t.figuresLabel} className="container-k pt-16 sm:pt-20">
-      <p className="display display-md max-w-[30ch]">{lang === "ja" ? JA_SITE.headline : SITE.headline}</p>
+    <section aria-labelledby="figures-title" className="container-k pt-24 sm:pt-32">
+      <Reveal>
+        <p className="mono text-ink-2">{t.figuresLabel}</p>
+        <h2 id="figures-title" className="display display-lg mt-4">
+          {t.figuresTitle}
+        </h2>
+      </Reveal>
       <dl className="mt-10 grid grid-cols-2 border-y border-hairline-strong lg:grid-cols-4">
         {t.figures.map((f, i) => (
           <div
@@ -24,16 +73,17 @@ export function KeyFigures({ lang = "en" }: { lang?: Lang }) {
               i > 1 ? "border-t border-hairline-strong lg:border-t-0" : ""
             } ${i === 2 ? "lg:border-l" : ""}`}
           >
-            <dt className="max-w-[22ch] text-[15px] leading-snug text-ink-2">{f.label}</dt>
-            <dd className="display text-[clamp(2.6rem,4.4vw,3.9rem)] leading-none tabular-nums">{f.value}</dd>
+            <dt className="max-w-[30ch] text-[15px] leading-snug text-ink-2">{f.label}</dt>
+            <dd className="display text-[clamp(2.3rem,4.4vw,3.9rem)] leading-none whitespace-nowrap tabular-nums">{f.value}</dd>
           </div>
         ))}
       </dl>
+      <p className="mono mt-4 max-w-[70ch] text-ink-2">{t.figuresNote}</p>
     </section>
   );
 }
 
-/** The three practices side by side (4 Dec 2026), research first, each with its picture, title, one line and a link. */
+/** Research, engineering and investment side by side (8 Dec 2026), research first, each with its picture, title, one line and a link. */
 export function Practices({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
   const t = HOME[lang];
@@ -57,13 +107,13 @@ export function Practices({ lang = "en" }: { lang?: Lang }) {
       line: t.studioLine,
     },
     {
-      href: ja ? "/ja/consulting" : "/consulting",
+      href: ja ? "/ja/investors" : "/investors",
       img: "/images/studio/shoji-washi.jpg",
       dark: false,
-      practice: ja ? JA_CONSULTING.practice : CONSULTING.practice,
-      title: t.consultingTitle,
+      practice: t.investLabel,
+      title: t.investTitle,
       titleEn: false,
-      line: t.consultingLine,
+      line: t.investLine,
     },
   ];
   return (
@@ -104,7 +154,7 @@ export function Practices({ lang = "en" }: { lang?: Lang }) {
   );
 }
 
-/** How the firm works: four commitments, each one a fact the site already states (hitachi.com's sustainability). */
+/** Scientific integrity: four commitments, each one a fact the site already states (hitachi.com's sustainability). */
 export function Commitments({ lang = "en" }: { lang?: Lang }) {
   const t = HOME[lang];
   return (

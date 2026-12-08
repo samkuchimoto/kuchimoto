@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Reveal } from "@/components/ui/Reveal";
-import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS, JA_STUDIO } from "@/data/ja";
+import { DIRECTION } from "@/data/direction";
+import { JA_BUSINESS, JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS, JA_STUDIO } from "@/data/ja";
 import { RESEARCH } from "@/data/research";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
@@ -12,7 +13,7 @@ import { WORK_WORD } from "@/data/projects";
 export const metadata: Metadata = {
   title: "会社概要",
   description:
-    "Kuchimoto LLC の会社概要。米国ワイオミング州の独立系ファームとして、研究、先端エンジニアリング、戦略コンサルティング（資金調達・取引アドバイザリーを含む）を提供しています。",
+    "Kuchimoto LLC の会社概要。技術の発明と、人類の知識と能力の向上に取り組む、米国ワイオミング州の独立した科学研究・先端エンジニアリング・技術の機関です。",
   alternates: { canonical: "/ja/company" },
 };
 
@@ -26,11 +27,12 @@ const FACTS: [string, React.ReactNode][] = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
   ["所在地", SITE.addressLine],
-  ["事業内容", "研究、先端エンジニアリング、戦略コンサルティング（資金調達・取引アドバイザリーを含む）"],
+  ["使命", DIRECTION.ja.mission],
+  ["事業内容", JA_BUSINESS],
   [
-    "稼働中のシステム",
+    "事業",
     <Link key="w" href="/ja/work" className="underline underline-offset-4">
-      自社で設計・構築・運営する、本番稼働中の{WORK_WORD.ja}のシステム
+      {WORK_WORD.ja}の事業：Manakael、Goren Harvest、Ittsui Works、Halo Happy Homes
     </Link>,
   ],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],
@@ -53,7 +55,8 @@ export default function JaCompanyPage() {
         </h1>
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           <p className="text-[clamp(1.15rem,1.7vw,1.4rem)] leading-[1.75] lg:col-span-7">
-            Kuchimoto は、独自の研究、先端エンジニアリング、戦略コンサルティングを手がける米国の独立系ファームです。課題の理解から始め、必要と判断した場合にのみシステムを設計・構築します。
+            {DIRECTION.ja.mission}
+            {DIRECTION.ja.boundary}
           </p>
           <div className="flex flex-col gap-4 lg:col-span-4 lg:col-start-9 lg:items-end">
             <PillLink href={PROFILE_PDF} tone="dark" external>
@@ -114,7 +117,7 @@ export default function JaCompanyPage() {
 
       <section className="container-k pt-24 sm:pt-32" aria-labelledby="systems-title">
         <h2 id="systems-title" className="display display-md">
-          稼働中のシステム
+          ポートフォリオ
         </h2>
         <ol className="mt-10 border-t border-hairline-strong">
           {PROJECTS.map((p) => (
@@ -124,7 +127,10 @@ export default function JaCompanyPage() {
                 <span className="text-xl font-medium sm:col-span-3" lang="en">
                   {p.name}
                 </span>
-                <span className="leading-relaxed text-ink-2 sm:col-span-7">{JA_PROJECTS[p.slug]?.short}</span>
+                <span className="leading-relaxed text-ink-2 sm:col-span-7">
+                  {p.direction && <span className="mono mr-3 text-vermilion">レベル{p.direction.level}・目標</span>}
+                  {JA_PROJECTS[p.slug]?.short}
+                </span>
                 <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:col-span-1 sm:justify-self-end" />
               </Link>
             </li>

@@ -18,15 +18,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Kuchimoto",
-    title: "Kuchimoto · Research, engineering and consulting",
+    title: SITE.title,
     description: SITE.description,
     url: "/",
     locale: "en_US",
-    images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630, alt: "Kuchimoto: an independent scientific, technical and engineering firm" }],
+    images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630, alt: "Kuchimoto: an independent scientific research, advanced engineering and technology institution" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kuchimoto · Research, engineering and consulting",
+    title: SITE.title,
     description: SITE.description,
     images: ["/og/kuchimoto-firm.jpg"],
   },

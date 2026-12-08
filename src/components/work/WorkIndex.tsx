@@ -10,7 +10,7 @@ import { ProjectCard } from "./ProjectCard";
 
 type View = "index" | "grid";
 
-/** The live systems, filterable, as an index (with a floating preview) or a grid. */
+/** The ventures, filterable by the level each pursues (an ambition), as an index (with a floating preview) or a grid. */
 export function WorkIndex() {
   const [filter, setFilter] = useState<ProjectFilter | "All">("All");
   const [view, setView] = useState<View>("index");
@@ -42,7 +42,7 @@ export function WorkIndex() {
   return (
     <div>
       <div className="flex flex-col gap-5 border-b border-hairline-strong pb-6 md:flex-row md:items-center md:justify-between">
-        <div role="group" aria-label="Filter by sector" className="flex flex-wrap gap-2">
+        <div role="group" aria-label="Filter by level" className="flex flex-wrap gap-2">
           {(["All", ...FILTERS] as const).map((f) => {
             const on = filter === f;
             return (
@@ -109,7 +109,10 @@ export function WorkIndex() {
                 <span className="col-span-5 text-[clamp(2rem,3.6vw,3.6rem)] leading-none font-medium tracking-[-0.04em] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
                   {p.name}
                 </span>
-                <span className="mono col-span-4 text-ink-2">{p.category.join(" · ")}</span>
+                <span className="mono col-span-4 flex flex-col gap-1.5 text-ink-2">
+                  {p.direction && <span className="text-vermilion">Level {p.direction.level} · ambition</span>}
+                  <span>{p.category.join(" · ")}</span>
+                </span>
                 <span className="mono col-span-2 flex items-center justify-end gap-2 text-ink-2">
                   {p.domain}
                   <Arrow dir="ne" className="h-3.5 w-3.5" />

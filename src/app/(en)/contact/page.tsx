@@ -11,7 +11,7 @@ import { RESEARCH } from "@/data/research";
 export const metadata: Metadata = {
   title: "Inquire",
   description:
-    "Tell Kuchimoto the problem, with or without a technical specification: research collaboration, advanced engineering, or strategic consulting and capital advisory. Each engagement is scoped by written proposal.",
+    "Write to Kuchimoto about research, advanced engineering, investment in one of its ventures, or strategic consulting and capital advisory.",
   alternates: { canonical: "/contact", languages: { en: "/contact", ja: "/ja/contact", "x-default": "/contact" } },
   openGraph: { url: "/contact", title: "Inquire · Kuchimoto", images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
@@ -44,7 +44,15 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               <dt className="mono text-ink-2">{RESEARCH.en.practice}</dt>
               <dd className="mt-2 text-[15px]">
                 <Link href="/research" className="underline-offset-4 hover:underline">
-                  Research collaboration, Manakael
+                  Research collaboration
+                </Link>
+              </dd>
+            </div>
+            <div className="border-b border-hairline-strong py-4">
+              <dt className="mono text-ink-2">Investors</dt>
+              <dd className="mt-2 text-[15px]">
+                <Link href="/investors" className="underline-offset-4 hover:underline">
+                  The four ventures, and data rooms
                 </Link>
               </dd>
             </div>

@@ -84,7 +84,7 @@ export function Research({ lang = "en" }: { lang?: Lang }) {
         <p className="mt-6 max-w-[70ch] text-ink-2">{t.note}</p>
       </section>
 
-      {/* Halo and Ittsui Works, tested the same way (outside review, 7 Dec 2026: one computational portfolio). */}
+      {/* The other ventures' records (8 Dec 2026): each its own mission; transfer stated as tested, not as shown. */}
       <section className="container-k pt-24 sm:pt-32" aria-labelledby="physical-title">
         <div className="grid gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">

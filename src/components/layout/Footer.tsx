@@ -24,7 +24,7 @@ const SITEMAP: Record<Lang, Column[]> = {
         { href: "/#news", label: "News" },
       ],
     },
-    { title: "Work", links: [...PROJECTS.map((p) => ({ href: `/work/${p.slug}`, label: p.name })), { href: "/work", label: "All work" }] },
+    { title: "Portfolio", links: [...PROJECTS.map((p) => ({ href: `/work/${p.slug}`, label: p.name })), { href: "/work", label: "All ventures" }] },
     {
       title: "Company",
       links: [
@@ -54,8 +54,8 @@ const SITEMAP: Record<Lang, Column[]> = {
       ],
     },
     {
-      title: "実績",
-      links: [...PROJECTS.map((p) => ({ href: `/ja/work/${p.slug}`, label: p.name, en: true })), { href: "/ja/work", label: "実績一覧" }],
+      title: "ポートフォリオ",
+      links: [...PROJECTS.map((p) => ({ href: `/ja/work/${p.slug}`, label: p.name, en: true })), { href: "/ja/work", label: "すべての事業" }],
     },
     {
       title: "企業情報",
@@ -94,9 +94,9 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
 
           <div className="md:col-span-7 lg:col-span-5 lg:col-start-8">
             <h2 className="display text-[clamp(1.9rem,3vw,2.6rem)]">
-              {ja ? JA_UI.footerTitle[0] : "What problem"}
+              {ja ? JA_UI.footerTitle[0] : "What are you"}
               <br />
-              {ja ? JA_UI.footerTitle[1] : "are you solving?"}
+              {ja ? JA_UI.footerTitle[1] : "working on?"}
             </h2>
             <QuickScope lang={lang} />
           </div>
@@ -134,7 +134,7 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
             <p className="mono text-white/55">© 2026 KUCHIMOTO LLC. All rights reserved.</p>
           </div>
           <div className="mono flex flex-wrap items-center gap-x-6 gap-y-2 text-white/55">
-            <span>{ja ? JA_UI.firmLine : "Research · Engineering · Consulting"}</span>
+            <span>{ja ? JA_UI.firmLine : "Research · Engineering · Technology"}</span>
             <Link href={ja ? "/ja/legal" : "/legal"} className="hover:text-white">
               {ja ? JA_UI.legal : "Legal & Privacy"}
             </Link>

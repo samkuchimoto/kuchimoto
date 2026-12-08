@@ -6,6 +6,7 @@ import { Arrow } from "@/components/ui/Icons";
 import { PillLink } from "@/components/ui/PillLink";
 import { Registration } from "@/components/ui/Registration";
 import { Reveal } from "@/components/ui/Reveal";
+import { DIRECTION } from "@/data/direction";
 import { PROJECTS, getProject, nextProject } from "@/data/projects";
 
 export function generateStaticParams() {
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  const title = `${project.name}: ${project.category[0]}`;
+  const title = project.direction ? `${project.name}: Level ${project.direction.level} ambition` : project.name;
   return {
     title,
     description: project.summary,
@@ -37,13 +38,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const project = getProject(slug);
   if (!project) notFound();
   const next = nextProject(project.slug);
+  const d = project.direction;
+  const D = DIRECTION.en;
 
   return (
     <article>
       <header className="container-k pt-32 sm:pt-44">
         <nav aria-label="Breadcrumb" className="mono flex items-center gap-2 text-ink-2">
           <Link href="/work" className="hover:text-ink">
-            Work
+            Portfolio
           </Link>
           <span aria-hidden="true">/</span>
           <span>{project.index}</span>
@@ -58,10 +61,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             ))}
           </ul>
           <div className="lg:col-span-6 lg:col-start-7">
+            {d && (
+              <p className="mono mb-4 text-vermilion">
+                {D.level} {d.level} · {D.ambition}
+              </p>
+            )}
             <p className="text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.5] tracking-[-0.01em]">{project.summary}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <PillLink href={project.url} tone="dark" external>
-                Visit live platform ↗
+                Visit the site ↗
               </PillLink>
               <span className="mono text-ink-2">{project.domain}</span>
             </div>
@@ -84,15 +92,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       </div>
 
-      <section className="container-k mt-24 grid gap-14 sm:mt-36 lg:grid-cols-12" aria-labelledby="challenge">
+      <section className="container-k mt-24 grid gap-14 sm:mt-36 lg:grid-cols-12" aria-labelledby="mission">
         <Reveal className="lg:col-span-6">
-          <h2 id="challenge" className="mono text-ink-2">
-            01 / The challenge
+          <h2 id="mission" className="mono text-ink-2">
+            01 / Mission
           </h2>
-          <p className="mt-6 text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.025em]">{project.challenge}</p>
+          <p className="mt-6 text-[clamp(1.5rem,2.6vw,2.4rem)] leading-[1.2] tracking-[-0.025em]">{d ? d.pursue : project.challenge}</p>
+          {d && <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-ink-2">{d.bound}</p>}
         </Reveal>
         <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.08}>
-          <h2 className="mono text-ink-2">02 / In production</h2>
+          <h2 className="mono text-ink-2">02 / Verified so far</h2>
           <dl className="mt-6 border-t border-hairline-strong">
             {project.facts.map((f) => (
               <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-hairline-strong py-4">
@@ -101,13 +110,15 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               </div>
             ))}
           </dl>
-          <p className="mono mt-4 text-ink-2/80">From the production code and each system's public test record.</p>
+          <p className="mono mt-4 text-ink-2/80">
+            {`From the venture's public record, marks frozen before the run.${d ? ` Level ${d.level} is the ambition, not a result.` : ""}`}
+          </p>
         </Reveal>
       </section>
 
       <section className="container-k mt-24 sm:mt-36" aria-labelledby="architecture">
         <h2 id="architecture" className="mono text-ink-2">
-          03 / Engineering architecture
+          03 / Research and engineering
         </h2>
         <ol className="mt-8 border-t border-hairline-strong">
           {project.architecture.map((item, i) => (
@@ -134,10 +145,13 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <section className="container-k mt-24 sm:mt-36" aria-label="Inquire">
         <div data-dark="" className="flex flex-col gap-8 rounded-[var(--radius-stage)] bg-sumi px-6 py-14 text-washi sm:px-12 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
-          <h2 className="display display-md max-w-[16ch]">Need a system built to this standard?</h2>
+          <h2 className="display display-md max-w-[18ch]">Research, engineering or investment?</h2>
           <div className="flex flex-wrap gap-3">
-            <PillLink href="/contact#inquiry" tone="ghost">
-              Inquire
+            <PillLink href="/investors" tone="ghost">
+              Investors
+            </PillLink>
+            <PillLink href="/contact" tone="ghost">
+              Contact
             </PillLink>
             <PillLink href={project.url} tone="ghost" external>
               Visit {project.domain} ↗
@@ -146,10 +160,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </div>
       </section>
 
-      <nav className="container-k mt-24 pb-24 sm:mt-32" aria-label="Next project">
+      <nav className="container-k mt-24 pb-24 sm:mt-32" aria-label="Next venture">
         <Link href={`/work/${next.slug}`} className="group grid items-end gap-8 border-t border-hairline-strong pt-10 md:grid-cols-12">
           <div className="md:col-span-7">
-            <p className="mono text-ink-2">Next system · {next.index}</p>
+            <p className="mono text-ink-2">Next venture · {next.index}</p>
             <p className="display mt-4 text-[clamp(2.8rem,7vw,6.5rem)] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:translate-x-3">
               {next.name}
             </p>

@@ -3,16 +3,15 @@
 // client or partner is implied; prices, deadlines and compliance claims are never added. No em dash (check-copy).
 // Items marked REVIEW need a native or professional check before launch (see the hand-over notes).
 
+import { DIRECTION } from "./direction";
 import { WORK_COUNT, WORK_WORD } from "./projects";
 import type { TrackId } from "./site";
 
 export const JA_SITE = {
-  title: "Kuchimoto｜研究・エンジニアリング・コンサルティング",
-  description:
-    "Kuchimoto は、独立した科学・技術・エンジニアリングの会社です。独自の研究、自社開発の計算モデル、システムの設計・構築、そしてコンサルティング。Kuchimoto LLC（米国）。",
-  headline: "倫理的な成長を目指す企業とお取引しています。",
-  metadataLine: "KUCHIMOTO LLC · 研究・エンジニアリング・コンサルティング",
-  region: "研究・エンジニアリング・コンサルティング",
+  title: "Kuchimoto｜研究・エンジニアリング・技術",
+  description: `${DIRECTION.ja.mission} Kuchimoto LLC（米国）。`,
+  metadataLine: "KUCHIMOTO LLC · 研究・エンジニアリング・技術",
+  region: "研究・エンジニアリング・技術",
   skip: "本文へスキップ",
 } as const;
 
@@ -20,9 +19,8 @@ export const JA_NAV = [
   { href: "/ja", label: "ホーム" },
   { href: "/ja/company", label: "会社概要" },
   { href: "/ja/research", label: "研究" },
+  { href: "/ja/work", label: "ポートフォリオ", count: WORK_COUNT },
   { href: "/ja/studio", label: "エンジニアリング" },
-  { href: "/ja/consulting", label: "コンサルティング" },
-  { href: "/ja/work", label: "実績", count: WORK_COUNT },
   { href: "/ja/investors", label: "投資家情報" },
   { href: "/ja/contact", label: "お問い合わせ" },
 ] as const;
@@ -35,7 +33,7 @@ export const JA_UI = {
   homeLabel: "Kuchimoto ホーム",
   switchTo: "English",
   switchLabel: "英語版を表示",
-  footerTitle: ["どのような課題に", "取り組まれていますか。"],
+  footerTitle: ["いま、何に", "取り組まれていますか。"],
   footerDirect: "お問い合わせ窓口",
   quickPlaceholder: "課題をひとことでお書きください",
   quickLabel: "課題をひとことで",
@@ -43,7 +41,7 @@ export const JA_UI = {
   legal: "プライバシー・会社情報",
   company: "会社概要",
   rights: "© 2026 KUCHIMOTO LLC. All rights reserved.",
-  firmLine: "研究 · エンジニアリング · コンサルティング",
+  firmLine: "研究 · エンジニアリング · 技術",
   toTop: "ページの先頭へ",
 } as const;
 
@@ -78,6 +76,9 @@ export const JA_CONSULTING = {
 } as const;
 
 export const JA_ENGINEERING = { practice: "Practice II · 先端エンジニアリング" } as const;
+
+/** 事業内容, on /ja/company and in its PDF (8 Dec 2026): research, engineering and technology first; consulting kept. */
+export const JA_BUSINESS = "科学研究、先端エンジニアリング、技術。戦略コンサルティング（資金調達・取引アドバイザリーを含む）も承ります。";
 
 export const JA_TRACKS: Record<TrackId, { title: string; body: string; includes: string[] }> = {
   model: {
@@ -119,37 +120,43 @@ export const JA_ENGAGEMENT = {
 } as const;
 
 export const JA_WORK = {
-  title: "実績",
-  note: `Kuchimoto LLC が自ら構築・運用する、本番稼働中の${WORK_WORD.ja}のシステム。`,
-  all: "実績一覧",
+  title: "ポートフォリオ",
+  note: `${WORK_WORD.ja}の事業。それぞれが固有の使命を持ちます。`,
+  all: "ポートフォリオ",
   view: "詳しく見る",
   opens: "（公開サイトを開きます）",
-  caseStudy: "詳細なケーススタディ（英語）",
+  caseStudy: "検証済みの結果と研究の詳細（英語）",
   live: "公開サイト",
-  pageLead:
-    `Kuchimoto LLC が設計・構築・運営する、本番稼働中の${WORK_WORD.ja}のシステムです。いずれも独自のドメインで公開しており、技術的な詳細は各ケーススタディ（英語）でご覧いただけます。`,
-  back: "実績一覧へ戻る",
+  pageLead: "Manakael、Goren Harvest、Ittsui Works はレベル5を、Halo Happy Homes はレベル4を目指しています。各事業はそれぞれの使命を保ちます。",
+  missionLabel: "使命",
+  back: "ポートフォリオへ戻る",
 } as const;
 
-/** Japanese summaries of the live systems (hidden ones kept); facts are the English ones, translated. */
-export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string }> = {
+/**
+ * Japanese lines for each venture (hidden ones kept). Shown ventures (8 Dec 2026): the founder's mission, what it pursues
+ * and what does not define it, translated from his English in each venture's CLAUDE.md; the level is an ambition.
+ */
+export const JA_PROJECTS: Record<string, { category: string[]; short: string; summary: string; pursue?: string; bound?: string }> = {
   manakael: {
-    category: ["科学 AI", "宇宙科学", "稼働中のモデル"],
-    short: "データではなく、法則を学ぶモデル。天王星の観測だけから、海王星の位置を導きました。",
-    summary:
-      "データではなく、法則を学ぶモデルです。わずかな観測から背後にある物理法則を導き、まだ観測されていないものを予測します。天王星の位置だけから海王星を、60日間の火星の位置から重力の逆二乗則を導き、恒星間天体の進路を読み解きます。",
+    category: ["創造の法則", "計算", "知能", "工学"],
+    short: "創造の法則のうちに秘められた可能性を探究する。",
+    summary: "Manakael は、創造の法則のうちに秘められた可能性を探究するため、レベル5を目指します。",
+    pursue: "人類がまだ構想していない計算、知能、工学のかたちを探究します。CSNDO は心、CENDO は行動です。",
+    bound: "既存の知識は私たちの出発点であり、知の境界ではありません。",
   },
   "halo-happy-homes": {
-    category: ["価格エンジン", "オペレーションズ・リサーチ", "5つの部門"],
-    short: "現場の仕事の価格、計画、測定を、幅と赤字の確率で。",
-    summary:
-      "現場の仕事の価格を決め、計画し、測定するエンジン。仕事を標準時間つきの作業に分け、所要時間を幅で示し、利益率を守る価格と赤字になる確率を出し、各社の完了した仕事から学びます。Halo の5部門（Care、Infrastructure、Intelligence、Halo、Space）はこのエンジンで動いています。",
+    category: ["計算エンジン", "インテリジェントなインフラ", "独自の工学的方法論"],
+    short: "独自の基盤技術によって、現場の仕事の実行、組織、経済性を前進させる。",
+    summary: "Halo Happy Homes は、独自の基盤技術によって現場の仕事の実行、組織、経済性を前進させるため、レベル4を目指します。",
+    pursue: "測定できる運用上・商業上の優位をもたらす、計算エンジン、インテリジェントなインフラ、独自の工学的方法論を開発します。",
+    bound: "マーケットプレイスとサービス運営は応用の場であり、私たちの技術的なアイデンティティでも、知の境界でもありません。",
   },
   "ittsui-works": {
-    category: ["フィジカル AI", "ロボット制御", "エネルギー上限つき"],
-    short: "接触作業を行うロボットのための、エネルギー上限つき制御。AI が何を求めても、蓄えた以上のエネルギーは出しません。",
-    summary:
-      "HDPH-SE3 は、ロボットの AI とモーターの間に入ります。その役割：AI が何を求めても、ロボットは蓄えた以上のエネルギーを放出しません。基準はすべて実行前に固定し、不合格も公開しています。Day 0 は、シミュレーションで8項目中6項目を達成（ハードウェア試験はまだありません）。以前の研究である現場作業のモデルは、実在する151件で5基準すべて不合格でした。",
+    category: ["フィジカル・インテリジェンス", "ロボティクス", "計算", "工学"],
+    short: "科学と技術の根本的な発明によって、人類の物理的な能力を高める。",
+    summary: "Ittsui Works は、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。",
+    pursue: "あらかじめ技術の境界を定めずに、フィジカル・インテリジェンス、ロボティクス、計算、工学の新しいかたちを探究します。",
+    bound: "私たちは人材紹介の段階を越えました。人手不足も、既存のロボット制御カーネルも、私たちの未来を定めるものではありません。",
   },
   "seal-and-staff": {
     category: ["B2B スタッフィング", "フィンテック・ヘルスケア業務", "範囲を書面で定めたリテイナー契約"],
@@ -158,10 +165,11 @@ export const JA_PROJECTS: Record<string, { category: string[]; short: string; su
       "米国の会計事務所・歯科医院が使うソフトウェア上で、米国の営業時間内に業務を行う、選考を経た記帳・税務・歯科保険資格確認の専任リモートチームを提供するプラットフォーム。",
   },
   "goren-harvest": {
-    category: ["土と炭素のモデル", "食の手頃さ", "プライバシー・バイ・デザイン"],
-    short: "公開試験から作る土・炭素・水のモデルと、払える金額で探す食。",
-    summary:
-      "公開された試験から作る土・炭素・水のモデルと、「払える金額で、何が手に入るか」という一つの問いのための食のプラットフォーム。Goren-Char v1 は、見ていない75系列でバイオ炭の炭素損失の典型的な誤差 18%（最良の公開式は 24%）。テストはすべて事前に固定し、16件中4件合格、12件不合格、1件未実行、すべて記録しています。",
+    category: ["農業", "生物学", "化学", "計算", "自然のシステム"],
+    short: "科学と技術の根本的な発明によって、食の豊かさと手頃さを前進させる。",
+    summary: "Goren Harvest は、科学と技術の根本的な発明によって食の豊かさと手頃さを前進させるため、レベル5を目指します。",
+    pursue: "あらかじめ技術の境界を定めずに、農業、生物学、化学、計算、自然のシステムを探究します。",
+    bound: "私たちはマーケットプレイスの段階を越えました。食の流通も、バイオ炭も、Goren-Char も、私たちの未来を定めるものではありません。",
   },
   bambootails: {
     category: ["ラグジュアリーコマース", "オリジナル IP", "インストール可能な PWA"],
@@ -205,7 +213,7 @@ export const JA_DARKBAND = {
   enterLab: "次に来るもの：研究へ",
   links: [
     { href: "/ja/research", label: "研究" },
-    { href: "/ja/studio", label: "エンジニアリング" },
+    { href: "/ja/work", label: "ポートフォリオ" },
     { href: "/ja/contact", label: "お問い合わせ" },
   ],
 } as const;

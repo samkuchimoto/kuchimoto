@@ -21,14 +21,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Kuchimoto",
-    title: "Kuchimoto · 研究・エンジニアリング・コンサルティング",
+    title: JA_SITE.title,
     description: JA_SITE.description,
     url: "/ja",
     locale: "ja_JP",
     alternateLocale: ["en_US"],
-    images: [{ url: "/og/kuchimoto-firm-ja.jpg", width: 1200, height: 630, alt: "Kuchimoto：独立した、科学・技術・エンジニアリングの会社" }],
+    images: [{ url: "/og/kuchimoto-firm-ja.jpg", width: 1200, height: 630, alt: "Kuchimoto：独立した科学研究・先端エンジニアリング・技術の機関" }],
   },
-  twitter: { card: "summary_large_image", title: "Kuchimoto · 研究・エンジニアリング・コンサルティング", description: JA_SITE.description, images: ["/og/kuchimoto-firm-ja.jpg"] },
+  twitter: { card: "summary_large_image", title: JA_SITE.title, description: JA_SITE.description, images: ["/og/kuchimoto-firm-ja.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };

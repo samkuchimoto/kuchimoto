@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DarkBand } from "@/components/home/DarkBand";
 import { HomeHero } from "@/components/home/HomeHero";
-import { Commitments, KeyFigures, Practices } from "@/components/home/Institution";
+import { Commitments, Direction, KeyFigures, Practices } from "@/components/home/Institution";
 import { News } from "@/components/home/News";
 import { SelectedWork } from "@/components/home/SelectedWork";
 import { JA_SITE } from "@/data/ja";
@@ -27,16 +27,17 @@ const ORGANIZATION = {
   address: { "@type": "PostalAddress", streetAddress: SITE.address[0], addressLocality: "Sheridan", addressRegion: "WY", postalCode: "82801", addressCountry: "US" },
 };
 
-/** The Japanese home page: the same sections as the English one, in Japanese (3 Dec 2026, institutional). */
+/** The Japanese home page: the same sections as the English one, in Japanese (8 Dec 2026, the founder's directive). */
 export default function JaHome() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }} />
       <HomeHero lang="ja" />
+      <Direction lang="ja" />
+      <SelectedWork lang="ja" />
       <KeyFigures lang="ja" />
       <Practices lang="ja" />
       <Commitments lang="ja" />
-      <SelectedWork lang="ja" />
       <News lang="ja" />
       <DarkBand lang="ja" />
     </>

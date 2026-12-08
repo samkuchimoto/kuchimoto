@@ -2,10 +2,12 @@ import Link from "next/link";
 import { Arrow } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCard } from "@/components/work/ProjectCard";
+import { DIRECTION } from "@/data/direction";
 import { JA_WORK } from "@/data/ja";
-import { PROJECTS, WORK_COUNT, WORK_WORD } from "@/data/projects";
+import { PROJECTS, WORK_COUNT } from "@/data/projects";
 import type { Lang } from "@/lib/i18n";
 
+/** The portfolio (8 Dec 2026): the four ventures in the founder's order, each with the level it pursues and its mission. */
 
 export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
@@ -14,14 +16,12 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
     <section className="defer-render container-k pt-24 pb-10 sm:pt-36" aria-labelledby="work-title">
       <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
         <h2 id="work-title" className="display display-lg lg:col-span-8">
-          {ja ? JA_WORK.title : "Selected Work"}
+          {ja ? JA_WORK.title : "Portfolio"}
         </h2>
         <div className="flex flex-col gap-5 lg:col-span-4 lg:items-end lg:text-right">
-          <p className="mono max-w-[38ch] text-ink-2">
-            {ja ? JA_WORK.note : `${WORK_WORD.en} live systems, built and run by Kuchimoto LLC.`}
-          </p>
+          <p className="max-w-[42ch] leading-relaxed text-ink-2">{DIRECTION[lang].connected}</p>
           <Link href={ja ? "/ja/work" : "/work"} className="group inline-flex items-center gap-2 text-2xl font-medium tracking-[-0.03em]">
-            {ja ? JA_WORK.all : "WORK"} <span className="text-ink-2">{WORK_COUNT}</span>
+            {ja ? JA_WORK.all : "PORTFOLIO"} <span className="text-ink-2">{WORK_COUNT}</span>
             <Arrow dir="se" className="h-6 w-6 transition-transform duration-500 group-hover:translate-x-1 group-hover:translate-y-1" />
           </Link>
         </div>
@@ -48,6 +48,7 @@ export function SelectedWork({ lang = "en" }: { lang?: Lang }) {
           </Reveal>
         ))}
       </div>
+      <p className="mono mt-16 max-w-[80ch] text-ink-2 sm:mt-24">{DIRECTION[lang].transferShown}</p>
     </section>
   );
 }

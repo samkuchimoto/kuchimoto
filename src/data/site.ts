@@ -1,6 +1,7 @@
 // Company facts and the commercial offer, in one place. Every page reads
 // from here, so a price or an address changes once.
 
+import { DIRECTION } from "./direction";
 import { WORK_COUNT, WORK_WORD } from "./projects";
 
 export const SITE = {
@@ -10,20 +11,22 @@ export const SITE = {
   email: "samuel@kuchimoto.com",
   address: ["30 N Gould St, Ste R", "Sheridan, WY 82801, USA"],
   addressLine: "30 N Gould St, Ste R, Sheridan, WY 82801, USA",
-  region: "Research, engineering & consulting",
-  title: "Kuchimoto · Research, engineering and consulting",
-  headline: "We deal with companies who want to grow ethically.",
-  description:
-    "Kuchimoto is an independent scientific, technical and engineering firm: original research, our own computational models, engineered systems and consulting. Kuchimoto LLC.",
-  metadataLine: "KUCHIMOTO LLC · RESEARCH, ENGINEERING & CONSULTING",
+  region: "Research, engineering & technology",
+  title: "Kuchimoto · Research, engineering and technology",
+  /** The founder's mission for Kuchimoto (8 Dec 2026), word for word. */
+  description: DIRECTION.en.mission,
+  metadataLine: "KUCHIMOTO LLC · RESEARCH, ENGINEERING & TECHNOLOGY",
 } as const;
 
+/**
+ * The main menu (8 Dec 2026, the founder's directive): research, the portfolio, engineering, investors. Consulting and
+ * capital advisory stay live at /consulting, reachable from the footer and the inquiry form; they no longer lead.
+ */
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/research", label: "Research" },
+  { href: "/work", label: "Portfolio", count: WORK_COUNT },
   { href: "/studio", label: "Engineering" },
-  { href: "/consulting", label: "Consulting" },
-  { href: "/work", label: "Work", count: WORK_COUNT },
   { href: "/investors", label: "Investors" },
   { href: "/contact", label: "Contact" },
 ] as const;

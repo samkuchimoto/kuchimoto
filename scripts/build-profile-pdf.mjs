@@ -8,9 +8,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS, JA_SITE, JA_STUDIO } from "../src/data/ja.ts";
+import { DIRECTION } from "../src/data/direction.ts";
+import { JA_BUSINESS, JA_CONSULTING, JA_ENGINEERING, JA_PROJECTS, JA_STUDIO } from "../src/data/ja.ts";
 import { HOME } from "../src/data/home.ts";
-import { PROJECTS, WORK_WORD } from "../src/data/projects.ts";
+import { PROJECTS } from "../src/data/projects.ts";
 import { RESEARCH } from "../src/data/research.ts";
 import { SITE } from "../src/data/site.ts";
 
@@ -23,7 +24,7 @@ const facts = [
   ["社名", SITE.legalName],
   ["法人形態", "米国ワイオミング州のリミテッド・ライアビリティ・カンパニー（LLC）"],
   ["所在地", SITE.addressLine],
-  ["事業内容", "研究、先端エンジニアリング、戦略コンサルティング（資金調達・取引アドバイザリーを含む）"],
+  ["事業内容", JA_BUSINESS],
   ["契約の主体", `${SITE.legalName}（米国）。日本国内に法人、事務所、従業員はありません。`],
   ["対応言語", "日本語（翻訳を併用）、英語、フランス語"],
   ["お問い合わせ", `${SITE.email} ・ ${SITE.url.replace("https://", "")}/ja`],
@@ -48,9 +49,11 @@ h2 { font-size: 9.4pt; font-weight: 700; margin: 9pt 0 3pt; }
 .box { border: 0.5pt solid #c9c5bc; padding: 7pt 8pt; border-radius: 4pt; }
 .box p { margin: 2pt 0 0; }
 .label { font-size: 7.6pt; color: #56565c; letter-spacing: 0.06em; }
-ol.method { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; padding: 0; margin: 0; list-style: none; }
-ol.method li { border-top: 1pt solid #111113; padding-top: 2pt; font-size: 7.9pt; }
-ol.method b { display: block; font-size: 9pt; }
+ol.levels { padding: 0; margin: 0; list-style: none; }
+ol.levels li { border-bottom: 0.5pt solid #c9c5bc; padding: 2pt 0; font-size: 7.9pt; display: grid; grid-template-columns: 16% 1fr; }
+ol.levels li.aim { color: #111113; } ol.levels li:not(.aim) { color: #56565c; }
+.note { font-size: 7.6pt; color: #56565c; margin: 3pt 0 0; }
+.lvl { color: #c8402a; font-size: 7.6pt; letter-spacing: 0.04em; }
 ul.sys { padding: 0; margin: 0; list-style: none; columns: 2; column-gap: 12pt; }
 ul.sys li { break-inside: avoid; font-size: 7.8pt; margin-bottom: 2pt; }
 ul.sys b { font-weight: 600; }
@@ -58,18 +61,20 @@ ul.sys b { font-weight: 600; }
 </style></head><body>
 <div class="top"><span class="brand">KUCHIMOTO LLC</span><span class="kind">会社概要 ・ Company profile</span></div>
 <h1>${esc(HOME.ja.title)}</h1>
-<p class="lead">${esc(JA_SITE.headline)}</p>
+<p class="lead">${esc(HOME.ja.sub)}</p>
 <table>${facts.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table>
-<h2>3つのプラクティス</h2>
+<h2>ポートフォリオ</h2>
+<ul class="sys">${PROJECTS.map((p) => `<li><b>${esc(p.name)}</b>（${esc(p.domain)}）<span class="lvl">${p.direction ? ` レベル${p.direction.level}・目標` : ""}</span><br>${esc(JA_PROJECTS[p.slug]?.short ?? "")}</li>`).join("")}</ul>
+<p class="note">${esc(DIRECTION.ja.connected)}</p>
+<h2>${esc(DIRECTION.ja.levelsLabel)}</h2>
+<ol class="levels">${DIRECTION.ja.levels.map((l, i) => `<li class="${i >= 3 ? "aim" : ""}"><span>${esc(DIRECTION.ja.level)}${i + 1}</span><span>${esc(l)}</span></li>`).join("")}</ol>
+<p class="note">${esc(DIRECTION.ja.levelsNote)}</p>
+<h2>研究、エンジニアリング、コンサルティング</h2>
 <div class="two">
   <div class="box"><span class="label">${esc(RESEARCH.ja.practice)}</span><p>${esc(RESEARCH.ja.lead)}</p><p>${esc(RESEARCH.ja.method[1][1])}</p></div>
   <div class="box"><span class="label">${esc(JA_ENGINEERING.practice)}</span><p>${esc(JA_STUDIO.lead)}</p><p>各案件の範囲は書面のご提案で確定します。時間単位でのご請求は行いません。</p></div>
   <div class="box"><span class="label">${esc(JA_CONSULTING.practice)}</span><p>${esc(JA_CONSULTING.lead)}</p><p>新興国の確立した企業と、海外の資金提供者をつなぐ資金調達・取引アドバイザリーも行います。</p></div>
 </div>
-<h2>メソッド</h2>
-<ol class="method">${JA_CONSULTING.method.map((m) => `<li><b>${esc(m.title)}</b>${esc(m.body)}</li>`).join("")}</ol>
-<h2>稼働中の${esc(WORK_WORD.ja)}のシステム（自社で設計・構築・運営）</h2>
-<ul class="sys">${PROJECTS.map((p) => `<li><b>${esc(p.name)}</b>（${esc(p.domain)}）：${esc(JA_PROJECTS[p.slug]?.short ?? "")}</li>`).join("")}</ul>
 <div class="foot"><span>${esc(SITE.legalName)} ・ ${esc(SITE.addressLine)} ・ ${esc(SITE.email)}</span><span>2026年12月現在</span></div>
 </body></html>`;
 

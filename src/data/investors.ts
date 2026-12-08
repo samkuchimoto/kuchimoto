@@ -1,4 +1,9 @@
-// Investors (7 Dec 2026). Samuel's brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
+// Investors (7 Dec 2026), repositioned 8 Dec 2026 by the founder's institutional directive (CLAUDE.md): each venture shown
+// with its own mission and the level it pursues (an ambition, never a result); "distinct missions, intellectually
+// interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
+// Figures rechecked 8 Dec 2026: Manakael b7d7bb6 (ledger 35 results, 14 passed, 21 failed; H23 failed), Halo record.ts at
+// 8ec5464 (16 tests; R6d passed, X1b failed), Goren peah 8362c29 (16 run, 4 passed, 12 failed, 1 blocked), Ittsui 61b5c32
+// (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
 // valuation, equity, buyback or term sheet; "scientific honesty does not require commercially underselling".
@@ -36,17 +41,17 @@ const I = "https://ittsuiworks.com";
 
 const en = {
   kicker: "Investors",
-  title: "Four ventures.\nOne scientific discipline.",
+  title: "Distinct missions.\nIntellectually interconnected.",
   description:
-    "Manakael, Halo Happy Homes, Goren Harvest and Ittsui Works: four ventures of Kuchimoto, each with its own engines, live tools and a public test record. Institutional investors can consider each venture on its own.",
+    "Manakael, Goren Harvest, Ittsui Works and Halo Happy Homes: the four ventures of Kuchimoto, each with its own mission, live tools and a public test record. Institutional investors can consider each venture on its own.",
   lead:
-    "Kuchimoto is an independent scientific, technical and engineering firm. Its four ventures build their own engines, from the laws of orbits to the control of robots, and test them in public before they claim anything. Institutional investors can consider each venture on its own.",
+    "Kuchimoto is an independent scientific research, advanced engineering and technology institution. Manakael, Goren Harvest and Ittsui Works pursue Level 5; Halo Happy Homes pursues Level 4. These are ambitions, not claims: below, each venture's verified results stand apart. Institutional investors can consider each venture on its own.",
   dataRoom: "Request a data room",
   dataRoomSubject: "Investors: data room request",
   meet: "Book a meeting",
   venturesLabel: "The four ventures",
   scaleLabel: "Headline results",
-  scaleTitle: "One discipline, from planetary orbits to fractions of a millimetre.",
+  scaleTitle: "Verified so far, kept apart from ambition.",
   scaleFoot: "Each figure comes from the venture's own record, linked below. Simulated and laboratory results are labelled as such.",
   recordLabel: "Record",
   doorsLabel: "Open it now",
@@ -62,8 +67,8 @@ const en = {
     {
       id: "manakael",
       name: "Manakael",
-      field: "Space science · Law discovery",
-      aim: "A model that learns the law, not the data. From a few observations it infers the physical law behind them, then goes where no data exists.",
+      field: "Level 5 ambition · The laws of creation",
+      aim: "Manakael pursues Level 5 to investigate the possibilities concealed within the laws of creation. Its first investigations are in the sky.",
       image: "/images/projects/manakael.jpg",
       imageAlt: "Neptune, photographed by Voyager 2 in 1989",
       figure: { value: "2.9°", label: "Neptune, recovered from 65 years of Uranus alone" },
@@ -73,18 +78,16 @@ const en = {
         "Visitors from other stars, from 10 days of positions taken from JPL's orbits with noise added: arrival speed within 1.9% to 7.3% for 'Oumuamua, Borisov and 3I/ATLAS.",
         "The Sun's gravitational lens, checked against exact wave optics: a sharp map of a planet takes 116 times the published time, the scaling Willems found in 2018.",
       ],
-      testing: [
-        "Two tests frozen before they run: maps from real, cloudy images of Earth through the Sun's lens, and the Moon's orbit as the Sun pulls it.",
-        "Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far.",
-      ],
+      testing: ["Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far."],
       limits: [
         "Star sizes to 1%, the bar interferometry sets: best 2.1% on 153 stars, with nothing fitted. Not reached.",
-        "Regularised reconstruction did not remove the lens penalty: still about 80 to 150 times, like for like. Taught: test on real, cloudy Earth images next.",
+        "Maps through the Sun's lens: regularised reconstruction did not remove the penalty, and on real, cloudy images of the Earth (H23) it stayed at 98 to 143 times the published time. Failed, kept.",
       ],
       next: ["The four challenges on manakael.com: map an Earth around another Sun at 10 to 25 km, read its air, find it first, know a star's size to 1%."],
       uses: ["Mission design for solar-lens and starshade missions, orbit determination, exoplanet surveys, and physical models wherever data is scarce."],
-      record: { line: "Hashed ledger: 34 results · 14 passed · 20 failed, all kept", href: `${M}/challenges` },
+      record: { line: "Hashed ledger: 35 results · 14 passed · 21 failed, all kept", href: `${M}/mission` },
       doors: [
+        { kind: "record", label: "Mission and tally", line: "The five levels, and every result counted from the ledger", href: `${M}/mission` },
         { kind: "tool", label: "The model, live", line: "Learn a law from a few positions", href: M },
         { kind: "tool", label: "Challenges", line: "Each with its law, its result and its next action", href: `${M}/challenges` },
         { kind: "tool", label: "Your sky", line: "The real sky above you, and beyond it", href: `${M}/sky` },
@@ -96,28 +99,28 @@ const en = {
     {
       id: "halo",
       name: "Halo Happy Homes",
-      field: "Service operations · Pricing & planning",
-      aim: "An engine that prices, plans and measures physical work: time as a range, the price that keeps a margin, and the chance of a loss, learned from each company's finished jobs.",
+      field: "Level 4 ambition · Computational engines for physical work",
+      aim: "Halo Happy Homes pursues Level 4 to advance the execution, organization and economics of physical work through proprietary foundational technology. The marketplace and service operations are where its engines run.",
       image: "/images/projects/halo-happy-homes.jpg",
       imageAlt: "A modern Japanese pavilion at golden hour, reflected in a still pool",
       figure: { value: "−44%", label: "Driving on a weekday, day planner against a dispatcher (30 seeded days, simulated)" },
       shown: [
         "Learning from 60 finished jobs: work done within the planned time rose from 39% to 80%; the median time error fell from 24% to 13% (simulated).",
         "Day plans against a dispatcher: 232 to 129 km of driving and 243 to 11 minutes late, a weekday (simulated).",
-        "Test R6c, frozen and hashed before it ran: 3 of 3 marks. Engine 1.2's size term cut sites priced at a loss to 2.2% to 2.6%, against 3.0% learning nothing and 3.1% to 3.3% for engine 1.1 (simulated).",
-        "In production: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
+        "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
+        "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
       testing: ["Every real job stores the engine's frozen prediction beside what happened. Real jobs measured so far: 0."],
       limits: [
-        "Test X1, frozen with R6c: engine 1.2, unchanged, on 151 real projects from another field. It beat 1.1, but once it learned from a project's first activities it priced 76% to 85% of the rest at a loss, against 15% to 16% for the plan as it stands. 1.2 is not live.",
+        "Tests X1 and X1b, frozen before they ran: engines 1.2 and 1.3, unchanged, on 151 real projects from another field. Both beat 1.1; neither beat the plan as it stands once learning from a project's first activities (1.3: 21% and 30% of activities at a loss, against 16% and 15%). Taught: a project's overrun looks like a chance of a large overrun, not one factor for every activity. Neither is live.",
         "Against production rates fitted on 1,000 sites: a tie, 3.0% against 3.1% of jobs at a loss.",
       ],
-      next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1)."],
+      next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). A next engine needs real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "14 tests run · 5 passed · 1 tie · 5 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "16 tests run · 6 passed · 1 tie · 6 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
-        { kind: "tool", label: "Latest tests, rerun", line: "R6c recomputed in your browser, beside X1", href: `${H}/technology#latest` },
+        { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
         { kind: "tool", label: "Tender intelligence", line: "Open EU tenders, read lot by lot and costed", href: `${H}/tenders` },
         { kind: "api", label: "API v1", line: "7 endpoints, OpenAPI 3.1, free preview", href: `${H}/developers` },
         { kind: "record", label: "Test record", line: "Every test, its mark and its result", href: `${H}/technology/record` },
@@ -127,8 +130,8 @@ const en = {
     {
       id: "goren",
       name: "Goren Harvest",
-      field: "Soil, carbon & food · Agricultural science",
-      aim: "Models of soil, carbon and water built from published trials, beside a food platform built on one question: what can I get at the price I can pay?",
+      field: "Level 5 ambition · Agriculture, biology, chemistry, computation, natural systems",
+      aim: "Goren Harvest pursues Level 5 to advance food abundance and affordability through fundamental scientific and technological invention.",
       image: "/images/projects/goren-harvest.jpg",
       imageAlt: "A wooden crate of figs, tomatoes, lemons and bread on stone",
       figure: { value: "18%", label: "Goren-Char's typical miss on biochar carbon loss in 75 held-out laboratory series, against 24% for the best published law" },
@@ -148,7 +151,8 @@ const en = {
       record: { line: "16 tests run · 4 passed · 12 failed · 1 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
-        { kind: "tool", label: "Food at your price", line: "Type a food and the price you can pay", href: G },
+        { kind: "tool", label: "Goren-Char v1, replayed", line: "The model on each of the 75 held-out incubations", href: `${G}/research#demo` },
+        { kind: "tool", label: "Food pilot", line: "Listings and reservations, a pilot", href: `${G}/food` },
         { kind: "record", label: "Research record", line: "Check the ledger in your browser", href: `${G}/research` },
         { kind: "note", label: "Goren-Char technical note", line: "Method, result and limits", href: `${G}/research/data/GOREN-CHAR.md` },
         { kind: "note", label: "Goren-SPMO technical note", line: "A failed test: method, result, lesson", href: `${G}/research/data/GOREN-SPMO.md` },
@@ -159,25 +163,27 @@ const en = {
     {
       id: "ittsui",
       name: "Ittsui Works",
-      field: "Physical AI · Robot control",
-      aim: "HDPH-SE3 sits between a robot's AI and its motors. Its job: whatever the AI asks, the robot never releases energy it has not stored.",
+      field: "Level 5 ambition · Physical intelligence, robotics, computation, engineering",
+      aim: "Ittsui Works pursues Level 5 to advance humanity's physical capabilities through fundamental scientific and technological invention. Its first research line in robotics, HDPH-SE3, bounds the energy a robot can release.",
       image: "/images/projects/ittsui-works.jpg",
       imageAlt: "A monumental concrete and steel plant hall lit from a skylight",
-      figure: { value: "0.54 mm", label: "Final error with an unknown load, against 7.19 mm for the previous version (simulation)" },
+      figure: { value: "7 of 7", label: "R1: frozen pass marks met by HDPH-SE3 v0.3, under its own lock (simulation)" },
       shown: [
-        "Day 0, every mark frozen before any run: 6 of 8 pass marks met in recorded simulation of a Franka FR3 arm.",
-        "Energy balance held in 50 of 50 runs through a sudden loss of contact; top speed after it 0.15 m/s, against a mark of 0.5.",
-        "Unknown load and sensor bias: final error 0.54 mm against 7.19 mm, 93% lower, with no energy created.",
+        "R1, 8 Dec 2026: HDPH-SE3 v0.3 met 7 of 7 frozen pass marks in recorded simulation of a Franka FR3 arm, on new seeds.",
+        "The case that failed at Day 0 was tested: a joint torque limit was reached in 15 of 50 runs (the lock asked for at least 5), and the continuous energy check stayed at 0 J in all 50.",
+        "Unknown load: final error 0.59 mm, against 5.93 mm for v0.1.",
       ],
-      testing: ["Recorded simulation runs only. No hardware test has been performed yet."],
+      testing: ["Recorded simulation and public data only. No hardware test has been performed."],
       limits: [
-        "A stricter energy check found a tiny excess in 4 of 50 runs (worst 0.000004 J), each at a joint torque limit. Taught: handle torque limits, then lock a new test.",
-        "Step time 3.13 ms against a 0.30 ms mark, on a shared laptop; the insertion tests were not run because the bench failed its own check.",
+        "Day 0, 7 Dec 2026: v0.2 met 6 of 8. A stricter energy check found a tiny excess in 4 of 50 runs, each at a joint torque limit. Taught: handle torque limits; R1 tested exactly that case.",
+        "Step time 3.13 ms against a 0.30 ms mark at Day 0, on a shared machine; not retested since.",
+        "An earlier model of trade work, on 151 real projects: 0 of 5 marks. A standard method won.",
       ],
-      next: ["A fix at torque limits under a new lock, timing on a quiet machine, the insertion tests, the same kernel on a second arm, then hardware."],
-      uses: ["Robots in contact with parts and people: assembly, insertion, maintenance of plants and data centres, ahead of the EU Machinery Regulation in 2027."],
-      record: { line: "Day 0: 6 of 8 frozen marks met · 2 failed, both shown", href: `${I}/notes/00-day0-audit` },
+      next: ["Timing on a quiet machine, the insertion tests, a second arm, then hardware."],
+      uses: ["Robots in contact with parts and people: assembly, insertion, maintenance of plants and data centres."],
+      record: { line: "R1: 7 of 7 frozen marks met · Day 0: 6 of 8 · no hardware test yet", href: `${I}/results` },
       doors: [
+        { kind: "record", label: "Results", line: "R1: lock, hashes and per-run outcomes", href: `${I}/results` },
         { kind: "tool", label: "Playground", line: "Remove the plate: the official runs, replayed", href: `${I}/playground` },
         { kind: "note", label: "Technical Note 00", line: "Day 0: marks, results, failures, lock hash", href: `${I}/notes/00-day0-audit` },
         { kind: "note", label: "EU 2027", line: "The Machinery Regulation, with sources", href: `${I}/eu-2027` },
@@ -187,20 +193,20 @@ const en = {
       ],
     },
   ] as Venture[],
-  fitLabel: "Complementarity",
-  fitTitle: "Physical law at four scales: orbits and starlight, soil and water, buildings and service work, robots in contact.",
+  fitLabel: "Interconnection",
+  fitTitle: "Fundamental discoveries originating in one discipline may contribute to another.",
   fit: [
     {
       title: "One method",
       body: "Each venture writes its main tests and pass marks before the data is seen, freezes them with a hash and keeps every failure on the record. A test not fixed in advance is labelled as such.",
     },
     {
-      title: "Transfer, tested once",
-      body: "Halo's engine 1.2 ran once, unchanged, on the 151 real projects of Ittsui Works' benchmark (OR&S DSLIB, Ghent University; test X1, fixed and hashed before it ran). It beat Halo's earlier engine at every point, and the plan as it stands only before a project began. No method has yet carried from one venture to another.",
+      title: "Transfer, tested twice",
+      body: "Halo's engines 1.2 and 1.3 ran, unchanged, on the 151 real projects of Ittsui Works' benchmark (OR&S DSLIB, Ghent University; tests X1 and X1b, each fixed and hashed before it ran). Both beat Halo's live engine; neither beat the plan as it stands once a project was under way. No method has yet carried from one venture to another.",
     },
     {
-      title: "Separate engines",
-      body: "Each venture runs its own models and code. There is no shared computational engine today. What carries across is the method, its tooling and what each failure taught.",
+      title: "Distinct missions",
+      body: "Each venture keeps its own mission, models and code; nothing is merged artificially, and no discovery is kept from another venture. There is no shared computational engine today.",
     },
   ],
   investLabel: "Investing",
@@ -218,24 +224,24 @@ const en = {
   noticeLabel: "Notice",
   notice: [
     "This page is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security.",
-    "Figures are as published on each venture's record on 7 December 2026, with links to their source. Plans and research directions are intentions, not promises.",
+    "Figures are as published on each venture's record on 8 December 2026, with links to their source. Levels are ambitions, not results. Plans and research directions are intentions, not promises.",
     "The engines, models and code are proprietary to Kuchimoto LLC. All rights reserved.",
   ],
 };
 
 const ja: typeof en = {
   kicker: "投資家情報",
-  title: "4つの事業、\nひとつの科学的規律。",
+  title: "固有の使命。\n知的なつながり。",
   description:
-    "Manakael、Halo Happy Homes、Goren Harvest、Ittsui Works。Kuchimoto の4つの事業は、それぞれ独自のエンジン、公開ツール、公開の検証記録をもちます。機関投資家の皆様は、事業ごとに個別に投資をご検討いただけます。",
+    "Manakael、Goren Harvest、Ittsui Works、Halo Happy Homes。Kuchimoto の4つの事業は、それぞれ固有の使命、公開ツール、公開の検証記録をもちます。機関投資家の皆様は、事業ごとに個別に投資をご検討いただけます。",
   lead:
-    "Kuchimoto は、独立した科学・技術・エンジニアリングの会社です。4つの事業は、軌道の法則からロボットの制御まで、それぞれ独自のエンジンを開発し、主張する前に公開の場で検証します。機関投資家の皆様は、事業ごとに個別にご検討いただけます。",
+    "Kuchimoto は、独立した科学研究・先端エンジニアリング・技術の機関です。Manakael、Goren Harvest、Ittsui Works はレベル5を、Halo Happy Homes はレベル4を目指しています。これは目標であり、主張ではありません。以下では、各事業の検証済みの結果を分けて示します。機関投資家の皆様は、事業ごとに個別にご検討いただけます。",
   dataRoom: "データルームを申し込む",
   dataRoomSubject: "投資家情報：データルームのお申し込み",
   meet: "面談を予約する",
   venturesLabel: "4つの事業",
   scaleLabel: "主な成果",
-  scaleTitle: "惑星の軌道から、ミリ以下の精度まで。ひとつの規律で。",
+  scaleTitle: "これまでに検証されたこと。目標とは分けて。",
   scaleFoot: "各数値は、下にリンクした各事業の記録によるものです。シミュレーションと実験室データによる結果は、その旨を明記しています。",
   recordLabel: "記録",
   doorsLabel: "いますぐ開く",
@@ -251,8 +257,8 @@ const ja: typeof en = {
     {
       id: "manakael",
       name: "Manakael",
-      field: "宇宙科学 · 法則の発見",
-      aim: "データではなく、法則を学ぶモデル。わずかな観測からその背後にある物理法則を導き、データのない領域へ進みます。",
+      field: "レベル5の目標 · 創造の法則",
+      aim: "Manakael は、創造の法則のうちに秘められた可能性を探究するため、レベル5を目指します。最初の探究の場は、空です。",
       image: "/images/projects/manakael.jpg",
       imageAlt: "1989年にボイジャー2号が撮影した海王星",
       figure: { value: "2.9°", label: "天王星65年分の観測だけから、海王星の位置を再現" },
@@ -262,18 +268,16 @@ const ja: typeof en = {
         "恒星間天体を、JPL の軌道から取りノイズを加えた10日間の位置から読む：オウムアムア、ボリソフ、3I/ATLAS の到来速度を 1.9〜7.3% の誤差で。",
         "太陽の重力レンズを厳密な波動光学で検証：惑星の精細な地図には公表値の116倍の時間がかかる。Willems が2018年に示したスケーリングです。",
       ],
-      testing: [
-        "実行前に固定した2つのテスト：雲のある実際の地球画像から太陽のレンズで描く地図と、太陽に引かれる月の軌道。",
-        "恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。",
-      ],
+      testing: ["恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。"],
       limits: [
         "干渉計が求める恒星の大きさ 1%：最良で153個の恒星に 2.1%（当てはめなし）。未達。",
-        "正則化した再構成でも、レンズによる不利は消えなかった（同条件で約80〜150倍）。学んだこと：次は雲のある実際の地球画像で検証する。",
+        "太陽のレンズによる地図：正則化した再構成でも不利は消えず、雲のある実際の地球画像（H23）では公表値の98〜143倍の時間のままでした。不合格、記録に残しています。",
       ],
       next: ["manakael.com の4つの課題：別の太陽をめぐる地球を 10〜25 km で描く、その大気を読む、最初に見つける、恒星の大きさを 1% で知る。"],
       uses: ["太陽重力レンズやスターシェードの探査計画、軌道決定、系外惑星の探索、そしてデータの乏しいあらゆる物理モデル。"],
-      record: { line: "ハッシュ付き記録簿：結果 34件 · 合格 14 · 不合格 20、すべて記録", href: `${M}/challenges` },
+      record: { line: "ハッシュ付き記録簿：結果 35件 · 合格 14 · 不合格 21、すべて記録", href: `${M}/mission` },
       doors: [
+        { kind: "record", label: "使命と集計（英語）", line: "5つのレベルと、記録簿から数えたすべての結果", href: `${M}/mission` },
         { kind: "tool", label: "モデルを動かす（英語）", line: "わずかな位置から法則を学ぶ", href: M },
         { kind: "tool", label: "課題（英語）", line: "法則、結果、次の行動", href: `${M}/challenges` },
         { kind: "tool", label: "あなたの空（英語）", line: "頭上の本物の空と、その先", href: `${M}/sky` },
@@ -285,28 +289,28 @@ const ja: typeof en = {
     {
       id: "halo",
       name: "Halo Happy Homes",
-      field: "サービス業務 · 価格と計画",
-      aim: "現場の仕事の価格を決め、計画し、測るエンジン。所要時間を幅で示し、利益を守る価格と赤字になる確率を出し、各社の完了した仕事から学びます。",
+      field: "レベル4の目標 · 現場の仕事のための計算エンジン",
+      aim: "Halo Happy Homes は、独自の基盤技術によって現場の仕事の実行、組織、経済性を前進させるため、レベル4を目指します。マーケットプレイスとサービス運営は、そのエンジンが動く場です。",
       image: "/images/projects/halo-happy-homes.jpg",
       imageAlt: "夕暮れの静かな水面に映る、現代的な日本の建物",
       figure: { value: "−44%", label: "平日の移動距離。配車担当者との比較（30日分の設定日、シミュレーション）" },
       shown: [
         "完了した60件の仕事から学習：予定時間内に終わる仕事が 39% から 80% に、所要時間の誤差の中央値が 24% から 13% に（シミュレーション）。",
         "配車担当者との比較：平日の移動 232 km → 129 km、遅れ 243 分 → 11 分（シミュレーション）。",
-        "実行前に固定しハッシュで記録したテスト R6c：3つの基準すべてに合格。エンジン 1.2 の大きさの項で、赤字の現場は 2.2〜2.6% に。学習しない場合は 3.0%、エンジン 1.1 は 3.1〜3.3%（シミュレーション）。",
-        "本番稼働中：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
+        "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
+        "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
       testing: ["実際の仕事ごとに、固定した予測と実績を並べて保存します。これまでに測定した実際の仕事：0件。"],
       limits: [
-        "R6c と同時に固定したテスト X1：エンジン 1.2 を設定を変えずに、別の分野の実プロジェクト151件で実行。1.1 には勝ったものの、プロジェクトの最初の作業から学ぶと、残りの作業の 76〜85% が赤字に（計画そのままでは 15〜16%）。1.2 は本番では使っていません。",
+        "実行前に固定したテスト X1 と X1b：エンジン 1.2 と 1.3 を設定を変えずに、別の分野の実プロジェクト151件で実行。どちらも 1.1 には勝ちましたが、プロジェクトの最初の作業から学ぶと、計画そのままには勝てませんでした（1.3：赤字の作業 21% と 30%、計画は 16% と 15%）。学んだこと：プロジェクトの超過は、すべての作業に同じ係数がかかるのではなく、大きな超過が起こる確率として現れる。どちらも本番では使っていません。",
         "1,000現場で当てはめた標準作業量との比較：引き分け（赤字の仕事 3.0% 対 3.1%）。",
       ],
-      next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。"],
+      next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンには、まだ使っていない実データが必要です。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト14件 · 合格 5 · 引き分け 1 · 不合格 5（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト16件 · 合格 6 · 引き分け 1 · 不合格 6（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
-        { kind: "tool", label: "最新のテストを再実行（英語）", line: "R6c をブラウザで再計算、X1 も併記", href: `${H}/technology#latest` },
+        { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
         { kind: "tool", label: "入札情報（英語）", line: "EUの公共入札をロットごとに読み、費用を算定", href: `${H}/tenders` },
         { kind: "api", label: "API v1（英語）", line: "7つのエンドポイント、OpenAPI 3.1、無料プレビュー", href: `${H}/developers` },
         { kind: "record", label: "テスト記録（英語）", line: "各テストの基準と結果", href: `${H}/technology/record` },
@@ -316,8 +320,8 @@ const ja: typeof en = {
     {
       id: "goren",
       name: "Goren Harvest",
-      field: "土・炭素・食 · 農業科学",
-      aim: "公開された試験から作る土・炭素・水のモデルと、ひとつの問いから生まれた食のプラットフォーム。払える価格で、何が手に入るか。",
+      field: "レベル5の目標 · 農業、生物学、化学、計算、自然のシステム",
+      aim: "Goren Harvest は、科学と技術の根本的な発明によって食の豊かさと手頃さを前進させるため、レベル5を目指します。",
       image: "/images/projects/goren-harvest.jpg",
       imageAlt: "石の上に置かれた、いちじく、トマト、レモン、パンの木箱",
       figure: { value: "18%", label: "除外した75の実験室系列で、Goren-Char のバイオ炭の炭素減少の典型的な誤差。最良の公開法則は 24%" },
@@ -337,7 +341,8 @@ const ja: typeof en = {
       record: { line: "テスト16件 · 合格 4 · 不合格 12 · 未実行 1、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
-        { kind: "tool", label: "払える価格で食を探す", line: "食べ物と払える価格を入力", href: `${G}/ja` },
+        { kind: "tool", label: "Goren-Char v1 の再生", line: "除外した75の培養試験それぞれでのモデル", href: `${G}/ja/research#demo` },
+        { kind: "tool", label: "食のパイロット", line: "出品と予約、試験運用", href: `${G}/ja/food` },
         { kind: "record", label: "研究の記録", line: "記録簿をブラウザで検証", href: `${G}/ja/research` },
         { kind: "note", label: "Goren-Char 技術ノート（英語）", line: "方法、結果、限界", href: `${G}/research/data/GOREN-CHAR.md` },
         { kind: "note", label: "Goren-SPMO 技術ノート（英語）", line: "不合格のテスト：方法、結果、学んだこと", href: `${G}/research/data/GOREN-SPMO.md` },
@@ -348,25 +353,27 @@ const ja: typeof en = {
     {
       id: "ittsui",
       name: "Ittsui Works",
-      field: "フィジカルAI · ロボット制御",
-      aim: "HDPH-SE3 は、ロボットの AI とモーターの間に入ります。その役割：AI が何を求めても、ロボットは蓄えた以上のエネルギーを放出しません。",
+      field: "レベル5の目標 · フィジカル・インテリジェンス、ロボティクス、計算、工学",
+      aim: "Ittsui Works は、科学と技術の根本的な発明によって人類の物理的な能力を高めるため、レベル5を目指します。ロボティクスでの最初の研究 HDPH-SE3 は、ロボットが放出できるエネルギーに上限を設けます。",
       image: "/images/projects/ittsui-works.jpg",
       imageAlt: "天窓から光が差し込む、コンクリートと鉄骨の大きな工場ホール",
-      figure: { value: "0.54 mm", label: "未知の負荷での最終誤差。前の版は 7.19 mm（シミュレーション）" },
+      figure: { value: "7 / 7", label: "R1：HDPH-SE3 v0.3 が、独立したロックのもとで達成した、事前に固定した基準（シミュレーション）" },
       shown: [
-        "Day 0：すべての基準を実行前に固定。Franka FR3 アームの記録済みシミュレーションで、8項目中6項目を満たしました。",
-        "接触の突然の喪失を含む50回すべてでエネルギー収支を維持。喪失後の最高速度は 0.15 m/s（基準は 0.5 m/s 未満）。",
-        "未知の負荷とセンサーの偏り：最終誤差 0.54 mm（前の版は 7.19 mm）、93% 減。エネルギーの生成なし。",
+        "R1（2026年12月8日）：HDPH-SE3 v0.3 は、Franka FR3 アームの記録済みシミュレーションで、新しいシード値のもと、事前に固定した7項目の基準をすべて達成。",
+        "Day 0 で不合格となった状況を試験：50回中15回で関節トルクの上限に達し（ロックの条件は5回以上）、連続時間のエネルギー検査は50回すべてで 0 J。",
+        "未知の負荷：最終誤差 0.59 mm（v0.1 は 5.93 mm）。",
       ],
-      testing: ["記録済みのシミュレーションのみ。実機での試験はまだ行っていません。"],
+      testing: ["記録済みのシミュレーションと公開データのみ。実機での試験はまだ行っていません。"],
       limits: [
-        "より厳しいエネルギー検査で、50回中4回にごくわずかな超過（最大 0.000004 J）。いずれも関節トルクの上限時。学んだこと：トルク上限を扱い、新しいテストを固定する。",
-        "制御周期 3.13 ms（基準 0.30 ms、共用のノートPC）。挿入テストは、試験台が自らの確認に失敗したため未実施。",
+        "Day 0（2026年12月7日）：v0.2 は8項目中6項目。より厳しいエネルギー検査で、50回中4回にごくわずかな超過。いずれも関節トルクの上限時。学んだこと：トルク上限を扱う。R1 はまさにその状況を試験しました。",
+        "制御周期 3.13 ms（基準 0.30 ms、Day 0、共用のマシン）。その後は再試験していません。",
+        "以前の現場作業のモデル：実在する151件のプロジェクトで5基準すべて不合格。標準的な方法が勝ちました。",
       ],
-      next: ["新しい固定のもとでトルク上限への対応、静かな環境での計測、挿入テスト、別のアームでの同じカーネル、そして実機。"],
-      uses: ["部品や人と接触するロボット：組立、挿入、工場やデータセンターの保守。2027年のEU機械規則に先立って。"],
-      record: { line: "Day 0：固定した8項目中6項目を達成 · 不合格2、どちらも公開", href: `${I}/ja/notes/00-day0-audit` },
+      next: ["静かな環境での計測、挿入テスト、別のアーム、そして実機。"],
+      uses: ["部品や人と接触するロボット：組立、挿入、工場やデータセンターの保守。"],
+      record: { line: "R1：固定した7項目をすべて達成 · Day 0：8項目中6項目 · 実機試験はまだ", href: `${I}/results` },
       doors: [
+        { kind: "record", label: "結果（英語）", line: "R1：ロック、ハッシュ、各試行の結果", href: `${I}/results` },
         { kind: "tool", label: "プレイグラウンド（英語）", line: "公式の試行を再生", href: `${I}/playground` },
         { kind: "note", label: "技術ノート 00", line: "Day 0：基準、結果、不合格、固定のハッシュ", href: `${I}/ja/notes/00-day0-audit` },
         { kind: "note", label: "EU 2027（英語）", line: "EU機械規則と出典", href: `${I}/eu-2027` },
@@ -376,20 +383,20 @@ const ja: typeof en = {
       ],
     },
   ],
-  fitLabel: "相互補完",
-  fitTitle: "4つのスケールの物理法則：軌道と星の光、土と水、建物とサービスの仕事、接触するロボット。",
+  fitLabel: "つながり",
+  fitTitle: "ある分野で生まれた根本的な発見が、別の分野に貢献することもあります。",
   fit: [
     {
       title: "ひとつの方法",
       body: "各事業は、データを見る前に主要なテストと合格基準を書き、ハッシュで固定し、失敗もすべて記録に残します。事前に固定しなかったテストは、その旨を明記します。",
     },
     {
-      title: "事業間の移転、一度だけ検証",
-      body: "Halo のエンジン 1.2 を、設定を変えずに、Ittsui Works のベンチマークで使った実プロジェクト151件（ゲント大学 OR&S DSLIB）で一度だけ実行しました（テスト X1、実行前に固定しハッシュで記録）。Halo の以前のエンジンにはすべての時点で勝ち、計画そのままには着手前にだけ勝ちました。事業から事業へ移転した方法は、まだありません。",
+      title: "事業間の移転、2回検証",
+      body: "Halo のエンジン 1.2 と 1.3 を、設定を変えずに、Ittsui Works のベンチマークで使った実プロジェクト151件（ゲント大学 OR&S DSLIB）で実行しました（テスト X1 と X1b、それぞれ実行前に固定しハッシュで記録）。どちらも Halo の本番のエンジンには勝ちましたが、プロジェクトが進んでからは計画そのままに勝てませんでした。事業から事業へ移転した方法は、まだありません。",
     },
     {
-      title: "エンジンは別々",
-      body: "各事業は独自のモデルとコードで動いています。現在、共有の計算エンジンはありません。事業を越えて受け継がれるのは、方法とその道具、そして失敗から学んだことです。",
+      title: "固有の使命",
+      body: "各事業は、それぞれの使命、モデル、コードを保ちます。無理に統合することはせず、どの発見もほかの事業から閉ざしません。現在、共有の計算エンジンはありません。",
     },
   ],
   investLabel: "投資について",
@@ -406,9 +413,13 @@ const ja: typeof en = {
   noticeLabel: "ご注意",
   notice: [
     "本ページは情報提供のみを目的としています。有価証券の売付けの申込み、または買付けの申込みの勧誘ではありません。",
-    "各数値は、2026年12月7日時点で各事業の記録に公開されているもので、出典にリンクしています。計画と研究の方向性は意図であり、約束ではありません。",
+    "各数値は、2026年12月8日時点で各事業の記録に公開されているもので、出典にリンクしています。レベルは目標であり、結果ではありません。計画と研究の方向性は意図であり、約束ではありません。",
     "エンジン、モデル、コードは Kuchimoto LLC に帰属します。無断転載・複製を禁じます。",
   ],
 };
+
+/** The founder's order in the portfolio direction (8 Dec 2026): Manakael, Goren Harvest, Ittsui Works, Halo Happy Homes. */
+const ORDER = ["manakael", "goren", "ittsui", "halo"];
+for (const t of [en, ja]) t.ventures.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 
 export const INVESTORS = { en, ja } as const;

@@ -10,6 +10,11 @@ export type NewsItem = {
 
 export const NEWS: NewsItem[] = [
   {
+    date: "2026-12-08",
+    en: { category: "Institution", title: "Kuchimoto, an independent scientific research, advanced engineering and technology institution. Manakael, Goren Harvest and Ittsui Works pursue Level 5; Halo Happy Homes, Level 4.", href: "/work" },
+    ja: { category: "機関", title: "Kuchimoto は、独立した科学研究・先端エンジニアリング・技術の機関です。Manakael、Goren Harvest、Ittsui Works はレベル5を、Halo Happy Homes はレベル4を目指します。", href: "/ja/work" },
+  },
+  {
     date: "2026-12-07",
     en: { category: "Investors", title: "Investors: the four ventures, their live tools, APIs and public test records, in one place.", href: "/investors" },
     ja: { category: "投資家情報", title: "投資家情報：4つの事業の公開ツール、API、検証記録をひとつのページに。", href: "/ja/investors" },

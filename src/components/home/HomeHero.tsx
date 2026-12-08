@@ -8,8 +8,9 @@ import type { Lang } from "@/lib/i18n";
 
 /**
  * The opening (3 Dec 2026, after hitachi.com and kkaa.co.jp): Samuel's coast film across the full width, a calm
- * light behind the words, his two sentences, two buttons. The still paints first; on wider screens the film then
- * plays over it, muted. Phones and reduced motion keep the still.
+ * light behind the words. Since 8 Dec 2026 the words are his: the institution's mission, then "Existing knowledge is
+ * our point of departure, not our intellectual boundary.", and two ways in, the portfolio and the research. The still
+ * paints first; on wider screens the film then plays over it, muted. Phones and reduced motion keep the still.
  */
 export function HomeHero({ lang = "en" }: { lang?: Lang }) {
   const ja = lang === "ja";
@@ -41,15 +42,18 @@ export function HomeHero({ lang = "en" }: { lang?: Lang }) {
         />
         <div className="container-k relative flex h-full flex-col pt-14 sm:justify-center sm:pt-0">
           <p className={`mono text-ink-2 ${ja ? "max-w-[720px]" : "max-w-[60ch]"}`}>{ja ? JA_SITE.metadataLine : SITE.metadataLine}</p>
-          <h1 id="hero-title" className={`display mt-5 ${ja ? "max-w-[13em] text-[clamp(1.9rem,4vw,3.5rem)]" : "display-xl max-w-[20ch]"}`}>
+          <h1
+            id="hero-title"
+            className={`display mt-5 ${ja ? "max-w-[17em] text-[clamp(1.6rem,3.2vw,2.8rem)] leading-[1.25]" : "max-w-[26ch] text-[clamp(1.85rem,3.9vw,3.6rem)] leading-[1.08]"}`}
+          >
             {t.title}
           </h1>
           <p className={`mt-6 text-lg leading-snug text-ink sm:text-xl ${ja ? "max-w-[26em]" : "max-w-[48ch]"}`}>{t.sub}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <PillLink href={ja ? "/ja/meet" : "/meet"} tone="dark">
-              {t.meet}
+            <PillLink href={t.primary.href} tone="dark">
+              {t.primary.label}
             </PillLink>
-            <PillLink href={ja ? "/ja/contact#inquiry" : "/contact#inquiry"}>{t.inquire}</PillLink>
+            <PillLink href={t.secondary.href}>{t.secondary.label}</PillLink>
           </div>
         </div>
       </div>

@@ -8,8 +8,8 @@ import type { Lang } from "@/lib/i18n";
 
 const LINKS = [
   { href: "/research", label: "Research" },
-  { href: "/studio", label: "Engineering" },
-  { href: "/contact", label: "Work with us" },
+  { href: "/work", label: "Portfolio" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /**
