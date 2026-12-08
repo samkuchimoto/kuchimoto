@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael (ledger 38 results, 16 passed, 22 failed; H23 and H24 failed, H25 and H26 passed), Halo /api/record at
-// /api/record (20 tests; B1, B2 and C1 passed, X2 failed), Goren ledger.jsonl (19 run, 5 passed, 14 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed, G23 Goren-DM v1 failed), Ittsui 61b5c32
+// /api/record (20 tests; B1, B2 and C1 passed, X2 failed), Goren ledger.jsonl (20 run, 6 passed, 14 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 and G24 Goren-DM v2 passed, G23 Goren-DM v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -150,6 +150,7 @@ const en = {
       shown: [
         "Goren-Char v1, frozen before the run: on 75 laboratory series it never saw, a typical miss of 18% against 24% for the best published law, with no bias. All 3 marks passed.",
         "Goren-Cyan v1, frozen before the run, computes what processing leaves of cassava's cyanogens. On 14 foods from 4 studies (Tanzania, Colombia, Malawi, Benin): a typical miss of 19% against 40% for its training trial's retention; 13 of 14 inside its range; no large bias. All 3 marks passed. One test so far; computed, not a safety test.",
+        "Goren-DM v2, fitted on Colombian trials only and frozen before its test (G24): on 80 seasons it never saw at 8 stations in Nigeria, an error of 2.78 points in cassava root dry matter, against 2.85 to 3.01 for four methods fitted on those same seasons. Both marks passed, narrowly: about a tenth of the variation explained, better than the station mean at only 3 of 8 stations, computed swings smaller than observed.",
         "Biochar and water, in 55 studies an earlier synthesis never saw: about +47% plant-available water in coarse soils, +30% in medium, +15% in fine.",
         "A published equation with lignin, ash and kiln temperature cut the feedstock error from 17% to 11% on 26 feedstocks held out.",
       ],
@@ -161,12 +162,13 @@ const en = {
         "Goren-Char is checked on laboratory series only; its 100-year value cannot be checked yet.",
         "Goren-Cyan: 8 of the 14 foods come from one Colombian trial, the gain against whole roots was small, and one gari held 72 hours kept 2.4 times the computed amount. Its first test, on others' foods (G21), could not run: 1 eligible product where 8 were needed.",
       ],
-      next: ["Goren-Char on new incubations, frozen before the data.", "Goren-DM v2, with both effects of water, frozen on trials it has never seen."],
+      next: ["Goren-Char on new incubations, frozen before the data."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "19 tests run · 5 passed · 14 failed · 2 blocked, all kept", href: `${G}/research` },
+      record: { line: "20 tests run · 6 passed · 14 failed · 2 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
         { kind: "tool", label: "Cassava engine", line: "What processing leaves of cassava's cyanogens", href: `${G}/research/cassava` },
+        { kind: "tool", label: "Dry-matter engine", line: "Cassava root dry matter from the season's water; tested in Nigeria, computed elsewhere", href: `${G}/research/dry-matter` },
         { kind: "tool", label: "Goren-Char v1, replayed", line: "The model on each of the 75 held-out incubations", href: `${G}/research#demo` },
         { kind: "record", label: "Research record", line: "Check the ledger in your browser", href: `${G}/research` },
         { kind: "note", label: "Goren-Char technical note", line: "Method, result and limits", href: `${G}/research/data/GOREN-CHAR.md` },
@@ -354,6 +356,7 @@ const ja: typeof en = {
       shown: [
         "実行前に固定した Goren-Char v1：見ていない75の実験室系列で、典型的な誤差 18%（最良の公開法則は 24%）、偏りなし。3つの基準すべてに合格。",
         "実行前に固定した Goren-Cyan v1 は、加工のあとにキャッサバの食べ物に残るシアン化合物を計算します。4本の研究（タンザニア、コロンビア、マラウイ、ベナン）の14の食べ物で、典型的な誤差 19%（学習に使った試験の残存率では 40%）、14のうち13が予測の幅の内側、大きな偏りなし。3つの基準すべてに合格。テストはまだ1回です。計算であり、安全性の試験ではありません。",
+        "コロンビアの試験だけで当てはめ、実行前に固定した Goren-DM v2 のテスト G24：ナイジェリアの8観測所で見ていない80季節、キャッサバの根の乾物率の誤差 2.78 ポイント。同じ季節で当てはめた4つの方法は 2.85〜3.01。2つの基準とも合格、ただし僅差：説明できた変動は約1割、観測所の平均を上回ったのは8か所中3か所だけ、計算した変動幅は観測より小さい。",
         "バイオ炭と水：以前の統合研究が含まなかった55本の研究で、植物が使える水は粗い土で約 +47%、中間の土で +30%、細かい土で +15%。",
         "リグニン・灰分・炭化温度を使う公開の式で、除外した26種の原料の誤差が 17% から 11% に。",
       ],
@@ -365,12 +368,13 @@ const ja: typeof en = {
         "Goren-Char の検証は実験室の系列のみ。100年後の値はまだ確かめられません。",
         "Goren-Cyan：14のうち8つはコロンビアの1つの試験のもの。丸ごとの根と比べた改善は小さく、72時間置いたガリ1つは計算の2.4倍が残りました。他者の食べ物での最初のテスト（G21）は実行できませんでした（必要な8製品に対し、条件を満たすものは1つ）。",
       ],
-      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。", "水の2つの効果を入れた Goren-DM v2 を、まだ見ていない試験で固定して検証。"],
+      next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト19件 · 合格 5 · 不合格 14 · 未実行 2、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト20件 · 合格 6 · 不合格 14 · 未実行 2、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
         { kind: "tool", label: "キャッサバのエンジン", line: "加工のあとにキャッサバのシアン化合物がどれだけ残るか", href: `${G}/ja/research/cassava` },
+        { kind: "tool", label: "乾物率のエンジン", line: "季節の水からキャッサバの根の乾物率。ナイジェリアで検証、ほかは計算のみ", href: `${G}/ja/research/dry-matter` },
         { kind: "tool", label: "Goren-Char v1 の再生", line: "除外した75の培養試験それぞれでのモデル", href: `${G}/ja/research#demo` },
         { kind: "record", label: "研究の記録", line: "記録簿をブラウザで検証", href: `${G}/ja/research` },
         { kind: "note", label: "Goren-Char 技術ノート（英語）", line: "方法、結果、限界", href: `${G}/research/data/GOREN-CHAR.md` },
