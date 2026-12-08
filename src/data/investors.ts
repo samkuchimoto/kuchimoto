@@ -1,8 +1,8 @@
 // Investors (7 Dec 2026), repositioned 8 Dec 2026 by the founder's institutional directive (CLAUDE.md): each venture shown
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
-// Figures rechecked 8 Dec 2026: Manakael b5f8a01 (ledger 37 results, 15 passed, 22 failed; H23 and H24 failed, H25 passed), Halo /api/record at
-// 17f97bb (18 tests; B1 passed, X2 failed), Goren ledger.jsonl (18 run, 5 passed, 13 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed), Ittsui 61b5c32
+// Figures rechecked 8 Dec 2026: Manakael (ledger 38 results, 16 passed, 22 failed; H23 and H24 failed, H25 and H26 passed), Halo /api/record at
+// 2ff3129 (19 tests; B1 and B2 passed, X2 failed), Goren ledger.jsonl (18 run, 5 passed, 13 failed, 2 blocked: G18, G21; G22 Goren-Cyan v1 passed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -81,7 +81,7 @@ const en = {
       ],
       testing: [
         "Planet search from a star's wobble, live as an API: 0 of its own 7 tests passed so far.",
-        "Unseen or law, live with a public API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 passed.",
+        "Unseen or law, live with a public API: when readings depart from a law, it decides whether unseen sources can explain them or the law must change, with a proof anyone can check. Tested in simulation: H24 failed one of its five predictions, narrowly; H25 and H26 passed.",
       ],
       limits: [
         "Star sizes to 1%, the bar interferometry sets: best 2.1% on 153 stars, with nothing fitted. Not reached.",
@@ -89,7 +89,7 @@ const en = {
       ],
       next: ["The four challenges on manakael.com: map an Earth around another Sun at 10 to 25 km, read its air, find it first, know a star's size to 1%."],
       uses: ["Mission design for solar-lens and starshade missions, orbit determination, exoplanet surveys, and physical models wherever data is scarce."],
-      record: { line: "Hashed ledger: 37 results · 15 passed · 22 failed, all kept", href: `${M}/mission` },
+      record: { line: "Hashed ledger: 38 results · 16 passed · 22 failed, all kept", href: `${M}/mission` },
       doors: [
         { kind: "record", label: "Mission and tally", line: "The mission, and every result counted from the ledger", href: `${M}/mission` },
         { kind: "tool", label: "The model, live", line: "Learn a law from a few positions", href: M },
@@ -116,6 +116,7 @@ const en = {
         "Learning from 60 finished jobs: work done within the planned time rose from 39% to 80%; the median time error fell from 24% to 13% (simulated).",
         "Day plans against a dispatcher: 232 to 129 km of driving and 243 to 11 minutes late, a weekday (simulated).",
         "Test B1, frozen and hashed before it ran: the day planner against PyVRP 0.14.1 and Google OR-Tools 9.15 on the 56 Solomon routing instances, each given at least the planner's time. Feasible on 56 of 56; 4.13% longer than PyVRP on average and never shorter on any instance; 1.4% shorter than OR-Tools in total (57,234 against 58,024), shorter on 31 of 56. Standard instances, not working days.",
+        "Test B2, frozen and hashed before it ran (simulated): planning a day on each job's range of times, planner 2 had a 26.7% lower expected day cost than PyVRP planning on P80 buffers, and 44.6% lower than PyVRP on medians, over 40 simulated working days. It drove 22% more than PyVRP on medians. The planner was given the true ranges; not yet tested on real days.",
         "Tests R6c and R6d, frozen and hashed before they ran: every mark passed. Engines 1.2 and 1.3 cut sites priced at a loss to 1.8% to 2.6%, against 2.6% to 3.1% learning nothing and 2.7% to 3.3% for engine 1.1 (simulated).",
         "Where it runs: pricing in 14 trades, quotes, invoices and recurring contracts for service companies, an API (OpenAPI 3.1) and EU tenders read in 7 languages.",
       ],
@@ -127,7 +128,7 @@ const en = {
       ],
       next: ["The first company running real jobs on Halo, judged by a protocol fixed before any data (P1). The next engine prices an overrun as a chance and a size, tested on real data it has never seen."],
       uses: ["Cleaning, maintenance and facility services, property managers, public tenders: any business that prices labour before it sees the job."],
-      record: { line: "18 tests run · 7 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
+      record: { line: "19 tests run · 8 passed · 1 tie · 7 failed and kept · 3 exploratory", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "Pricing engine", line: "Time, cost and the chance of a loss for a job", href: `${H}/pricing-engine` },
         { kind: "tool", label: "Latest tests", line: "R6d and X1b, their marks and results", href: `${H}/technology#latest` },
@@ -283,7 +284,7 @@ const ja: typeof en = {
       ],
       testing: [
         "恒星のふらつきから惑星を探す公開 API：自らの7つのテストのうち、合格はまだ0。",
-        "Unseen or law（公開 API 付き）：観測値が法則から外れたとき、見えない源で説明できるのか、法則を変えるべきかを判定し、誰でも確かめられる証明を示します。シミュレーションで検証：H24 は5つの予測のうち1つを僅差で外し、H25 は合格。",
+        "Unseen or law（公開 API 付き）：観測値が法則から外れたとき、見えない源で説明できるのか、法則を変えるべきかを判定し、誰でも確かめられる証明を示します。シミュレーションで検証：H24 は5つの予測のうち1つを僅差で外し、H25 と H26 は合格。",
       ],
       limits: [
         "干渉計が求める恒星の大きさ 1%：最良で153個の恒星に 2.1%（当てはめなし）。未達。",
@@ -291,7 +292,7 @@ const ja: typeof en = {
       ],
       next: ["manakael.com の4つの課題：別の太陽をめぐる地球を 10〜25 km で描く、その大気を読む、最初に見つける、恒星の大きさを 1% で知る。"],
       uses: ["太陽重力レンズやスターシェードの探査計画、軌道決定、系外惑星の探索、そしてデータの乏しいあらゆる物理モデル。"],
-      record: { line: "ハッシュ付き記録簿：結果 37件 · 合格 15 · 不合格 22、すべて記録", href: `${M}/mission` },
+      record: { line: "ハッシュ付き記録簿：結果 38件 · 合格 16 · 不合格 22、すべて記録", href: `${M}/mission` },
       doors: [
         { kind: "record", label: "使命と集計（英語）", line: "使命と、記録簿から数えたすべての結果", href: `${M}/mission` },
         { kind: "tool", label: "モデルを動かす（英語）", line: "わずかな位置から法則を学ぶ", href: M },
@@ -318,6 +319,7 @@ const ja: typeof en = {
         "完了した60件の仕事から学習：予定時間内に終わる仕事が 39% から 80% に、所要時間の誤差の中央値が 24% から 13% に（シミュレーション）。",
         "配車担当者との比較：平日の移動 232 km → 129 km、遅れ 243 分 → 11 分（シミュレーション）。",
         "実行前に固定しハッシュで記録したテスト B1：1日の計画を、PyVRP 0.14.1 と Google OR-Tools 9.15 と、標準的な配送ルート問題（Solomon）56件で比較（どちらにも同じ以上の計算時間）。56件すべてで実行可能。PyVRP より平均 4.13% 長く、より短かった問題は1件もありません。OR-Tools より合計 1.4% 短く（57,234 対 58,024）、56件中31件で短い結果でした。標準問題であり、実際の稼働日ではありません。",
+        "実行前に固定しハッシュで記録したテスト B2（シミュレーション）：各仕事の所要時間の幅をふまえて1日を計画すると、プランナー2の1日の期待コストは、P80 の余裕で計画した PyVRP より 26.7%、中央値で計画した PyVRP より 44.6% 低い結果でした（シミュレーションの40稼働日）。移動距離は中央値の PyVRP より 22% 長くなりました。プランナーには真の幅を与えています。実際の稼働日ではまだ検証していません。",
         "実行前に固定しハッシュで記録したテスト R6c と R6d：すべての基準に合格。エンジン 1.2 と 1.3 で、赤字の現場は 1.8〜2.6% に。学習しない場合は 2.6〜3.1%、エンジン 1.1 は 2.7〜3.3%（シミュレーション）。",
         "動いている場：14業種の価格算定、サービス会社のための見積・請求・継続契約、API（OpenAPI 3.1）、7言語で読むEUの公共入札。",
       ],
@@ -329,7 +331,7 @@ const ja: typeof en = {
       ],
       next: ["実際の仕事を Halo で回す最初の会社。データより先に固定した手順（P1）で評価します。次のエンジンは、超過を確率と大きさとして値付けし、まだ使っていない実データで検証します。"],
       uses: ["清掃・保守・施設管理サービス、不動産管理会社、公共入札。仕事を見る前に人の作業に値段をつける、あらゆる事業。"],
-      record: { line: "テスト18件 · 合格 7 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
+      record: { line: "テスト19件 · 合格 8 · 引き分け 1 · 不合格 7（記録）· 探索的 3", href: `${H}/technology/record` },
       doors: [
         { kind: "tool", label: "価格エンジン（英語）", line: "仕事の時間、費用、赤字の確率", href: `${H}/pricing-engine` },
         { kind: "tool", label: "最新のテスト（英語）", line: "R6d と X1b の基準と結果", href: `${H}/technology#latest` },
