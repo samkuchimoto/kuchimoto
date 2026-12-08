@@ -2,7 +2,7 @@
 // with its own mission (an aim, never a result); "distinct missions, intellectually
 // interconnected" replaces "one scientific discipline"; transfer between ventures stated as tested (X1, X1b, both failed).
 // Figures rechecked 8 Dec 2026: Manakael 6fe141a (ledger 36 results, 14 passed, 22 failed; H23 and H24 failed), Halo record.ts at
-// 8ec5464 (16 tests; R6d passed, X1b failed), Goren peah 8362c29 (16 run, 4 passed, 12 failed, 1 blocked), Ittsui 61b5c32
+// 8ec5464 (16 tests; R6d passed, X1b failed), Goren peah cef8492 (17 run, 4 passed, 13 failed, 1 blocked; G20 Goren-Path v1 failed), Ittsui 61b5c32
 // (R1 7 of 7 in simulation). The 7 Dec brief: an institutional entry point for Manakael, Halo Happy Homes, Goren Harvest and
 // Ittsui Works, "complementary and independently investable ventures"; latest published results only; direct access to
 // tools, APIs and records; demonstrated, experimental, failed and future kept apart; no shared engine claimed; no
@@ -14,7 +14,7 @@
 //   Goren Harvest gorenharvest.com/research (research/ledger.jsonl, src/research/content.ts, GOREN-CHAR.md, GOREN-SPMO.md), 20ea807 (8 Dec)
 //   Ittsui Works  ittsuiworks.com (src/content/hdph-site.ts, src/lib/hdph/day0.json, /tests), ff1e9f8
 // Ittsui Works: never name the kernel's private mechanisms; say "energy-bounded", never "certified".
-// Goren Harvest: no readiness claim; Goren-SPAC's G19 (Goren-SPMO v1) failed on 7 Dec and no Goren test is open,
+// Goren Harvest: no readiness claim; Goren-SPAC's G19 (Goren-SPMO v1) failed on 7 Dec, G20 (Goren-Path v1) on 8 Dec; no Goren test is open,
 // so "testing" is empty and G19 sits under limits, lesson first.
 // Public: no religious references, Hebrew or level classifications (founder, 8 Dec 2026; scripts/check-directive.mjs).
 // All four are operated by Kuchimoto LLC, a Wyoming LLC (each site's legal page). The Japanese is AI-written: native review.
@@ -149,7 +149,7 @@ const en = {
       ],
       next: ["Goren-Char on new incubations, frozen before the data."],
       uses: ["Durability of biochar carbon removal, decisions on biochar for a given field, food affordability and food waste."],
-      record: { line: "16 tests run · 4 passed · 12 failed · 1 blocked, all kept", href: `${G}/research` },
+      record: { line: "17 tests run · 4 passed · 13 failed · 1 blocked, all kept", href: `${G}/research` },
       doors: [
         { kind: "tool", label: "Field check", line: "Grain, money and carbon, against published trials", href: `${G}/research/field` },
         { kind: "tool", label: "Goren-Char v1, replayed", line: "The model on each of the 75 held-out incubations", href: `${G}/research#demo` },
@@ -339,7 +339,7 @@ const ja: typeof en = {
       ],
       next: ["新しい培養試験での Goren-Char を、データの前に固定して検証。"],
       uses: ["バイオ炭による炭素除去の持続性、圃場ごとのバイオ炭の判断、食の手頃さと食品ロス。"],
-      record: { line: "テスト16件 · 合格 4 · 不合格 12 · 未実行 1、すべて記録", href: `${G}/ja/research` },
+      record: { line: "テスト17件 · 合格 4 · 不合格 13 · 未実行 1、すべて記録", href: `${G}/ja/research` },
       doors: [
         { kind: "tool", label: "圃場チェック", line: "収量・収支・炭素を公開試験と比較", href: `${G}/ja/research/field` },
         { kind: "tool", label: "Goren-Char v1 の再生", line: "除外した75の培養試験それぞれでのモデル", href: `${G}/ja/research#demo` },

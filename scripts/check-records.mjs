@@ -25,6 +25,26 @@ const probes = [
       ];
     },
   },
+  {
+    // The ledger holds hashes, not verdicts, so this checks the count: every result entry is a test run or blocked.
+    name: "Goren Harvest ledger (tests run + blocked)",
+    url: "https://gorenharvest.com/research/data/ledger.jsonl",
+    live: (text) => {
+      const n = text.split("\n").filter((l) => /"kind"\s*:\s*"result"/.test(l)).length;
+      return n ? { total: n, passed: 0, failed: 0 } : null;
+    },
+    site: () => {
+      const runBlocked = (m) => m && { total: +m[1] + +m[2], passed: 0, failed: 0 };
+      const p = read("src/data/projects.ts").match(/before its data: (\d+) run, \d+ passed, \d+ failed, (\d+) blocked/);
+      const i = read("src/data/investors.ts").match(/"(\d+) tests run · \d+ passed · \d+ failed · (\d+) blocked/);
+      const r = read("src/data/research.ts").match(/"(\d+) tests run: \d+ passed, \d+ failed, (\d+) blocked/);
+      return [
+        ["projects.ts", runBlocked(p)],
+        ["investors.ts", runBlocked(i)],
+        ["research.ts", runBlocked(r)],
+      ];
+    },
+  },
 ];
 
 let bad = 0;

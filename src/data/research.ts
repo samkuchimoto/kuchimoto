@@ -5,7 +5,7 @@
 // research notes on manakael.com follow the same rule). Updated later on 4 Dec for H4, H9, H11, H12 and research notes
 // 1 (v2) to 3: what is shown is kept apart from what is not yet shown and from what comes next.
 // 8 Dec 2026, the founder's directive (CLAUDE.md): research in four ventures, each with its own mission; Manakael's
-// record in full, then the others' records, each read from that venture's own record (Goren 16 run, 4 passed, 12 failed,
+// record in full, then the others' records, each read from that venture's own record (Goren 17 run, 4 passed, 13 failed,
 // 1 blocked; Ittsui R1 7 of 7 in simulation; Halo 16 tests, X1 and X1b failed). Transfer is stated as tested, never as shown.
 // The Japanese is AI-written and goes to the translation workbook for native review.
 
@@ -51,7 +51,7 @@ export const RESEARCH = {
     note: "The first four use known physics (Newton, Le Verrier, Einstein): they test the method, they are not discoveries. The two lens studies apply a published model.",
     physicalTitle: "The other ventures' records.",
     physical: [
-      { href: "https://gorenharvest.com/research", title: "Goren Harvest · research ledger", line: "16 tests run: 4 passed, 12 failed, 1 blocked. Goren-Char v1 missed by 18% on 75 held-out incubations, against 24% for the best published law." },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · research ledger", line: "17 tests run: 4 passed, 13 failed, 1 blocked. Goren-Char v1 missed by 18% on 75 held-out incubations, against 24% for the best published law." },
       { href: "https://ittsuiworks.com/results", title: "Ittsui Works · results", line: "R1: 7 of 7 frozen pass marks met, in simulation. No hardware test yet. An earlier model of trade work: 0 of 5 on 151 real projects." },
       { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · test record", line: "16 tests run. Engines 1.2 and 1.3 passed every mark in simulation and failed against the plan on 151 real projects. Pricing stays on 1.1." },
     ] as ResearchNote[],
@@ -112,7 +112,7 @@ export const RESEARCH = {
     note: "最初の4つは既知の物理（ニュートン、ルヴェリエ、アインシュタイン）を使ったものです。方法の検証であり、発見ではありません。2つのレンズの研究は、公表されたモデルを適用したものです。",
     physicalTitle: "ほかの事業の記録。",
     physical: [
-      { href: "https://gorenharvest.com/research", title: "Goren Harvest · 研究の台帳", line: "実施したテスト16件：合格4件、不合格12件、実行できず1件。Goren-Char v1 の典型的な誤差は、見ていない75件の培養試験で 18%（最良の公開式は 24%）。" },
+      { href: "https://gorenharvest.com/research", title: "Goren Harvest · 研究の台帳", line: "実施したテスト17件：合格4件、不合格13件、実行できず1件。Goren-Char v1 の典型的な誤差は、見ていない75件の培養試験で 18%（最良の公開式は 24%）。" },
       { href: "https://ittsuiworks.com/results", title: "Ittsui Works · 結果", line: "R1：事前に固定した7項目の基準をすべて達成（シミュレーション）。実機での試験はまだありません。以前の現場作業のモデルは、実在する151件で5基準すべて不合格。" },
       { href: "https://halohappyhomes.com/technology/record", title: "Halo Happy Homes · テストの記録", line: "実施したテスト16件。エンジン 1.2 と 1.3 はシミュレーションですべての基準に合格し、実在する151件のプロジェクトでは計画値との比較で不合格。価格は 1.1 のままです。" },
     ] as ResearchNote[],

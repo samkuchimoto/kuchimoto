@@ -210,16 +210,16 @@ const ALL_PROJECTS: Project[] = [
     architecture: [
       "Goren-Char v1, Goren's first own model, frozen before the run: on 75 laboratory incubations it never saw, a typical miss of 18% on biochar carbon loss, against 24% for the best published law, with no bias. One test so far.",
       "Goren-SPMO v1, a soil law that remembers its wet and dry path, failed: error 0.047 against 0.044 for the plain curve. Taught: following a path closely is not knowing the next one.",
-      "Every test frozen and hashed in a public ledger before its data: 16 run, 4 passed, 12 failed, 1 blocked, all kept.",
+      "Every test frozen and hashed in a public ledger before its data: 17 run, 4 passed, 13 failed, 1 blocked, all kept.",
       "The field check reads grain, money and carbon against published trials.",
       "A food pilot, listings and reservations, stays live at gorenharvest.com/food. It does not define the company.",
     ],
     stack: ["Python", "Node.js", "Hash-chained ledger", "Vite 7", "React 19", "TypeScript"],
     facts: [
       { label: "Goren-Char v1's typical miss, 75 held-out incubations (best published law 24%)", value: "18%" },
-      { label: "Research tests run, all kept", value: "16" },
+      { label: "Research tests run, all kept", value: "17" },
       { label: "Passed", value: "4" },
-      { label: "Failed, each a lesson", value: "12" },
+      { label: "Failed, each a lesson", value: "13" },
     ],
   },
   {
