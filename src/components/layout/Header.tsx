@@ -73,7 +73,6 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
               className="relative flex items-center px-4 text-[15px] text-ink-2 transition-colors after:absolute after:inset-x-4 after:bottom-[-1px] after:h-[2px] after:origin-left after:scale-x-0 after:bg-vermilion after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
             >
               {item.label}
-              {"count" in item && <span className="ml-1.5 text-[13px] text-ink-2/70 tabular-nums">{item.count}</span>}
             </Link>
           ))}
         </nav>
@@ -135,7 +134,6 @@ export function Header({ lang = "en" }: { lang?: Lang }) {
                 >
                   <span>
                     {item.label}
-                    {"count" in item && <span className="ml-2 text-[14px] text-ink-2 tabular-nums">{item.count}</span>}
                   </span>
                   <Arrow className="h-4 w-4 text-ink-2" />
                 </Link>

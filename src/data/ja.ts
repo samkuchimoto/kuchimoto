@@ -4,7 +4,7 @@
 // Items marked REVIEW need a native or professional check before launch (see the hand-over notes).
 
 import { DIRECTION } from "./direction";
-import { WORK_COUNT, WORK_WORD } from "./projects";
+import { WORK_WORD } from "./projects";
 import type { TrackId } from "./site";
 
 export const JA_SITE = {
@@ -19,7 +19,7 @@ export const JA_NAV = [
   { href: "/ja", label: "ホーム" },
   { href: "/ja/company", label: "会社概要" },
   { href: "/ja/research", label: "研究" },
-  { href: "/ja/work", label: "ポートフォリオ", count: WORK_COUNT },
+  { href: "/ja/work", label: "ポートフォリオ" },
   { href: "/ja/studio", label: "エンジニアリング" },
   { href: "/ja/investors", label: "投資家情報" },
   { href: "/ja/contact", label: "お問い合わせ" },

@@ -2,7 +2,7 @@
 // from here, so a price or an address changes once.
 
 import { DIRECTION } from "./direction";
-import { WORK_COUNT, WORK_WORD } from "./projects";
+import { WORK_WORD } from "./projects";
 
 export const SITE = {
   name: "Kuchimoto",
@@ -25,7 +25,7 @@ export const SITE = {
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/research", label: "Research" },
-  { href: "/work", label: "Portfolio", count: WORK_COUNT },
+  { href: "/work", label: "Portfolio" },
   { href: "/studio", label: "Engineering" },
   { href: "/investors", label: "Investors" },
   { href: "/company", label: "Company" },

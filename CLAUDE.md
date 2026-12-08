@@ -60,6 +60,9 @@ correspondence without his explicit authorization.
 
 ## How to apply it
 
+- **This repository's role** (founder, 8 Dec 2026): Kuchimoto's institutional development, website and investment
+  positioning. It reflects each venture's verified progress, read from that venture's own record; it never directs,
+  sets or interrupts a venture's research and engineering, which run independently in their own repositories.
 - **Each venture's mission is its own,** from that venture's repository (manakael, peah for Goren Harvest, ittsuiworks,
   the Halo repository), in its public wording. Kuchimoto shows each one; it never rewrites them into a single story.
 - **Verified results** are only what a venture's public record shows (frozen before the run, failures kept). Simulation
