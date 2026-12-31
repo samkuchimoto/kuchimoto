@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import { LanguagesForm } from "@/components/languages/LanguagesForm";
 
 const TITLE = "Sell your machines in the language your customers speak.";
-const DESCRIPTION = "We help companies expanding in Africa explain and sell their machines in local languages.";
+const DESCRIPTION = "We help companies expanding in Africa explain and sell their machines in their customers’ hometongue.";
 
 // 31 Dec 2026: a menu tab, by the founder's request. English only, so no Japanese alternate.
 export const metadata: Metadata = {
   title: "Hometongue",
   description: DESCRIPTION,
-  alternates: { canonical: "/local-languages" },
-  openGraph: { url: "/local-languages", title: TITLE, description: DESCRIPTION, images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
+  alternates: { canonical: "/hometongue" },
+  openGraph: { url: "/hometongue", title: TITLE, description: DESCRIPTION, images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };
 
-export default function LocalLanguagesPage() {
+export default function HometonguePage() {
   return (
     <section className="container-k pt-28 pb-24 sm:pt-44 sm:pb-36" aria-labelledby="languages-title">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">

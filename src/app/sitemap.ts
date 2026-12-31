@@ -20,6 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const work = PROJECTS.flatMap((p) => pair(`/work/${p.slug}`, 0.7));
   // English only (31 Dec 2026).
-  const languages = { url: `${SITE.url}/local-languages`, lastModified: new Date("2026-12-31"), priority: 0.7 };
+  const languages = { url: `${SITE.url}/hometongue`, lastModified: new Date("2027-01-01"), priority: 0.7 };
   return [...both, languages, ...work];
 }

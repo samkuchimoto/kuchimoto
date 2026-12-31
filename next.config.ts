@@ -48,6 +48,8 @@ const LEGACY_REDIRECTS: { source: string; destination: string }[] = [
   { source: "/ja/confidentialite", destination: "/ja/legal" },
   { source: "/privacy", destination: "/legal" },
   { source: "/projects", destination: "/work" },
+  // 1 Jan 2027: the page took its own name; the emails of 31 Dec 2026 link to the old address.
+  { source: "/local-languages", destination: "/hometongue" },
   { source: "/en/:path*", destination: "/:path*" },
 ];
 
