@@ -19,5 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     pair(p, p === "" ? 1 : p === "/legal" ? 0.2 : p === "/partners" ? 0.7 : 0.8),
   );
   const work = PROJECTS.flatMap((p) => pair(`/work/${p.slug}`, 0.7));
-  return [...both, ...work];
+  // English only (31 Dec 2026).
+  const languages = { url: `${SITE.url}/local-languages`, lastModified: new Date("2026-12-31"), priority: 0.7 };
+  return [...both, languages, ...work];
 }

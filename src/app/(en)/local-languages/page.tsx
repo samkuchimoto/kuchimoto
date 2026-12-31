@@ -4,11 +4,10 @@ import { LanguagesForm } from "@/components/languages/LanguagesForm";
 const TITLE = "Sell your machines in the language your customers speak.";
 const DESCRIPTION = "We help companies expanding in Africa explain and sell their machines in local languages.";
 
-// 31 Dec 2026: reached by direct link only. Not in the menu, the footer or the sitemap, and not indexed.
+// 31 Dec 2026: a menu tab, by the founder's request. English only, so no Japanese alternate.
 export const metadata: Metadata = {
-  title: "Local languages",
+  title: "Hometongue",
   description: DESCRIPTION,
-  robots: { index: false, follow: false },
   alternates: { canonical: "/local-languages" },
   openGraph: { url: "/local-languages", title: TITLE, description: DESCRIPTION, images: [{ url: "/og/kuchimoto-firm.jpg", width: 1200, height: 630 }] },
 };

@@ -27,6 +27,7 @@ export const NAV = [
   { href: "/research", label: "Research" },
   { href: "/work", label: "Portfolio" },
   { href: "/studio", label: "Engineering" },
+  { href: "/local-languages", label: "Hometongue" },
   { href: "/investors", label: "Investors" },
   { href: "/company", label: "Company" },
   { href: "/contact", label: "Contact" },
